@@ -86,10 +86,17 @@ h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif; text-wrap:balance; margin:0
   clip-path:polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   background:var(--surface-2); border:1px solid var(--line); cursor:pointer;
   padding:0; font:inherit; -webkit-appearance:none; appearance:none;
+  display:flex; align-items:center; justify-content:center;
 }
 .hex.new{background:var(--surface-2); border-color:var(--line);}
 .hex.learning{background:var(--accent); border-color:var(--accent-strong);}
 .hex.mastered{background:var(--good); border-color:var(--good);}
+.hex-num{
+  font-family:'Nunito'; font-weight:800; font-size:clamp(8.5px, 2.4vw, 10.5px);
+  color:var(--ink-soft); pointer-events:none; line-height:1;
+}
+.hex.learning .hex-num{color:var(--accent-ink);}
+.hex.mastered .hex-num{color:#fff;}
 
 .cta-row{display:flex; flex-direction:row; gap:12px; margin-bottom:22px;}
 .cta-row .btn{width:100%; flex:1;}

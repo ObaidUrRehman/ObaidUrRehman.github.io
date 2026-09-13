@@ -128,7 +128,11 @@
       const d = document.createElement('button');
       d.type = 'button';
       d.className = 'hex ' + statusFor(w.word);
-      d.setAttribute('aria-label', w.word + ' — ' + statusFor(w.word));
+      d.setAttribute('aria-label', 'Word ' + (i + 1) + ': ' + w.word + ' — ' + statusFor(w.word));
+      const numSpan = document.createElement('span');
+      numSpan.className = 'hex-num';
+      numSpan.textContent = i + 1;
+      d.appendChild(numSpan);
       d.addEventListener('click', () => {
         learnIndex = i;
         setIndexPref('sbc-learn-index', learnIndex);
