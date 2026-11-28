@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bareera's Water Quest</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful travel-journal for a Grade 7 girl; warm, encouraging, never babyish.
+   IDEA: the whole wizard is a boat trip down the Indus, from glacier to Arabian Sea; each stop is a lesson.
+   PICTURE: one large animated scene per stop (a meander you can grow into an oxbow lake, a delta you build, a flood you trigger).
+   COLOUR and TYPE: river teal dominant, sand/earth support, mango accent; Baloo 2 headings, Nunito body.
+   LAYOUT: sticky river progress bar on top, scene, then learn points and a game, then a star question; Back/Next pinned at the bottom. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eefaff,#0a1a24);--card:light-dark(#ffffff,#112a38);--ink:light-dark(#12313a,#e6f4f3);--soft:light-dark(#5a7680,#9dbcc2);
+--river:#0f8fb8;--deep:light-dark(#0b5f86,#6fd3f0);--sand:light-dark(#f1dfb2,#5a4a2a);--earth:light-dark(#a0784a,#c9a06a);
+--grass:light-dark(#7cbf5a,#5f9f44);--mango:#ff7a1a;--ok:#22a06b;--bad:#e5484d;--line:light-dark(#dbe4f2,#26364f);--sky:light-dark(#e8f7fb,#0f2730)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(28px,5.5vw,40px)}h3{font-size:21px;margin:18px 0 6px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(4vw,14px) 8px;border-bottom:1px solid var(--line)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.stars{display:flex;align-items:center;gap:5px;color:var(--mango);white-space:nowrap}
+.track{position:relative;height:26px;margin-top:6px}
+.water{position:absolute;inset:9px 0;border-radius:9px;background:linear-gradient(90deg,#bfefff,#4fc3e8 50%,#0b5f86)}
+.dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7}
+.dots i.on{background:var(--mango);opacity:1}
+.boat{position:absolute;top:-2px;width:34px;height:26px;transform:translateX(-50%);transition:left .6s cubic-bezier(.5,1.6,.5,1)}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+.step{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.kicker{color:var(--deep);font-weight:800;font-size:15px;margin-bottom:4px}
+.sub{color:var(--soft);margin:6px 0 12px}
+.scene{background:var(--card);border-radius:22px;padding:10px;box-shadow:0 6px 24px rgba(29,78,137,.14);margin:12px 0}
+.scene svg{display:block;width:100%;height:auto;max-height:460px}
+.pts{list-style:none;padding:0;margin:8px 0}
+.pts li{background:var(--card);border-radius:14px;padding:10px 14px 10px 44px;margin:8px 0;position:relative;border:1px solid var(--line)}
+.pts li::before{content:"";position:absolute;left:14px;top:16px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bff1f7,var(--river))}
+b{color:var(--deep)}
+mark{background:#ffe27a;color:#3a2a00;border-radius:4px;padding:0 3px}
+.trick{background:light-dark(#fff3df,#3a2a12);border:2px dashed var(--mango);border-radius:18px;padding:12px 14px;margin:12px 0}
+.trick strong{display:block;font-family:'Baloo 2',Nunito,sans-serif;font-size:19px;color:light-dark(#b55e00,#ffc36e)}
+.btn{background:var(--river);color:#fff;border:0;border-radius:14px;padding:11px 18px;min-height:46px;font-weight:800;box-shadow:0 3px 0 var(--deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:1px solid var(--line)}
+.btn.mango{background:var(--mango);box-shadow:0 3px 0 #b84e00}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--mango);height:34px}
+.stage{font-family:'Baloo 2',Nunito,sans-serif;font-size:20px;color:var(--deep);min-height:28px}
+/* flip cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.flip{perspective:900px;height:210px;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:10px;display:flex;flex-direction:column}
+.flip .f{background:var(--card);border:2px solid var(--line);align-items:center;justify-content:center;text-align:center;font-family:'Baloo 2',Nunito,sans-serif;font-size:21px}
+.flip .f svg{width:100%;max-height:120px}
+.flip .f small{font-family:Nunito;font-size:13px;color:var(--soft)}
+.flip .b{transform:rotateY(180deg);background:var(--deep);color:#fff;font-size:14.5px;line-height:1.4;overflow:auto}
+.flip .b b{color:#ffe27a}
+/* sorting game */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:30px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip.sel{border-color:var(--mango);background:light-dark(#fff3df,#3a2a12);transform:scale(1.04)}
+.chip.done{display:none}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.bin{border:2px dashed var(--river);border-radius:18px;background:var(--card);padding:10px;min-height:110px;text-align:left}
+.bin h4{margin:0 0 6px;font-family:'Baloo 2',Nunito,sans-serif;font-size:18px;color:var(--deep)}
+.bin .put{display:block;font-size:13.5px;background:light-dark(#e3f6ef,#17392c);border-radius:10px;padding:4px 8px;margin:4px 0;color:light-dark(#11623f,#a6e8c8)}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{font-size:14px;color:var(--soft)}
+/* reveal letters */
+.letters{display:grid;gap:8px}
+.letter{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;min-height:52px;text-align:left;width:100%}
+.letter .L{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mango);color:#fff;font-family:'Baloo 2',Nunito,sans-serif;font-size:24px;display:grid;place-items:center}
+.letter .t{opacity:0;transition:opacity .4s}
+.letter.on .t{opacity:1}
+.letter .q{color:var(--soft);font-size:14px}
+.letter.on .q{display:none}
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th{background:var(--deep);color:#fff;text-align:left;padding:8px}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;font-weight:800;color:var(--deep)}}
+/* star question */
+.check{background:linear-gradient(135deg,light-dark(#e6f8fb,#123038),var(--card));border:2px solid var(--river);border-radius:22px;padding:14px;margin-top:20px}
+.check .qt{font-weight:800;margin:4px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:48px;font-weight:600}
+.opt.right{border-color:var(--ok);background:light-dark(#e3f6ef,#17392c)}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fde8e8,#3a1a1c)}
+.why{margin-top:10px;font-size:15px;display:none}
+.why.show{display:block}
+.earn{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--mango)}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px}
+.nav .btn{flex:1;max-width:220px}
+/* animations */
+.flowing{stroke-dasharray:12 14;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.ping circle{fill:none;stroke:var(--mango);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.ping.go circle{animation:ping 1.6s ease-out}
+.ping.go circle:nth-child(2){animation-delay:.3s}.ping.go circle:nth-child(3){animation-delay:.6s}
+@keyframes ping{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+.fp .flood{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform 1s}
+.fp .silt{opacity:0;transition:opacity .8s}.fp .crops{opacity:0;transition:opacity .8s}
+.fp.s2 .flood,.fp.s3 .flood{transform:scaleY(1)}
+.fp.s3 .silt,.fp.s4 .silt{opacity:1}.fp.s4 .crops{opacity:1}
+.dl .sand{transform:scale(var(--k,0));transform-origin:200px 92px;transition:transform .9s cubic-bezier(.4,1.4,.5,1)}
+.dl .br{opacity:0;transition:opacity .6s}.dl .br.on{opacity:1}
+.ox .lake{opacity:0;transition:opacity .5s}.ox.cut .lake{opacity:1}.ox.cut .loop,.ox.cut #oxEro,.ox.cut #oxDep{opacity:0}
+.ox .cutline{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .9s}.ox.cut .cutline{stroke-dashoffset:0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.big{font-family:'Baloo 2',Nunito,sans-serif;font-size:clamp(44px,10vw,72px);color:var(--mango);line-height:1}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.num{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;min-height:96px}
+.num .v{font-family:'Baloo 2',Nunito,sans-serif;font-size:26px;color:var(--deep);white-space:nowrap}
+.num .k{font-size:14px;color:var(--soft)}
+.num.hide .v{filter:blur(8px)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.flow div{flex:1 1 120px;background:var(--card);border:2px solid var(--river);border-radius:14px;padding:8px;text-align:center;font-size:14.5px}.flow b{display:block;font-family:'Baloo 2',Nunito,sans-serif;font-size:20px;color:var(--mango)}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 18s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:dr 3s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.chip.sel{border-color:var(--ok);background:light-dark(#e3f6ef,#17392c)}
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.match>div{display:grid;gap:8px;align-content:start}
+.mw,.md{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;min-height:46px;text-align:left;font-size:14.5px;font-weight:600}
+.mw{font-family:'Baloo 2',Nunito,sans-serif;font-size:17px}.mw.sel{border-color:var(--mango);background:light-dark(#fff3df,#3a2a12)}
+.mw.ok,.md.ok{border-color:var(--ok);background:light-dark(#e3f6ef,#17392c);opacity:.75}
+.olist{padding-left:22px;margin:6px 0}.olist li{background:light-dark(#e3f6ef,#17392c);border-radius:10px;padding:6px 10px;margin:5px 0}
+.glasses{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;padding:10px}
+.glasses i{aspect-ratio:3/4;border-radius:2px 2px 5px 5px;background:light-dark(#e2eef3,#20384a);transition:background .4s}
+.glasses i.sea{background:#1f5f99}.glasses i.fresh{background:#4fc3e8}.glasses i.ice{background:#fff;box-shadow:inset 0 0 0 1px #9cc3d1}
+.w3{width:100%;min-height:200px;border-radius:16px;overflow:hidden;background:linear-gradient(#bfe6fb,#eaf7ff);cursor:grab}
+.w3 canvas{display:block}
+.mapinfo{margin:8px 10px 10px;padding:10px 12px;border-radius:14px;background:light-dark(#e9f7fd,#163242);font-size:15px;min-height:44px}
+.mk{cursor:pointer}.mk.on rect,.mk.on circle:first-child{stroke:#ffe27a;stroke-width:4}
+#pkm{max-height:560px}
+.bars{display:grid;gap:12px}.bars div{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:8px}
+.bars i{display:block;height:28px;border-radius:8px;background:linear-gradient(90deg,#4fc3e8,#0b5f86);transition:width 1.6s ease}
+.bars b{grid-column:2;font-size:14px}
+.stack3d{perspective:1000px;height:330px;display:grid;place-items:center;overflow:hidden}
+.layers{position:relative;width:min(240px,60vw);height:150px;transform-style:preserve-3d;transition:transform .4s}
+.layer{position:absolute;inset:0;border-radius:12px;display:flex;align-items:flex-end;justify-content:flex-start;padding:6px 8px;font-weight:800;font-size:12px;color:#fff;border:2px solid rgba(255,255,255,.6);transition:transform .9s cubic-bezier(.4,1.4,.5,1);cursor:pointer}
+.layer span{background:rgba(0,0,0,.35);border-radius:6px;padding:1px 6px}
+.l1{background:#7a3a2a;transform:translateZ(0)}.l2{background:#8a8a80;transform:translateZ(10px)}.l3{background:#c2b8a0;transform:translateZ(20px)}
+.l4{background:rgba(43,123,214,.65);transform:translateZ(28px)}.l5{background:repeating-linear-gradient(90deg,#3f8f2a 0 8px,#6fbf4a 8px 16px);opacity:.9;transform:translateZ(36px)}
+.layers.ex .l2{transform:translateZ(55px)}.layers.ex .l3{transform:translateZ(110px)}.layers.ex .l4{transform:translateZ(160px)}.layers.ex .l5{transform:translateZ(215px)}
+.rain{animation:rn 1s linear infinite}@keyframes rn{from{transform:translateY(0);opacity:1}to{transform:translateY(40px);opacity:0}}
+#bg.live .mic{animation:mc .8s ease-in-out infinite alternate}@keyframes mc{to{transform:translateY(-6px)}}
+#bg .mic{transform-box:fill-box}
+@media(max-width:600px){.match{grid-template-columns:minmax(0,1fr)}.glasses{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top">
+  <div class="toprow"><span><a href="index.html" style="color:var(--deep);text-decoration:none;margin-right:10px">← All units</a><span id="where">Stop 1</span></span><span class="stars"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#ff9a1f" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="starN">0</span> stars</span></div>
+  <div class="track"><div class="water"></div><div class="dots" id="dots"></div>
+    <svg class="boat" id="boat" viewBox="0 0 34 26"><path d="M17 1 C9 12 7 17 17 24 C27 17 25 12 17 1Z" fill="#0f8fb8" stroke="#fff" stroke-width="2"/><circle cx="14" cy="15" r="1.4" fill="#fff"/><circle cx="20" cy="15" r="1.4" fill="#fff"/></svg>
+  </div>
+</header>
+<main id="app"></main>
+<nav class="nav"><button class="btn alt" id="back">Back</button><button class="btn mango" id="next">Next stop</button></nav>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const app=document.getElementById('app');
+let state={i:0,stars:{}};
+try{const s=JSON.parse(localStorage.getItem('waterQuest')||'null');if(s&&typeof s.i==='number')state=s}catch(e){}
+const save=()=>{try{localStorage.setItem('waterQuest',JSON.stringify(state))}catch(e){}};
+
+/* ---------- reusable widgets ---------- */
+const trick=(t,body)=>`<div class="trick"><strong>${t}</strong>${body}</div>`;
+const pts=a=>`<ul class="pts">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const letters=(id,a)=>`<div class="letters" id="${id}">${a.map(([L,t])=>`<button class="letter"><span class="L">${L}</span><span><span class="q">Tap to reveal</span><span class="t">${t}</span></span></button>`).join('')}</div>`;
+const sorter=(id,bins,items)=>`<p class="hint">Tap a card, then tap the box where it belongs.</p><div class="chips" id="${id}-c">${items.map(([t,b],k)=>`<button class="chip" data-b="${b}" data-k="${k}">${t}</button>`).join('')}</div><div class="bins" id="${id}-b">${bins.map((b,k)=>`<button class="bin" data-b="${k}"><h4>${b}</h4></button>`).join('')}</div><p class="hint" id="${id}-m"></p>`;
+function initSorter(id){
+  const c=document.getElementById(id+'-c'),b=document.getElementById(id+'-b'),m=document.getElementById(id+'-m');let sel=null;
+  c.onclick=e=>{const x=e.target.closest('.chip');if(!x)return;c.querySelectorAll('.chip').forEach(k=>k.classList.remove('sel'));sel=x;x.classList.add('sel')};
+  b.onclick=e=>{const bin=e.target.closest('.bin');if(!bin||!sel)return;
+    if(sel.dataset.b===bin.dataset.b){const p=document.createElement('span');p.className='put';p.textContent=sel.textContent;bin.appendChild(p);sel.classList.add('done');sel=null;
+      const left=c.querySelectorAll('.chip:not(.done)').length;m.textContent=left?`${left} left. Keep going!`:'All sorted. Brilliant!';if(!left)boom(40)}
+    else{bin.classList.remove('shake');void bin.offsetWidth;bin.classList.add('shake');m.textContent='Not quite. Think again!'}};
+}
+function initLetters(id){document.getElementById(id).onclick=e=>{const l=e.target.closest('.letter');if(l)l.classList.add('on')}}
+function initFlips(){document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'))}
+function initNums(){document.querySelectorAll('.num.hide').forEach(n=>n.onclick=()=>n.classList.remove('hide'))}
+
+/* ---------- extra widgets ---------- */
+const matcher=(id,pairs)=>{const defs=pairs.map((p,k)=>[p[1],k]).sort(()=>Math.random()-.5);
+ return `<p class="hint">Tap a word, then tap its meaning.</p><div class="match" id="${id}"><div>${pairs.map((p,k)=>`<button class="mw" data-k="${k}">${p[0]}</button>`).join('')}</div><div>${defs.map(([d,k])=>`<button class="md" data-k="${k}">${d}</button>`).join('')}</div></div><p class="hint" id="${id}-m"></p>`};
+function initMatch(id){const m=document.getElementById(id),msg=document.getElementById(id+'-m');let sel=null;const total=m.querySelectorAll('.mw').length;let done=0;
+ m.onclick=e=>{const w=e.target.closest('.mw'),d=e.target.closest('.md');
+  if(w&&!w.classList.contains('ok')){m.querySelectorAll('.mw').forEach(x=>x.classList.remove('sel'));sel=w;w.classList.add('sel');return}
+  if(d&&sel&&!d.classList.contains('ok')){if(d.dataset.k===sel.dataset.k){d.classList.add('ok');sel.classList.add('ok');sel.classList.remove('sel');sel=null;done++;msg.textContent=done===total?'All matched. Amazing!':`${total-done} left`;if(done===total)boom(60)}
+   else{d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');msg.textContent='Not that one. Try again!'}}}}
+const orderGame=(id,steps)=>{const sh=steps.map((s,k)=>[s,k]).sort(()=>Math.random()-.5);
+ return `<p class="hint">Tap the steps in the right order, starting with step 1.</p><div class="chips" id="${id}">${sh.map(([s,k])=>`<button class="chip" data-k="${k}">${s}</button>`).join('')}</div><ol class="olist" id="${id}-o"></ol>`};
+function initOrder(id){const c=document.getElementById(id),o=document.getElementById(id+'-o');let n=0;
+ c.onclick=e=>{const b=e.target.closest('.chip');if(!b||b.classList.contains('done'))return;
+  if(+b.dataset.k===n){b.classList.add('done');const li=document.createElement('li');li.textContent=b.textContent;o.appendChild(li);n++;if(!c.querySelector('.chip:not(.done)'))boom(80)}
+  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}}
+
+/* ---------- 3D water cycle ---------- */
+const PROC={evap:['Evaporation','The Sun heats the ocean, lakes and rivers. Liquid water turns into <b>water vapour</b> (a gas) and rises.'],
+trans:['Transpiration','Plants take up water and give off water vapour from their <b>leaves</b>.'],
+cond:['Condensation','Rising vapour cools high up and turns back into tiny <b>droplets</b> that form <b>clouds</b>.'],
+prec:['Precipitation','Water falls from the clouds as <b>rain, snow, sleet or hail</b>.'],
+run:['Runoff','Water <b>runs off</b> the surface of the ground into rivers, lakes or the sea.'],
+perc:['Percolation and groundwater','Water <b>soaks through</b> the ground to the <b>water table</b> and flows underground back to the sea.']};
+function water3d(){
+ const box=document.getElementById('w3'),info=document.getElementById('w3i');
+ const btns=document.getElementById('w3b');
+ const show=k=>{info.innerHTML=`<b>${PROC[k][0]}:</b> ${PROC[k][1]}`;btns.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.p===k));if(window.__w3hl)window.__w3hl(k)};
+ btns.onclick=e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.p)};
+ if(!window.THREE){box.innerHTML=`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#cfeaf8"/><rect y="160" width="170" height="60" fill="#2b7bd6"/><path d="M170 160 L260 70 L330 140 L400 120 V220 H170Z" fill="#6aa84f"/><circle cx="40" cy="40" r="20" fill="#ffc94a"/><ellipse cx="220" cy="40" rx="50" ry="18" fill="#fff"/><path d="M80 150 V70" stroke="#e5484d" stroke-width="3"/><path d="M230 60 V120" stroke="#2b7bd6" stroke-width="3" stroke-dasharray="4 4"/><path d="M300 170 Q230 190 170 170" stroke="#2b7bd6" stroke-width="3" fill="none"/><text x="60" y="110" font-size="12">evaporation</text><text x="240" y="100" font-size="12">precipitation</text><text x="190" y="30" font-size="12">condensation</text><text x="200" y="200" font-size="12" fill="#fff">runoff</text></svg>`;show('evap');return}
+ const W=box.clientWidth,H=Math.round(Math.min(W*.72,440));
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(W,H);box.appendChild(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,.1,100);cam.position.set(0,7.5,16);cam.lookAt(0,1.2,0);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x556677,.95));const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(-6,10,6);sc.add(dl);
+ const g=new THREE.Group();sc.add(g);
+ const mesh=(geo,col,x,y,z,o={})=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial(Object.assign({color:col},o)));m.position.set(x,y,z);g.add(m);return m};
+ mesh(new THREE.BoxGeometry(12,1.6,6),0x8a6a4a,0,-1.8,0);
+ const gw=mesh(new THREE.BoxGeometry(12,.25,6),0x4fa7e6,0,-1.25,0,{transparent:true,opacity:.55});
+ mesh(new THREE.BoxGeometry(6.4,1,6),0x6aa84f,2.8,-.5,0);
+ mesh(new THREE.BoxGeometry(5.6,.8,6),0x2b7bd6,-3.2,-.6,0,{transparent:true,opacity:.9});
+ mesh(new THREE.ConeGeometry(2.3,4.2,7),0x8d8d8d,3.6,2.1,-1.2);mesh(new THREE.ConeGeometry(.95,1.7,7),0xffffff,3.6,3.36,-1.2);
+ [[1,1.4],[1.8,2.2],[.6,.4],[2.4,1]].forEach(([x,z])=>{mesh(new THREE.CylinderGeometry(.08,.08,.5),0x6b4a2a,x,.25,z);mesh(new THREE.ConeGeometry(.4,1,8),0x2f7a34,x,.9,z)});
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(.8,24,16),new THREE.MeshBasicMaterial({color:0xffc94a}));sun.position.set(-5.5,6,-2);g.add(sun);
+ const cloud=new THREE.Group();[[0,0,0,1],[.9,.1,.2,.8],[-.9,0,-.1,.8],[.3,.5,0,.75],[-.4,.4,.2,.7]].forEach(([x,y,z,s])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(s,16,12),new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.95}));m.position.set(x,y,z);cloud.add(m)});cloud.position.set(1.5,5,0);g.add(cloud);
+ const sys={};
+ const pts=(k,n,col,init)=>{const geo=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){const p=init(i,true);a.set(p,i*3)}geo.setAttribute('position',new THREE.BufferAttribute(a,3));
+  const mat=new THREE.PointsMaterial({color:col,size:.2,transparent:true,opacity:.9});const P=new THREE.Points(geo,mat);g.add(P);sys[k]={P,a,n,init,mat}};
+ const R=(a,b)=>a+Math.random()*(b-a);
+ pts('evap',70,0xffffff,(i,f)=>[R(-5.6,-.8),f?R(0,4.5):-.1,R(-2.6,2.6)]);
+ pts('trans',36,0x9be37a,(i,f)=>{const t=[[1,1.4],[1.8,2.2],[.6,.4],[2.4,1]][i%4];return[t[0]+R(-.3,.3),f?R(1.3,4.2):1.3,t[1]+R(-.3,.3)]});
+ pts('prec',90,0x2b7bd6,(i,f)=>[R(.4,2.8),f?R(0,4.4):4.4,R(-1,1)]);
+ pts('run',34,0x1f6fd0,(i,f)=>[f?R(-.4,3):3,.06,R(-.2,.5)]);
+ pts('perc',40,0x7fd1ff,(i,f)=>i%2?[R(.4,4.5),f?R(-1.2,-.1):-.1,R(-2,2)]:[f?R(-4,4.5):4.5,-1.25,R(-2,2)]);
+ const speed={evap:[0,.03,0],trans:[0,.025,0],prec:[0,-.07,0],run:[-.035,0,0],perc:null};
+ let hl=null;window.__w3hl=k=>{hl=k;for(const s in sys)sys[s].mat.opacity=(!k||s===k)?.95:.15;sys.perc.mat.size=k==='perc'?.26:.2;gw.material.opacity=k==='perc'?.85:.45;cloud.scale.setScalar(k==='cond'?1.35:1)};
+ let drag=null,rot=-.35,auto=true;g.rotation.y=rot;
+ const cv=r.domElement;cv.style.touchAction='pan-y';
+ cv.addEventListener('pointerdown',e=>{drag=e.clientX;auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(drag!==null){rot+=(e.clientX-drag)*.01;drag=e.clientX}});
+ cv.addEventListener('pointerup',()=>drag=null);
+ let t=0;const loop=()=>{if(!document.body.contains(box))return;t+=.016;if(auto)rot+=.002;g.rotation.y=rot;
+  cloud.position.x=1.5+Math.sin(t*.4)*.5;
+  for(const k in sys){const s=sys[k];for(let i=0;i<s.n;i++){const j=i*3;
+   if(k==='perc'){if(i%2){s.a[j+1]-=.02;if(s.a[j+1]<-1.2)s.a.set(s.init(i,false),j)}else{s.a[j]-=.03;if(s.a[j]<-5.5)s.a.set(s.init(i,false),j)}continue}
+   const v=speed[k];s.a[j]+=v[0];s.a[j+1]+=v[1];
+   if((k==='evap'&&s.a[j+1]>4.6)||(k==='trans'&&s.a[j+1]>4.3)||(k==='prec'&&s.a[j+1]<0)||(k==='run'&&s.a[j]<-.4))s.a.set(s.init(i,false),j)}
+   s.P.geometry.attributes.position.needsUpdate=true}
+  r.render(sc,cam);requestAnimationFrame(loop)};loop();show('evap');
+}
+
+/* ---------- Pakistan map ---------- */
+const PJ=(lon,lat)=>[((lon-60.4)*25.5).toFixed(1),((37.4-lat)*27).toFixed(1)];
+const PK=[[61.6,25.2],[62.3,25.1],[64.6,25.25],[66.6,25.4],[67.0,24.85],[67.5,24.0],[68.2,23.7],[68.8,24.3],[70.0,24.25],[71.0,24.6],[70.6,25.7],[70.2,26.5],[69.5,27.0],[70.0,27.8],[70.7,28.0],[71.9,27.9],[72.9,29.0],[73.4,29.9],[74.0,30.3],[74.6,31.0],[74.5,31.8],[75.3,32.3],[74.7,32.9],[74.1,33.4],[74.0,34.0],[74.5,34.6],[75.6,34.6],[76.9,34.8],[77.8,35.5],[76.8,35.9],[75.9,36.7],[74.6,37.0],[73.6,36.9],[72.5,36.8],[71.2,36.1],[71.6,35.4],[71.1,34.5],[70.0,34.0],[69.9,33.6],[69.5,33.0],[69.3,31.9],[68.6,31.7],[67.6,31.5],[67.0,31.3],[66.4,30.5],[66.2,29.8],[64.4,29.5],[62.4,29.4],[60.9,29.8],[61.7,28.7],[62.8,28.2],[62.7,27.3],[63.2,26.6],[61.8,26.2]];
+const RIV=[['Indus',[[77.6,35.1],[76.5,35.3],[75.6,35.3],[74.6,35.8],[73.6,35.5],[73.0,34.9],[72.7,34.1],[72.25,33.9],[71.5,32.9],[71.4,32.4],[70.65,30.7],[71.0,29.3],[69.7,28.4],[68.9,27.7],[68.4,26.3],[68.3,25.4],[67.6,24.2]],5],
+['Jhelum',[[74.2,34.25],[73.5,34.4],[73.65,33.15],[72.9,32.4],[72.15,31.15]],3],['Chenab',[[74.7,32.85],[74.45,32.67],[73.5,31.9],[72.15,31.15],[71.6,30.2],[71.0,29.3]],3],
+['Ravi',[[74.75,31.95],[74.3,31.6],[73.0,30.9],[72.0,30.6]],2.5],['Sutlej',[[74.6,30.9],[73.5,30.0],[72.0,29.5],[71.0,29.3]],2.5],['Kabul',[[70.6,34.2],[71.6,34.0],[72.25,33.9]],2.5],['Haro',[[73.4,33.95],[72.93,33.8],[72.4,33.85]],1.6],['Hub',[[66.9,25.9],[67.0,25.3],[66.75,24.95]],1.6]];
+const MK=[
+['dam','Tarbela Dam',72.7,34.09,'On the Indus in Khyber Pakhtunkhwa. Largest earth-filled dam in the world (Unit 1!).'],
+['dam','Mangla Dam',73.64,33.14,'A large dam on the River Jhelum. It stores water and makes hydroelectricity.'],
+['dam','Khanpur Dam',72.93,33.8,'On the <b>Haro River</b> in Khyber Pakhtunkhwa. Gives water to homes and industries in <b>Rawalpindi and Islamabad</b> and irrigates farms around the twin cities.'],
+['dam','Diamer-Bhasha Dam',73.75,35.52,'A big dam on the Indus that is in the early stages of being built.'],
+['bar','Chashma Barrage',71.4,32.43,'A barrage on the Indus. Barrages have many gates to control the flow and send water into canals.'],
+['bar','Taunsa Barrage',70.65,30.51,'Barrage on the Indus. It is also a wetland site (from Unit 1).'],
+['bar','Guddu Barrage',69.7,28.42,'Barrage on the Indus in Sindh, feeding irrigation canals.'],
+['bar','Sukkur Barrage',68.85,27.68,'A famous barrage on the Indus. Its canals water huge areas of Sindh.'],
+['bar','Kotri Barrage',68.31,25.37,'The last barrage on the Indus before the delta, near Hyderabad.'],
+['place','Siachen Glacier',76.9,35.45,'The largest glacier in Pakistan: <b>78 km long</b>, in the eastern Karakoram. Pakistan has <b>13,680 km²</b> of glaciers, one of the largest areas outside the polar regions.'],
+['place','Majeed Keerio',68.4,26.25,'A village near <b>Nawabshah</b> in Sindh with <b>Pakistan\'s first biological wastewater treatment plant</b>: a wetland that cleans sewage.'],
+['place','Orangi, Karachi',67.0,24.95,'Blocked open drains overflowed here. The <b>Orangi Pilot Project</b> helped people lay underground sewers.'],
+['place','Balochistan: about 125 mm rain',64.5,27.6,'The <b>south-west</b> is very dry, with only about <b>125 mm</b> of rain a year. People use the <b>karez</b> system (underground channels) to bring water.'],
+['place','North-west: about 750 mm rain',71.9,35.0,'The <b>north-west</b> gets about <b>750 mm</b> of rain a year, the wettest end of the range.']];
+function pkMap(){
+ const svg=`<svg viewBox="0 0 470 390" id="pkm"><rect width="470" height="390" fill="#cfeaf8"/>
+ <polygon points="${PK.map(p=>PJ(...p).join(',')).join(' ')}" fill="#f1e6c4" stroke="#a08850" stroke-width="2" stroke-linejoin="round"/>
+ <text x="${PJ(62.3,24.4)[0]}" y="${PJ(62.3,24.4)[1]}" font-size="12" font-weight="800" fill="#2b6cb0">ARABIAN SEA</text>
+ <g class="lyr-riv">${RIV.map(([n,pts,w])=>`<polyline points="${pts.map(p=>PJ(...p).join(',')).join(' ')}" fill="none" stroke="#2b7bd6" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+ ${[['Indus',70.0,31.4],['Jhelum',72.0,32.75],['Chenab',73.3,31.75],['Ravi',73.55,31.05],['Sutlej',72.6,29.85]].map(([n,a,b])=>`<text x="${PJ(a,b)[0]}" y="${PJ(a,b)[1]}" font-size="10" font-weight="800" fill="#1d4e89">${n}</text>`).join('')}</g>
+ ${MK.map(([t,n,a,b],k)=>{const [x,y]=PJ(a,b);return `<g class="mk lyr-${t}" data-k="${k}" tabindex="0" role="button" aria-label="${n}">${t==='dam'?`<rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="#1d4e89" stroke="#fff" stroke-width="2"/>`:t==='bar'?`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#c0466e" stroke="#fff" stroke-width="2" transform="rotate(45 ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="8" fill="#ff7a1a" stroke="#fff" stroke-width="2"/>`}<circle cx="${x}" cy="${y}" r="18" fill="transparent"/></g>`}).join('')}
+ </svg>`;
+ return `<div class="scene">${svg}<div class="row" style="padding:6px 8px" id="pkL"><button class="chip sel" data-l="riv">Rivers</button><button class="chip sel" data-l="dam">Dams ■</button><button class="chip sel" data-l="bar">Barrages ◆</button><button class="chip sel" data-l="place">Places ●</button></div>
+ <div class="mapinfo" id="pkI">Tap any marker on the map.</div><p class="hint" style="padding:0 10px">Simplified sketch map, not an official boundary.</p></div>
+ <h3>Map challenge</h3><div class="check" style="margin-top:6px"><div class="qt" id="pkQ"></div><div class="row"><button class="btn alt" id="pkS">Skip</button><span class="earn" id="pkScore"></span></div></div>`}
+function initMap(){
+ const m=document.getElementById('pkm'),I=document.getElementById('pkI');
+ document.getElementById('pkL').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.toggle('sel');m.querySelectorAll('.lyr-'+c.dataset.l).forEach(x=>x.style.display=c.classList.contains('sel')?'':'none')};
+ const targets=[2,9,10,7,11,0,4].map(k=>k);let q=0,sc=0;const Q=document.getElementById('pkQ'),S=document.getElementById('pkScore');
+ const ask=()=>{Q.innerHTML=q<targets.length?`Find: <b>${MK[targets[q]][1]}</b>`:`Done! You found ${sc} of ${targets.length}.`;S.textContent=`Score ${sc}`};
+ const pick=k=>{const d=MK[k];I.innerHTML=`<b>${d[1]}</b><br>${d[4]}`;m.querySelectorAll('.mk').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));
+  if(q<targets.length){if(k===targets[q]){sc++;q++;boom(25);ask()}}};
+ m.addEventListener('click',e=>{const g=e.target.closest('.mk');if(g)pick(+g.dataset.k)});
+ m.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.mk');if(g)pick(+g.dataset.k)}});
+ document.getElementById('pkS').onclick=()=>{if(q<targets.length){q++;ask()}};ask()}
+
+/* ---------- the stops ---------- */
+const S=[
+{k:'Welcome',t:'Hi Bareera! Let\'s follow a water drop',sub:'This trip covers <b>Unit 2: Water Resources and Management</b>. A drop of water will travel with you!',
+html:`<div class="scene"><svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#cfeaf8"/><path d="M0 120 L70 50 L120 90 L170 40 L240 120Z" fill="#9aa9b3"/><path d="M70 50 l12 12 l-22 2z M170 40 l14 16 l-26 2z" fill="#fff"/>
+<path d="M0 200 V140 Q150 120 260 150 T400 150 V200Z" fill="#6aa84f"/><path d="M260 200 V160 Q330 150 400 155 V200Z" fill="#2b7bd6"/>
+<ellipse cx="300" cy="40" rx="44" ry="16" fill="#fff"/><ellipse cx="330" cy="34" rx="30" ry="14" fill="#fff"/>
+${[290,305,320,335].map((x,k)=>`<path class="rain" style="animation-delay:${k*.25}s" d="M${x} 58 v10" stroke="#2b7bd6" stroke-width="3" stroke-linecap="round"/>`).join('')}
+<g class="bob"><path d="M200 92 C190 108 186 116 200 122 C214 116 210 108 200 92Z" fill="#2b7bd6"/><circle cx="196" cy="112" r="2" fill="#fff"/><circle cx="204" cy="112" r="2" fill="#fff"/><path d="M196 117 q4 3 8 0" stroke="#fff" fill="none"/></g>
+<circle cx="40" cy="36" r="18" fill="#ffc94a"/></svg></div>
+${pts(['There is a <b>3D water cycle</b> to spin, an <b>interactive map</b> of Pakistan, and a <b>3D wetland</b> to pull apart.','Each stop has a <b>star question</b>, and there is a <b>Big Water Quiz</b> at the end.','Orange dashed boxes are <b>memory tricks</b>. Say them out loud!'])}
+<div class="row"><button class="btn alt" id="reset">Start again</button></div>`,
+init(){document.getElementById('reset').onclick=()=>{state={i:0,stars:{}};save();go(0)}}},
+
+{k:'Stop 1 · Sources of water',t:'Where is Earth\'s water?',sub:'Imagine all of Earth\'s water as 100 glasses. Tap the button!',
+html:`<div class="scene"><div class="glasses" id="gls">${[...Array(100)].map((_,k)=>`<i data-k="${k}"></i>`).join('')}</div>
+<div style="padding:8px 10px"><div class="stage" id="glT">100 glasses = all the water on Earth</div><div class="row"><button class="btn mango" id="glB">Show me</button></div></div></div>
+${pts(['The Earth has the <b>same amount of water</b> as when it was created. It is always on the move.','The <b>ocean</b> holds almost <mark>97%</mark>. Only <b>3%</b> is fresh water.','<b>Two-thirds</b> of that fresh water is locked away in <b>frozen glaciers</b>.','The rest is underground (the <b>water table</b>), in rivers and in lakes.','Pakistan has one of the largest areas of glaciers outside the polar regions: <b>13,680 km²</b>. The largest is <b>Siachen</b> (78 km long, Karakoram).'])}
+<h3>Water sources in Pakistan</h3>
+${pts(['Main sources: <b>surface water</b> (the Indus and its tributaries), <b>rainfall</b> and <b>groundwater</b>.','About <mark>70%</mark> of yearly rain comes from the <b>summer monsoon</b> (June to September).','Rainfall ranges from <b>125 mm</b> in south-west Balochistan to <b>750 mm</b> in the north-west.','The Indus Plain (about <b>1,600 km</b> long) has a huge underground <b>aquifer</b>. Water is pumped up by <b>tubewells</b>, the <b>karez</b> system and the <b>Persian wheel</b>.'])}
+${trick('97 salty, 3 fresh, 2 frozen','Out of 100 glasses: 97 are salty sea, 3 are fresh, and 2 of those 3 are frozen in glaciers!')}`,
+init(){const G=document.querySelectorAll('#gls i'),T=document.getElementById('glT');let s=0;const msgs=['97 glasses are salty OCEAN water','Only 3 glasses are FRESH water…','…and 2 of those are FROZEN in glaciers! Only about 1 is easy to use.'];
+ document.getElementById('glB').onclick=()=>{s=s%3+1;G.forEach((g,k)=>{g.className=k<97?(s>=1?'sea':''):(s>=2?(s>=3&&k<99?'ice':'fresh'):'')});T.textContent=msgs[s-1];document.getElementById('glB').textContent=s<3?'Next':'Again'}},
+q:['What percentage of the world\'s water is fresh water?',['3%','30%','97%'],0,'Only 3% is fresh, and two-thirds of that is frozen in glaciers.']},
+
+{k:'Stop 2 · The water cycle in 3D',t:'Spin the water cycle',sub:'Drag the 3D world to turn it. Tap a process to light it up.',
+html:`<div class="scene"><div id="w3" class="w3"></div><div class="chips" id="w3b" style="padding:0 8px">${Object.keys(PROC).map(k=>`<button class="chip" data-p="${k}">${PROC[k][0]}</button>`).join('')}</div><div class="mapinfo" id="w3i"></div></div>
+${pts(['The <b>water cycle</b> is also called the <b>hydrological cycle</b>.','It describes how all the water in the <mark>hydrosphere</mark> keeps moving between oceans, lakes, rivers, land and the atmosphere.','The water cycle is <b>driven by the Sun</b>.','Water is also stored inside <b>plants and animals</b>, including people!','The main swaps between the air and the ground are <b>evaporation</b> and <b>precipitation</b>.'])}
+${trick('Every Cloud Peeks, Rains, Runs, Percolates','The cycle in order: <b>E</b>vaporation (and transpiration) → <b>C</b>ondensation → <b>P</b>recipitation → <b>R</b>unoff → <b>P</b>ercolation → back to the sea.')}`,
+init:water3d,
+q:['The water cycle is driven by…',['the Moon','the Sun','the wind only'],1,'The Sun heats water so it evaporates, which keeps the cycle going.']},
+
+{k:'Stop 3 · Water words',t:'Match the water words',sub:'This is question B2 from your assessment. Get them all!',
+html:`${matcher('mt',[['Runoff','Water flowing off the ground surface into rivers, lakes or the sea'],['Percolation','Water soaking through the ground'],['Water table','The highest level of ground that is saturated with water'],['Transpiration','Water given off by plants'],['Evaporation','Water changing from liquid to vapour'],['Condensation','Water vapour changing to liquid'],['Precipitation','Water in any state that falls from the air'],['Freezing','Liquid water changing into solid'],['Water table flow','An underground flow of water']])}
+${pts(['The water table can fill natural <b>underground reservoirs</b>.','If the water table finds an opening, water can flow out of the ground as a <b>spring</b>.'])}`,
+init(){initMatch('mt')},
+q:['"Percolation" means…',['water soaking through the ground','water falling as rain','water turning into ice'],0,'Percolation = soaking through the ground.']},
+
+{k:'Stop 4 · States of water',t:'Solid, liquid, gas',sub:'Tap a change to see it happen.',
+html:`<div class="scene"><svg viewBox="0 -18 400 268" id="st">
+<rect y="-18" width="400" height="268" style="fill:var(--sky)"/>
+<defs><marker id="sa" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<g font-weight="800" font-size="14" text-anchor="middle"><circle cx="200" cy="50" r="34" fill="#e6f3fb" stroke="#9cc3d1" stroke-width="3"/>${[[188,40],[212,46],[196,62],[206,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#7fb6cf"/>`).join('')}<text x="200" y="4" fill="var(--ink)">Gas (vapour)</text>
+<circle cx="80" cy="190" r="34" fill="#bfe3ff" stroke="#6ab0e0" stroke-width="3"/><rect x="66" y="176" width="28" height="28" rx="4" fill="#fff" stroke="#6ab0e0"/><text x="80" y="242" fill="var(--ink)">Solid (ice)</text>
+<circle cx="320" cy="190" r="34" fill="#2b7bd6" stroke="#1d4e89" stroke-width="3"/><path d="M320 172 C312 186 310 194 320 200 C330 194 328 186 320 172Z" fill="#fff"/><text x="320" y="242" fill="var(--ink)">Liquid (water)</text></g>
+${[['melt','M114 196 L286 196'],['freeze','M286 180 L114 180'],['evap','M300 160 L222 78'],['cond','M206 84 L284 168'],['subl','M96 158 L174 74'],['depo','M188 80 L110 164']].map(([k,d])=>`<path class="sarr" data-s="${k}" d="${d}" stroke="#9aa9b3" stroke-width="4" fill="none" marker-end="url(#sa)"/>`).join('')}</svg>
+<div class="chips" id="stB" style="padding:0 8px">${[['melt','Melt'],['freeze','Freeze'],['evap','Evaporate'],['cond','Condense'],['subl','Sublimation'],['depo','Deposition']].map(([k,n])=>`<button class="chip" data-s="${k}">${n}</button>`).join('')}</div><div class="mapinfo" id="stI">Tap a change.</div></div>
+${trick('E-vapour-ate goes UP, Con-DENSE comes DOWN','<b>Evaporate</b>: liquid to gas (rises up). <b>Condense</b>: gas to <b>dense</b> liquid drops.')}
+${pts(['<b>Sublimation</b> happens with low humidity, dry winds, strong sunlight and high altitude with low air pressure, e.g. the south face of <b>Mount Everest</b>.','See it yourself: hang a wet shirt outside on a <b>0°C</b> day. The ice in it slowly disappears!'])}`,
+init(){const D={melt:'<b>Melt:</b> solid to liquid. Ice cubes melting in a drink.',freeze:'<b>Freeze:</b> liquid to solid. Water in the freezer turning to ice.',evap:'<b>Evaporate:</b> liquid to gas. A kettle boiling; puddles drying in the Sun.',cond:'<b>Condense:</b> gas to liquid. Droplets on a cold glass; clouds forming.',subl:'<b>Sublimation:</b> solid straight to gas, with NO liquid stage. Snow and ice turning into water vapour.',depo:'<b>Deposition:</b> the opposite of sublimation. Gas straight to ice, such as <b>snowflakes and frost</b>.'};
+ document.getElementById('stB').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.s;document.querySelectorAll('#stB .chip').forEach(x=>x.classList.toggle('sel',x===c));
+  document.querySelectorAll('#st .sarr').forEach(a=>{const on=a.dataset.s===k;a.setAttribute('stroke',on?'#ff7a1a':'#9aa9b3');a.setAttribute('stroke-width',on?7:4)});document.getElementById('stI').innerHTML=D[k]}},
+q:['What is it called when ice turns straight into water vapour without melting?',['Condensation','Sublimation','Percolation'],1,'Sublimation: solid to gas with no liquid stage. Its opposite is deposition.']},
+
+{k:'Stop 5 · Precipitation',t:'Rain, snow, sleet and hail',sub:'Precipitation = any water that falls from the atmosphere. Flip the cards!',
+html:`<div class="grid g4">${[['Rain','Liquid drops falling from clouds.'],['Drizzle','Like rain, but with very <b>tiny, light drops</b>.'],['Snow','Forms in <b>frigid, moist air</b>. Water vapour freezes around a tiny <b>speck of dust</b>.'],['Sleet','Snowflakes start to <b>melt</b> when the air is above 0°C, up to about <b>2°C</b>.'],['Hail','Raindrops sucked up into a <b>storm cloud</b> freeze, and layers of ice build up.'],['Freezing rain','Raindrops freeze as they fall through colder air. This is <b>not</b> hail!']].map(([n,b])=>`<button class="flip"><div class="in"><div class="f"><svg viewBox="0 0 120 70"><ellipse cx="60" cy="22" rx="40" ry="14" fill="#9aa9b3"/>${n==='Snow'?'<text x="38" y="58" font-size="20" fill="#7fb6cf">✱ ✱ ✱</text>':n==='Hail'?'<circle cx="40" cy="50" r="7" fill="#e6f3fb" stroke="#7fb6cf"/><circle cx="64" cy="56" r="9" fill="#e6f3fb" stroke="#7fb6cf"/><circle cx="86" cy="48" r="6" fill="#e6f3fb" stroke="#7fb6cf"/>':n==='Drizzle'?[30,45,60,75,90].map(x=>`<circle cx="${x}" cy="${46+(x%20)}" r="1.6" fill="#2b7bd6"/>`).join(''):n==='Sleet'?'<path d="M40 40 v10 M80 42 v10" stroke="#2b7bd6" stroke-width="3"/><text x="52" y="60" font-size="16" fill="#7fb6cf">✱</text>':[34,52,70,88].map(x=>`<path d="M${x} 40 v14" stroke="#2b7bd6" stroke-width="3" stroke-linecap="round"/>`).join('')}</svg>${n}<small>tap me</small></div><div class="b">${b}</div></div></button>`).join('')}</div>
+<h3>Make a hailstone!</h3>
+<div class="scene"><svg viewBox="0 0 400 260" id="hl"><rect width="400" height="260" style="fill:var(--sky)"/>
+<path d="M60 70 q0 -40 50 -40 q20 -30 70 -20 q40 -20 80 10 q50 0 50 40 q0 30 -40 30 h-170 q-40 0 -40 -20z" fill="#7d8a96"/>
+<path d="M300 230 V110" stroke="#ff7a1a" stroke-width="3" stroke-dasharray="6 5"/><text x="306" y="200" font-size="12" font-weight="800" fill="#b84e00">warm air rises</text>
+<text x="140" y="56" font-size="12" font-weight="800" fill="#fff">storm cloud: very cold</text><rect y="240" width="400" height="20" fill="#6aa84f"/>
+<circle id="hs" cx="280" cy="230" r="5" fill="#2b7bd6" stroke="#fff" stroke-width="1.5"/></svg>
+<div style="padding:6px 10px"><div class="stage" id="hlT">1. A raindrop is sucked up into the storm cloud.</div><div class="row"><button class="btn mango" id="hlB">Start</button></div></div></div>
+${trick('Sleet = Slightly melted snow','<b>Sleet</b> = snow that half-melts on the way down (0–2°C). <b>Hail</b> = ice balls built layer by layer in a storm cloud.')}
+<h3>How a snowflake grows</h3>
+<div class="flow">${['Water vapour freezes around a speck of dust','Dust and air rise','More vapour freezes around it','The snowflake grows','It gets too heavy and falls'].map((x,k)=>`<div><b>${k+1}</b>${x}</div>`).join('')}</div>`,
+init(){initFlips();const h=document.getElementById('hs'),T=document.getElementById('hlT');let run=false;
+ document.getElementById('hlB').onclick=()=>{if(run)return;run=true;let t=0;const msgs=['1. A raindrop is sucked up into the storm cloud.','2. The air is colder up here, so it freezes.','3. It falls a little, then is pushed up again. More ice forms on it!','4. Layer after layer, it grows bigger.','5. Too heavy! The hailstone falls to the ground.'];
+  const tick=()=>{t+=.006;const loops=3;let y,x,r;if(t<1){const p=t*loops,f=p%1;y=f<.5?230-f*2*170:60+(f-.5)*2*80;x=280-t*120;r=5+Math.floor(p)*4+(f<.5?0:2)}else{const f=Math.min(1,(t-1)*3);y=140+f*95;x=160;r=19}
+   h.setAttribute('cy',y);h.setAttribute('cx',x);h.setAttribute('r',r);h.setAttribute('fill',r>7?'#e6f3fb':'#2b7bd6');h.setAttribute('stroke',r>7?'#7fb6cf':'#fff');
+   T.textContent=msgs[t<.12?0:t<.3?1:t<.6?2:t<1?3:4];if(t<1.34&&document.body.contains(h))requestAnimationFrame(tick);else run=false};tick()}},
+q:['How is a hailstone formed?',['Raindrops are sucked up into a storm cloud and layers of ice form on them','Snow melts as it falls','Fog freezes on the ground'],0,'Hail builds up layer by layer as it is pushed up and down inside a storm cloud.']},
+
+{k:'Stop 6 · Fog, mist and clouds',t:'Fog, mist and clouds',sub:'All three are made of tiny water droplets, but they are different.',
+html:`${pts(['<b>Fog</b> = water droplets hanging <b>near the ground</b>. Punjab, KP and upper Sindh often have thick winter fog.','How it forms: cold air from the north, then <b>warm, humid air</b> from the sea moves in, cools, and its vapour <b>condenses</b> into droplets.','If the droplets freeze: <b>freezing fog</b>.','<b>Mist</b>: like a kettle\'s steam. You can\'t see vapour, but you can see the droplets that condense from it.','Fog is <b>not</b> humidity. Humidity is invisible water <b>vapour</b> in the air; fog is visible <b>drops</b>.'])}
+<h3>Cloud or fog? Sort them</h3>
+${sorter('cf',['Clouds','Fog'],[['Found at higher altitude',0],['At ground level only',1],['Throughout the year',0],['Winters only',1],['Brings rain: part of the water cycle',0],['Does not precipitate water back',1],['Condensation happens high up',0],['Condensation close to the ground',1]])}
+${trick('Fog = a cloud that fell down to the ground','Clouds are <b>high</b>, all year, and give rain. Fog is <b>low</b>, in winter, and gives no rain.')}`,
+init(){initSorter('cf')},
+q:['Which is TRUE about fog?',['It is present at ground level only','It brings heavy rain','It exists all year round'],0,'Fog is at ground level, mostly in winter, and does not precipitate.']},
+
+{k:'Stop 7 · Uses of water',t:'What do we use water for?',sub:'Life on Earth depends on air and water.',
+html:`${sorter('us',['Home (domestic)','Farming','Industry'],[['Drinking and cooking',0],['Irrigating crops',1],['Generating electricity',2],['Cleaning',0],['Making fertilisers and pesticides',1],['Making iron and steel',2],['Textiles and leather',2],['Growing plants (plantation)',0],['Making medicines and chemicals',2]])}
+${pts(['Water supports <b>biodiversity</b> on land and in water, including habitats in forests.','It helps <b>prevent soil erosion</b> and is used for fun (recreation) too.'])}
+${trick('Three big users: Home, Farm, Factory','<b>H</b>ome: drink, cook, clean. <b>F</b>arm: irrigation, fertilisers. <b>F</b>actory: electricity, iron and steel, chemicals, medicines, textiles, food.')}`,
+init(){initSorter('us')},
+q:['Which is an INDUSTRIAL use of water?',['Making iron and steel','Drinking','Watering a garden'],0,'Industries use water to make electricity, iron and steel, chemicals, textiles and more.']},
+
+{k:'Stop 8 · Pakistan\'s water map',t:'Rivers, dams and barrages',sub:'Tap markers to explore. Then try the map challenge!',
+html:`${pkMap()}
+${pts(['Most of Pakistan is <b>arid</b> (dry). About <mark>65%</mark> of its water comes from the <b>Indus River system</b>.','Northern Pakistan has more of the world\'s highest peaks per km² than any other country. Water comes from <b>glacier melt, snow melt, rainfall and mountain runoff</b>.','Some water comes from <b>aquifers</b> underground, brought up by pumps and wells.','<b>Pipelines</b> carry water from reservoirs to cities; <b>canals</b> carry it to fields.'])}
+${trick('Dam vs barrage','<b>Dam</b> = a very thick, solid wall that <b>stores</b> water in a reservoir. <b>Barrage</b> = a type of dam with <b>many gates</b> that <b>controls the flow</b> and sends water into canals.')}`,
+init:initMap,
+q:['The Khanpur Dam is on which river?',['Hub','Sutlej','Haro'],2,'Khanpur Dam is on the Haro River and supplies Rawalpindi and Islamabad.']},
+
+{k:'Stop 9 · Water scarcity',t:'Running out of water',sub:'Press the button to travel through time.',
+html:`<div class="scene" style="padding:14px"><div class="bars"><div><span>1947</span><i id="b1" style="width:100%"></i><b>5,600 m³</b></div><div><span>2020</span><i id="b2" style="width:100%"></i><b id="b2t">?</b></div></div>
+<p class="hint">Water per person, per year, in Pakistan</p><button class="btn mango" id="tmB">Travel to 2020</button></div>
+${pts(['Our <b>population is growing faster</b> than the water supply. The <b>water table is getting lower</b>, so wells must be dug deeper.','<b>UNICEF:</b> about <b>4 billion</b> people (almost two-thirds of the world) face severe water scarcity for at least <b>one month</b> a year.','Over <b>2 billion</b> people live where the water supply is inadequate.','Building dams, reservoirs and barrages can cause <b>deforestation, mining</b> and <b>displacement</b> of people.'])}
+<h3>Why the shortage? Pretty Otters Play Cards During Gloomy Gales</h3>
+${letters('sc',[['P','Increasing <b>population</b>'],['O','<b>Overuse</b> of water'],['P','Water <b>pollution</b>'],['C','<b>Conflicts</b> over water resources'],['D','<b>Droughts</b>'],['G','<b>Global warming</b>'],['G','<b>Groundwater</b> pollution']])}
+<div class="num" style="text-align:left;margin-top:10px"><b>Solar tube wells</b> pump water from underground using sunshine, saving electricity and diesel.</div>`,
+init(){initLetters('sc');document.getElementById('tmB').onclick=()=>{document.getElementById('b2').style.width='17%';document.getElementById('b2t').textContent='less than 1,000 m³';boom(10)}},
+q:['How much water per person did Pakistan have in 1947?',['5,600 m³','1,000 m³','560 m³'],0,'5,600 m³ in 1947, but less than 1,000 m³ by 2020!']},
+
+{k:'Stop 10 · Indus floods',t:'Too much, then too little',sub:'Switch the season and compare how much water flows.',
+html:`<div class="scene" style="padding:14px"><div class="row"><button class="btn mango" id="snS">Summer (monsoon)</button><button class="btn alt" id="snW">Winter</button></div>
+<svg viewBox="0 0 400 130" style="margin-top:10px"><rect width="400" height="130" fill="#6aa84f"/><path d="M0 100 H130 Q140 100 140 112 H260 Q260 100 270 100 H400 V130 H0Z" fill="#8a6a4a"/><path d="M118 100 L126 76 L150 76 L140 100Z M282 100 L274 76 L250 76 L260 100Z" fill="#8a7a6a"/>
+<rect id="snR" x="140" y="76" width="120" height="36" fill="#2b7bd6"/><text x="292" y="72" font-size="11" font-weight="800" fill="#fff">embankment</text></svg>
+<div class="stage" id="snT">Summer: plenty of water from monsoon rain!</div></div>
+${pts(['When the Indus floods, it leaves a rich layer of <b>sediment</b> that makes fertile farmland.','<b>Embankment</b> = a high bank of <b>stone, earth or wood</b> that makes the riverbank taller and stronger, protecting land and buildings.','In <b>1947 and 1958</b>, the dams gave way and floods destroyed large areas.','<b>Winter</b> flow is only about <mark>10%</mark> of the summer flow.','<b>Climate change</b> has disturbed <b>monsoon</b> patterns: floods from glacial melt and river overflow in <b>2010 and 2022</b>, plus more intense heatwaves.'])}
+${trick('Preventing floods: Every Smart Dam Bends','<b>E</b>mbankments protect land · <b>S</b>tore excess water in tanks and reservoirs · <b>D</b>ams control flow and make hydroelectricity · <b>B</b>arrages direct water into canals and power stations.')}`,
+init(){const R=document.getElementById('snR'),T=document.getElementById('snT'),s=document.getElementById('snS'),w=document.getElementById('snW');
+ s.onclick=()=>{R.setAttribute('y',76);R.setAttribute('height',36);T.textContent='Summer: plenty of water from monsoon rain!';s.className='btn mango';w.className='btn alt'};
+ w.onclick=()=>{R.setAttribute('y',108);R.setAttribute('height',4);T.textContent='Winter: only about 10% of the summer flow.';w.className='btn mango';s.className='btn alt'}},
+q:['Climate change has disturbed the patterns of the ___ in Pakistan.',['mist','monsoon','fog'],1,'Climate change has disturbed monsoon patterns and increased heatwaves.']},
+
+{k:'Stop 11 · Solving the problem',t:'How can Pakistan solve its water problems?',sub:'Four big ideas. Tap to reveal them.',
+html:`${trick('Smart Children Rescue Pakistan','<b>S</b>tore water · <b>C</b>ontrol the flow · <b>R</b>educe wastage · stop <b>P</b>ollution')}
+${letters('so',[['S','<b>Store water</b> from times when there is plenty: tanks, dams and reservoirs. Reservoirs are also used for boating, fishing and fisheries.'],['C','<b>Control the flow</b> with barrages: their gates open and close to prevent floods and send water into canals and hydroelectric stations.'],['R','<b>Reduce wastage</b>: fix leaking pipes, tanks and reservoirs, and don\'t leave taps running! <b>WAPDA</b> (Water and Power Development Authority) helps manage water carefully.'],['P','Stop <b>pollution</b>: most of our water pollution comes from <b>sewage</b>. It spreads disease through drinking water and through crops (even fish) watered with polluted water.']])}
+<h3>Dam or barrage? Sort them</h3>
+${sorter('db',['Dam','Barrage','Both'],[['A very thick, solid wall',0],['Has many gates that open and close',1],['Makes a reservoir for boating and fishing',0],['Directs river water into canals',1],['Helps prevent floods',2],['Can send water to a hydroelectric power station',2]])}`,
+init(){initLetters('so');initSorter('db')},
+q:['Which organisation helps water supply companies manage water more carefully in Pakistan?',['KESC','WTO','WAPDA'],2,'WAPDA = Water and Power Development Authority.']},
+
+{k:'Stop 12 · Water supply',t:'From river to tap',sub:'How does water reach homes?',
+html:`<div class="grid">
+<div class="num" style="text-align:left"><div class="v">Cities</div><div class="k">Water comes through <b>pipes</b> to taps. Supply may be turned off in some areas so others get water, so people store water in <b>tanks</b>.</div></div>
+<div class="num" style="text-align:left"><div class="v">Villages</div><div class="k"><b>Hand pumps</b> and <b>tube wells</b>. Many people carry water in buckets from ponds, lakes and ditches.</div></div></div>
+${pts(['<b>Irrigation canals</b> carry river water to farmland far away.','<b>Desalination</b> removes <b>salt</b> from seawater to make it drinkable. It is used in Middle Eastern countries where fresh water is scarce.','Nature-based systems such as specially designed <b>wetlands</b> and <b>reed beds</b> can treat sewage.'])}
+<h3>Recycled water</h3>
+${pts(['Wastewater goes through sewage pipes to <b>treatment plants</b>, is cleaned, then goes back into rivers.','But <b>most sewage in Pakistan is not treated</b>, and many drains are <b>open</b>. Blocked drains overflow and spread germs and disease.','<b>Orangi, Karachi:</b> drains were blocked with plastic bags and rubbish. An NGO, the <mark>Orangi Pilot Project</mark>, helped people lay underground sewers.','<b>Primary treatment:</b> in big tanks, light material floats and is skimmed off by a <b>rotating arm</b>, while heavy material sinks. The liquid is filtered through <b>pumice, gravel or sand</b>, and chemicals make it harmless.','<b>Sludge</b> = the solid material. Bacteria are added to break it down.'])}
+${trick('Desalination = De-SALT-ination','Take the <b>salt</b> out of seawater and it becomes drinkable!')}`,
+q:['What is desalination?',['Removing salt from seawater to make it drinkable','Adding salt to rivers','Freezing seawater'],0,'Desalination separates salts from seawater.']},
+
+{k:'Stop 13 · Sewage treatment',t:'Clean the dirty water',sub:'Press Next to send wastewater through the treatment plant.',
+html:`<div class="scene"><svg viewBox="0 0 420 170" id="sw"><rect width="420" height="170" style="fill:var(--sky)"/>
+${[['Screens',10],['Grit',68],['Settle',126],['Aeration',184],['Sludge out',242],['Effluent',300],['Dry sludge',358]].map(([n,x],k)=>`<g class="swb" data-k="${k}"><rect x="${x}" y="60" width="52" height="56" rx="8" fill="#fff" stroke="#9aa9b3" stroke-width="2"/><text x="${x+26}" y="134" font-size="10" font-weight="800" text-anchor="middle" fill="var(--ink)">${n}</text></g>`).join('')}
+<path d="M10 88 H410" stroke="#9aa9b3" stroke-width="2" stroke-dasharray="3 5"/>
+<path id="swd" d="M0 -14 C-8 0 -10 6 0 12 C10 6 8 0 0 -14Z" fill="#7a5a30" transform="translate(36 88)"/></svg>
+<div style="padding:6px 10px"><div class="stage" id="swT">Dirty wastewater arrives from drains and sewers.</div><div class="row"><button class="btn mango" id="swB">Next</button><button class="btn alt" id="swR">Reset</button></div></div></div>
+<h3>Put the steps in order</h3>
+${orderGame('og',['Screens remove large objects','Grit removes smaller pieces','Tiny particles settle in sedimentation tanks','Aeration: oxygen is pumped in and bacteria break down waste','Sludge is separated from the water','Effluent (safe water) is released into waterways','Sludge is dried and used as fertiliser'])}
+<h3>What's in sewage?</h3>
+${pts(['Water from <b>drains</b>, rain running off buildings and roads, and liquid waste from <b>factories and farms</b>.','It contains <b>organic material</b> (human and animal waste), <b>harmful bacteria</b>, <b>harmful chemicals</b>, and <b>fertilisers or pesticides</b>.','Some drains empty into rivers and oceans, or seep into the ground and reach the <b>water table</b>.'])}
+<h3>Septic tanks</h3>
+<div class="flow">${['Sewage enters chamber 1','Solids settle, scum floats','Microbes digest the solids','Liquid flows to chamber 2','Sludge is removed by tanker and dried into fertiliser'].map((x,k)=>`<div><b>${k+1}</b>${x}</div>`).join('')}</div>`,
+init(){initOrder('og');const msgs=['1. Screens remove large objects like rags and plastic.','2. Grit removes smaller pieces of material.','3. Tiny particles settle at the bottom of sedimentation tanks.','4. Aeration tank: oxygen is pumped in and bacteria break down the remaining waste.','5. The sewage sludge is separated from the water.','6. Effluent: the water is now safe to release into waterways!','7. The sludge is dried out and can be used as fertiliser.'];
+ const cols=['#7a5a30','#7a5a30','#8a6a3a','#6a7a5a','#4a8ab0','#2b7bd6','#2b7bd6'];let n=-1;const d=document.getElementById('swd'),T=document.getElementById('swT');
+ const set=()=>{const x=n<0?36:36+n*58;d.setAttribute('transform',`translate(${x} 88)`);d.setAttribute('fill',n<0?'#7a5a30':cols[n]);T.textContent=n<0?'Dirty wastewater arrives from drains and sewers.':msgs[n];document.querySelectorAll('#sw .swb rect').forEach((r,k)=>r.setAttribute('stroke',k===n?'#ff7a1a':'#9aa9b3'));if(n===5)boom(30)};
+ document.getElementById('swB').onclick=()=>{if(n<6){n++;set()}};document.getElementById('swR').onclick=()=>{n=-1;set()};set()},
+q:['What are used to digest settled material in a septic tank?',['Biofuel','Microbes','Fertilisers'],1,'Microbes (tiny living things like bacteria) digest the solids.']},
+
+{k:'Stop 14 · Majeed Keerio wetland',t:'A wetland that cleans sewage, in 3D',sub:'Press Explode to pull the layers apart. Drag the slider to turn it.',
+html:`<div class="scene"><div class="stack3d"><div class="layers" id="lay">
+<div class="layer l1"><span>Waterproof basin</span></div><div class="layer l2"><span>Coarse gravel (distribution)</span></div><div class="layer l3"><span>Fine gravel filter</span></div><div class="layer l4"><span>Water level</span></div><div class="layer l5"><span>Wetland plants (reeds)</span></div></div></div>
+<div style="padding:6px 10px"><input type="range" id="layR" min="-80" max="20" value="-30" aria-label="Turn the model"><div class="row"><button class="btn mango" id="layB">Explode</button></div><div class="mapinfo" id="layI">Wastewater flows in from a pipe at one end, filters through, and comes out clean at the other.</div></div></div>
+<h3>The story of Majeed Keerio</h3>
+${pts(['A village on the outskirts of <b>Nawabshah</b> in Sindh. Most people are <b>farmers</b> or livestock herders.','The water supply shrank, forests began to die, and <b>blocked open drains</b> sent waste into homes.','With <b>UN-Habitat</b> and <b>WWF-Pakistan</b>, an NGO built <mark>Pakistan\'s first biological wastewater treatment plant</mark>.','The wetland is a <b>shallow basin</b> filled with sand or gravel and planted with plants that like wet, polluted water.','<b>Microbes</b> break down the sewage, and the water filters through gravel and sand.','The clean water can be used for almost everything <b>except drinking and cooking</b>: crops, animal food and local forests.'])}`,
+init(){const L=document.getElementById('lay'),R=document.getElementById('layR'),I=document.getElementById('layI');let ex=false;const upd=()=>L.style.transform=`rotateX(60deg) rotateZ(${R.value}deg)`;R.oninput=upd;upd();
+ document.getElementById('layB').onclick=e=>{ex=!ex;L.classList.toggle('ex',ex);e.target.textContent=ex?'Stack it':'Explode';I.innerHTML=ex?'Bottom to top: <b>waterproof basin</b> → <b>coarse gravel</b> (spreads the water) → <b>fine gravel</b> (filters it) → <b>water</b> → <b>reeds</b>, whose roots host microbes that eat the sewage.':'Wastewater flows in from a pipe at one end, filters through, and comes out clean at the other.'};
+ L.onclick=e=>{const l=e.target.closest('.layer');if(l)I.innerHTML='<b>'+l.textContent+'</b>: '+({l1:'stops dirty water leaking into the ground.',l2:'spreads the incoming water evenly (and collects it at the end).',l3:'traps tiny particles as water seeps through.',l4:'polluted water sits just below the surface.',l5:'plants that grow well in very wet, polluted water.'})[[...l.classList].find(c=>/^l\d$/.test(c))]}},
+q:['What is special about the Majeed Keerio plant?',['It is Pakistan\'s first biological wastewater treatment plant, using a wetland','It turns seawater into drinking water','It is a large dam'],0,'A wetland with plants, gravel and microbes treats the village\'s wastewater naturally.']},
+
+{k:'Stop 15 · Water pollution',t:'What pollutes our water?',sub:'Some pollution you can see, and some you can\'t!',
+html:`${sorter('pl',['We can SEE it','We CAN\'T see it'],[['Plastic bottles and cans',0],['Pesticides and weedkillers',1],['Oil floating on water',0],['Drugs such as antibiotics',1],['Blue or green algae',0],['Radioactive waste',1],['Factory chemicals that colour water',0],['Fertilisers soaking into the water table',1]])}
+${pts(['Rivers fill with rubbish: shoes, clothing, plastic, shopping trolleys, even <b>bikes</b>!','<b>Plastic</b> traps animals in bags and fishing lines. Birds and mammals mistake it for food and <b>starve</b>.','Sunlight, wind and waves break plastic into <mark>microplastics</mark>, found even in the <b>Mariana Trench</b>, the deepest part of the Pacific Ocean.','<b>Algae</b> grow in water with lots of <b>nitrogen</b> from fertilisers and waste.','Clean-up ideas: <b>floating barriers</b> to trap rubbish, <b>microbots</b> (tiny robots) to remove lead, arsenic and mercury, and <b>microbes</b> that digest pollutants.'])}
+<h3>The water table: precious!</h3>
+<div class="numgrid">
+<button class="num hide"><div class="v">99%</div><div class="k">of Earth's liquid fresh water is groundwater (the water table)</div></button>
+<button class="num hide"><div class="v">½</div><div class="k">of the water used in homes around the world</div></button>
+<button class="num hide"><div class="v">25%</div><div class="k">of all water used for irrigation</div></button></div>
+<p class="hint">The water table is usually <b>pure</b> and needs little treatment. Most people in rural areas drink it, using wells and pumps. An <b>aquifer</b> is an underground store of water.</p>
+${trick('4 polluters: Some Children Rub Animals','<b>S</b>ewage · <b>C</b>hemicals from mining, farming and factories · <b>R</b>ubbish from industry · <b>A</b>nimal and human waste')}`,
+init(){initSorter('pl');initNums()},
+q:['What are microplastics?',['Tiny pieces of plastic broken down by sunlight, wind and waves','A kind of fish food','Clean drinking water'],0,'Plastic in the sea breaks down into microplastics, found even in the Mariana Trench.']},
+
+{k:'Stop 16 · Biogas',t:'Turn waste into energy!',sub:'Press the button to feed the biogas plant.',
+html:`<div class="scene"><svg viewBox="0 0 400 200" id="bg"><rect width="400" height="200" style="fill:var(--sky)"/><rect y="150" width="400" height="50" fill="#8a6a4a"/>
+<path d="M140 150 Q140 70 200 70 Q260 70 260 150Z" fill="#9aa9b3" stroke="#6b7a86" stroke-width="3"/><rect x="150" y="110" width="100" height="40" fill="#6b5030" id="bgS"/>
+${[170,190,210,230].map((x,k)=>`<circle class="mic" cx="${x}" cy="${126+(k%2)*10}" r="4" fill="#7fd17f"/>`).join('')}
+<path d="M40 120 L150 128" stroke="#6b5030" stroke-width="10"/><text x="20" y="110" font-size="12" font-weight="800" fill="var(--ink)">waste in</text>
+<path d="M200 70 V30 H320" stroke="#6b7a86" stroke-width="6" fill="none"/><g id="bgF" opacity="0"><path d="M330 30 C318 10 330 0 334 -6 C340 6 352 12 340 30Z" fill="#ff7a1a" transform="translate(0 10)"/></g>
+<path d="M260 140 L340 150" stroke="#5a4020" stroke-width="8"/><text x="300" y="176" font-size="12" font-weight="800" fill="#fff">fertiliser out</text>
+<text x="230" y="22" font-size="12" font-weight="800" fill="var(--ink)">gas!</text></svg>
+<div style="padding:6px 10px"><div class="stage" id="bgT">A biogas tank sits in a warm village.</div><div class="row"><button class="btn mango" id="bgB">Add animal waste</button></div></div></div>
+${pts(['<b>Biogas</b> is like natural gas, made of <b>methane, carbon dioxide</b> and other gases.','Human and animal waste goes into the tank, and <b>microbes</b> digest it to make gas.','The leftover material is <b>safe to use as fertiliser</b>.','More than <mark>4,000</mark> small biogas plants have been set up in rural Pakistan.','Biogas plants need <b>warmth</b>, so warm places are ideal.'])}
+${trick('Biogas solves TWO problems at once','Gets rid of <b>waste</b> and gives <b>energy</b>. Uses: burn it in <b>stoves and boilers</b>, make <b>electricity and heat</b>, and, after treatment, use it as <b>vehicle fuel</b>.')}
+<h3>Sustainable water management</h3>
+${pts(['It meets today\'s environmental, social and economic needs <b>without spoiling</b> the ability to meet them in the <b>future</b>.','<b>Cleaning the rivers:</b> local authorities help farmers and make factory owners improve drainage, dispose of waste properly and prevent runoff.'])}`,
+init(){let n=0;const T=document.getElementById('bgT'),F=document.getElementById('bgF');const m=['A biogas tank sits in a warm village.','Waste goes in. Microbes start digesting it…','Gas collects at the top of the dome!','Light the stove: free cooking gas! The leftovers become fertiliser.'];
+ document.getElementById('bgB').onclick=()=>{n=Math.min(3,n+1);T.textContent=m[n];document.getElementById('bg').classList.toggle('live',n>=1);F.setAttribute('opacity',n>=3?1:0);if(n===3)boom(50)}},
+q:['What kind of sewage treatment turns sewage into a useful gas?',['A biogas plant','Desalination','A barrage'],0,'Biogas plants use microbes to turn waste into gas for cooking, heat and electricity.']},
+
+{k:'Final challenge',t:'The Big Water Quiz',sub:'10 questions. Can you get them all?',html:`<div id="fq"></div>`,init(){quiz()}}
+];
+
+/* ---------- final quiz ---------- */
+const POOL=[
+['___ has more under glaciers than any other country in the world.',['Canada','USA','Pakistan'],2],
+['The hydrologic cycle describes how all water in the ___ moves between oceans, land and air.',['Hydrosphere','Stratosphere','Lithosphere'],0],
+['___% of the world\'s water is fresh water.',['3','5','7.5'],0],
+['The Khanpur Dam is on the ___ River.',['Hub','Sutlej','Haro'],2],
+['___ valleys are formed when fast-flowing water cuts through mountain rocks.',['V-shaped','U-shaped','Rift'],0],
+['Climate change has disturbed patterns of the ___ in Pakistan.',['Mist','Monsoon','Fog'],1],
+['___ helps water supply companies manage water more carefully.',['KESC','WTO','WAPDA'],2],
+['___ are used to digest settled material in a septic tank.',['Biofuel','Microbes','Fertilisers'],1],
+['Most of Pakistan\'s water comes from…',['the Indus River system','the sea','desalination'],0],
+['About 70% of Pakistan\'s rain comes from…',['winter snow','the summer monsoon','spring fog'],1],
+['In winter, the Indus flow is only about ___ of the summer flow.',['10%','50%','90%'],0],
+['Most of our water pollution comes from…',['sewage','rain','glaciers'],0],
+['Sublimation is when…',['solid changes straight to gas','gas changes to liquid','liquid changes to solid'],0],
+['Sleet forms when…',['snowflakes start to melt as they fall','water evaporates','fog freezes'],0],
+['Which is true about fog?',['It forms at ground level','It brings heavy rain','It is invisible vapour'],0],
+['The Orangi Pilot Project in Karachi helped people…',['build underground sewers','build a dam','make biogas'],0],
+['What does a barrage have that helps control water flow?',['Many gates','Solar panels','A rotating arm'],0],
+['Biogas is mainly made of…',['methane and carbon dioxide','oxygen','salt'],0],
+['Effluent is…',['treated water safe to release into waterways','solid waste','a kind of glacier'],0],
+['Water per person in Pakistan in 2020 was…',['less than 1,000 m³','5,600 m³','10,000 m³'],0],
+['The largest glacier in Pakistan is…',['Siachen','Khumbu','Rongbuk'],0]];
+function quiz(){
+ const box=document.getElementById('fq');const qs=[...POOL].sort(()=>Math.random()-.5).slice(0,10);let i=0,score=0;
+ const show=()=>{if(i>=qs.length){const msg=score>=9?'Water wizard!':score>=7?'Great work, nearly there!':'Good try! Revisit the stops and play again.';
+   box.innerHTML=`<div class="scene" style="text-align:center;padding:24px"><div class="big">${score}/10</div><h2 style="margin:8px 0">${msg}</h2><p class="sub">Stars collected on the trip: <b>${Object.keys(state.stars).length} of ${S.filter(s=>s.q).length}</b></p><button class="btn mango" id="again">Play again</button></div>`;
+   if(score>=7)boom(160);document.getElementById('again').onclick=quiz;return}
+  const [q,o,a]=qs[i];box.innerHTML=`<div class="check"><div class="kicker">Question ${i+1} of 10 · Score ${score}</div><div class="qt">${q}</div><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div></div>`;
+  box.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||box.dataset.lock)return;box.dataset.lock=1;const k=+b.dataset.k;
+   box.querySelectorAll('.opt')[a].classList.add('right');if(k===a){score++;boom(20)}else b.classList.add('wrong');
+   setTimeout(()=>{delete box.dataset.lock;i++;show()},1100)}};
+ delete box.dataset.lock;show();
+}
+
+/* ---------- star question ---------- */
+function check(i,[q,o,a,why]){
+ const got=state.stars[i];
+ return `<div class="check" id="ck"><div class="kicker">Star question</div><div class="qt">${q}</div><div class="opts">${o.map((x,k)=>`<button class="opt${got&&k===a?' right':''}" data-k="${k}">${x}</button>`).join('')}</div>
+ <div class="why${got?' show':''}" id="why"><span class="earn"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#ff9a1f" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>Star earned!</span> ${why}</div></div>`}
+function bindCheck(i,a){const ck=document.getElementById('ck');if(!ck)return;
+ ck.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const k=+b.dataset.k;
+  if(k===a){b.classList.add('right');document.getElementById('why').classList.add('show');if(!state.stars[i]){state.stars[i]=1;save();stars();boom(60)}}
+  else{b.classList.add('wrong');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}}
+
+/* ---------- navigation ---------- */
+const dots=document.getElementById('dots');dots.innerHTML=S.map(()=>'<i></i>').join('');
+function stars(){document.getElementById('starN').textContent=Object.keys(state.stars).length}
+function go(i){
+ state.i=Math.max(0,Math.min(S.length-1,i));save();const s=S[state.i];
+ app.innerHTML=`<section class="step"><div class="kicker">${s.k}</div><h2>${s.t}</h2><p class="sub">${s.sub}</p>${s.html}${s.q?check(state.i,s.q):''}</section>`;
+ if(s.init)s.init();if(s.q)bindCheck(state.i,s.q[2]);
+ document.getElementById('where').textContent=state.i===0?'Start':state.i===S.length-1?'Finish line':`Stop ${state.i} of ${S.length-2}`;
+ document.getElementById('boat').style.left=(2+state.i/(S.length-1)*94)+'%';
+ dots.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k<=state.i));
+ document.getElementById('back').disabled=state.i===0;document.getElementById('back').style.opacity=state.i===0?.4:1;
+ document.getElementById('next').textContent=state.i===0?'Start the trip':state.i===S.length-2?'Final challenge':state.i===S.length-1?'Back to start':'Next stop';
+ stars();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('next').onclick=()=>go(state.i===S.length-1?0:state.i+1);
+document.getElementById('back').onclick=()=>go(state.i-1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(state.i+1);if(e.key==='ArrowLeft')go(state.i-1)});
+
+/* ---------- confetti ---------- */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boom(n){if(reduce)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ff9a1f','#1aa3b8','#ffe27a','#7cbf5a','#e5484d'];
+ for(let k=0;k<n;k++)parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:-Math.random()*10-3,c:cols[k%5],r:Math.random()*6+4,a:Math.random()*6});
+ if(!raf)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+ parts=parts.filter(p=>p.y<cv.height+20);raf=parts.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),null)}
+
+go(state.i);
+}
+</script>
+</body></html>
