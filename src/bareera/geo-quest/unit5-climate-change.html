@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bareera's Climate Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful travel-journal for a Grade 7 girl; warm, encouraging, never babyish.
+   IDEA: the whole wizard is a boat trip down the Indus, from glacier to Arabian Sea; each stop is a lesson.
+   PICTURE: one large animated scene per stop (a meander you can grow into an oxbow lake, a delta you build, a flood you trigger).
+   COLOUR and TYPE: river teal dominant, sand/earth support, mango accent; Baloo 2 headings, Nunito body.
+   LAYOUT: sticky river progress bar on top, scene, then learn points and a game, then a star question; Back/Next pinned at the bottom. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fc,#0d1626);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#12313a,#e6f4f3);--soft:light-dark(#5a7680,#9dbcc2);
+--river:#2b6cb0;--deep:light-dark(#1d4e89,#8cc4ff);--sand:light-dark(#f1dfb2,#5a4a2a);--earth:light-dark(#a0784a,#c9a06a);
+--grass:light-dark(#7cbf5a,#5f9f44);--mango:#ff7a1a;--ok:#22a06b;--bad:#e5484d;--line:light-dark(#dbe4f2,#26364f);--sky:light-dark(#e8f7fb,#0f2730)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(28px,5.5vw,40px)}h3{font-size:21px;margin:18px 0 6px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(4vw,14px) 8px;border-bottom:1px solid var(--line)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.stars{display:flex;align-items:center;gap:5px;color:var(--mango);white-space:nowrap}
+.track{position:relative;height:26px;margin-top:6px}
+.water{position:absolute;inset:9px 0;border-radius:9px;background:linear-gradient(90deg,#6fb8ff,#ffd24a 50%,#ff7a1a 75%,#e5484d)}
+.dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7}
+.dots i.on{background:var(--mango);opacity:1}
+.boat{position:absolute;top:-2px;width:34px;height:26px;transform:translateX(-50%);transition:left .6s cubic-bezier(.5,1.6,.5,1)}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+.step{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.kicker{color:var(--deep);font-weight:800;font-size:15px;margin-bottom:4px}
+.sub{color:var(--soft);margin:6px 0 12px}
+.scene{background:var(--card);border-radius:22px;padding:10px;box-shadow:0 6px 24px rgba(29,78,137,.14);margin:12px 0}
+.scene svg{display:block;width:100%;height:auto;max-height:460px}
+.pts{list-style:none;padding:0;margin:8px 0}
+.pts li{background:var(--card);border-radius:14px;padding:10px 14px 10px 44px;margin:8px 0;position:relative;border:1px solid var(--line)}
+.pts li::before{content:"";position:absolute;left:14px;top:16px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bff1f7,var(--river))}
+b{color:var(--deep)}
+mark{background:#ffe27a;color:#3a2a00;border-radius:4px;padding:0 3px}
+.trick{background:light-dark(#fff3df,#3a2a12);border:2px dashed var(--mango);border-radius:18px;padding:12px 14px;margin:12px 0}
+.trick strong{display:block;font-family:'Baloo 2',Nunito,sans-serif;font-size:19px;color:light-dark(#b55e00,#ffc36e)}
+.btn{background:var(--river);color:#fff;border:0;border-radius:14px;padding:11px 18px;min-height:46px;font-weight:800;box-shadow:0 3px 0 var(--deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:1px solid var(--line)}
+.btn.mango{background:var(--mango);box-shadow:0 3px 0 #b84e00}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--mango);height:34px}
+.stage{font-family:'Baloo 2',Nunito,sans-serif;font-size:20px;color:var(--deep);min-height:28px}
+/* flip cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.flip{perspective:900px;height:210px;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:10px;display:flex;flex-direction:column}
+.flip .f{background:var(--card);border:2px solid var(--line);align-items:center;justify-content:center;text-align:center;font-family:'Baloo 2',Nunito,sans-serif;font-size:21px}
+.flip .f svg{width:100%;max-height:120px}
+.flip .f small{font-family:Nunito;font-size:13px;color:var(--soft)}
+.flip .b{transform:rotateY(180deg);background:var(--deep);color:#fff;font-size:14.5px;line-height:1.4;overflow:auto}
+.flip .b b{color:#ffe27a}
+/* sorting game */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:30px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip.sel{border-color:var(--mango);background:light-dark(#fff3df,#3a2a12);transform:scale(1.04)}
+.chip.done{display:none}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.bin{border:2px dashed var(--river);border-radius:18px;background:var(--card);padding:10px;min-height:110px;text-align:left}
+.bin h4{margin:0 0 6px;font-family:'Baloo 2',Nunito,sans-serif;font-size:18px;color:var(--deep)}
+.bin .put{display:block;font-size:13.5px;background:light-dark(#e3f6ef,#17392c);border-radius:10px;padding:4px 8px;margin:4px 0;color:light-dark(#11623f,#a6e8c8)}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{font-size:14px;color:var(--soft)}
+/* reveal letters */
+.letters{display:grid;gap:8px}
+.letter{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;min-height:52px;text-align:left;width:100%}
+.letter .L{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mango);color:#fff;font-family:'Baloo 2',Nunito,sans-serif;font-size:24px;display:grid;place-items:center}
+.letter .t{opacity:0;transition:opacity .4s}
+.letter.on .t{opacity:1}
+.letter .q{color:var(--soft);font-size:14px}
+.letter.on .q{display:none}
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th{background:var(--deep);color:#fff;text-align:left;padding:8px}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;font-weight:800;color:var(--deep)}}
+/* star question */
+.check{background:linear-gradient(135deg,light-dark(#e6f8fb,#123038),var(--card));border:2px solid var(--river);border-radius:22px;padding:14px;margin-top:20px}
+.check .qt{font-weight:800;margin:4px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:48px;font-weight:600}
+.opt.right{border-color:var(--ok);background:light-dark(#e3f6ef,#17392c)}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fde8e8,#3a1a1c)}
+.why{margin-top:10px;font-size:15px;display:none}
+.why.show{display:block}
+.earn{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--mango)}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px}
+.nav .btn{flex:1;max-width:220px}
+/* animations */
+.flowing{stroke-dasharray:12 14;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.ping circle{fill:none;stroke:var(--mango);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.ping.go circle{animation:ping 1.6s ease-out}
+.ping.go circle:nth-child(2){animation-delay:.3s}.ping.go circle:nth-child(3){animation-delay:.6s}
+@keyframes ping{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+.fp .flood{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform 1s}
+.fp .silt{opacity:0;transition:opacity .8s}.fp .crops{opacity:0;transition:opacity .8s}
+.fp.s2 .flood,.fp.s3 .flood{transform:scaleY(1)}
+.fp.s3 .silt,.fp.s4 .silt{opacity:1}.fp.s4 .crops{opacity:1}
+.dl .sand{transform:scale(var(--k,0));transform-origin:200px 92px;transition:transform .9s cubic-bezier(.4,1.4,.5,1)}
+.dl .br{opacity:0;transition:opacity .6s}.dl .br.on{opacity:1}
+.ox .lake{opacity:0;transition:opacity .5s}.ox.cut .lake{opacity:1}.ox.cut .loop,.ox.cut #oxEro,.ox.cut #oxDep{opacity:0}
+.ox .cutline{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .9s}.ox.cut .cutline{stroke-dashoffset:0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.big{font-family:'Baloo 2',Nunito,sans-serif;font-size:clamp(44px,10vw,72px);color:var(--mango);line-height:1}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.num{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;min-height:96px}
+.num .v{font-family:'Baloo 2',Nunito,sans-serif;font-size:26px;color:var(--deep);white-space:nowrap}
+.num .k{font-size:14px;color:var(--soft)}
+.num.hide .v{filter:blur(8px)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.flow div{flex:1 1 120px;background:var(--card);border:2px solid var(--river);border-radius:14px;padding:8px;text-align:center;font-size:14.5px}.flow b{display:block;font-family:'Baloo 2',Nunito,sans-serif;font-size:20px;color:var(--mango)}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 18s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:dr 3s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.chip.sel{border-color:var(--ok);background:light-dark(#e3f6ef,#17392c)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top">
+  <div class="toprow"><span><a href="index.html" style="color:var(--deep);text-decoration:none;margin-right:10px">← All units</a><span id="where">Stop 1</span></span><span class="stars"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#ff9a1f" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="starN">0</span> stars</span></div>
+  <div class="track"><div class="water"></div><div class="dots" id="dots"></div>
+    <svg class="boat" id="boat" viewBox="0 0 34 26"><circle cx="17" cy="13" r="11" fill="#2b6cb0" stroke="#fff" stroke-width="2"/><path d="M10 9 q5 -3 7 2 q2 5 -3 6 q-5 0 -4 -8z M19 7 q6 0 6 6 q-3 4 -6 1z" fill="#5fae5a"/></svg>
+  </div>
+</header>
+<main id="app"></main>
+<nav class="nav"><button class="btn alt" id="back">Back</button><button class="btn mango" id="next">Next stop</button></nav>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const app=document.getElementById('app');
+let state={i:0,stars:{}};
+try{const s=JSON.parse(localStorage.getItem('climateQuest')||'null');if(s&&typeof s.i==='number')state=s}catch(e){}
+const save=()=>{try{localStorage.setItem('climateQuest',JSON.stringify(state))}catch(e){}};
+
+/* ---------- reusable widgets ---------- */
+const trick=(t,body)=>`<div class="trick"><strong>${t}</strong>${body}</div>`;
+const pts=a=>`<ul class="pts">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const letters=(id,a)=>`<div class="letters" id="${id}">${a.map(([L,t])=>`<button class="letter"><span class="L">${L}</span><span><span class="q">Tap to reveal</span><span class="t">${t}</span></span></button>`).join('')}</div>`;
+const sorter=(id,bins,items)=>`<p class="hint">Tap a card, then tap the box where it belongs.</p><div class="chips" id="${id}-c">${items.map(([t,b],k)=>`<button class="chip" data-b="${b}" data-k="${k}">${t}</button>`).join('')}</div><div class="bins" id="${id}-b">${bins.map((b,k)=>`<button class="bin" data-b="${k}"><h4>${b}</h4></button>`).join('')}</div><p class="hint" id="${id}-m"></p>`;
+function initSorter(id){
+  const c=document.getElementById(id+'-c'),b=document.getElementById(id+'-b'),m=document.getElementById(id+'-m');let sel=null;
+  c.onclick=e=>{const x=e.target.closest('.chip');if(!x)return;c.querySelectorAll('.chip').forEach(k=>k.classList.remove('sel'));sel=x;x.classList.add('sel')};
+  b.onclick=e=>{const bin=e.target.closest('.bin');if(!bin||!sel)return;
+    if(sel.dataset.b===bin.dataset.b){const p=document.createElement('span');p.className='put';p.textContent=sel.textContent;bin.appendChild(p);sel.classList.add('done');sel=null;
+      const left=c.querySelectorAll('.chip:not(.done)').length;m.textContent=left?`${left} left. Keep going!`:'All sorted. Brilliant!';if(!left)boom(40)}
+    else{bin.classList.remove('shake');void bin.offsetWidth;bin.classList.add('shake');m.textContent='Not quite. Think again!'}};
+}
+function initLetters(id){document.getElementById(id).onclick=e=>{const l=e.target.closest('.letter');if(l)l.classList.add('on')}}
+function initFlips(){document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'))}
+function initNums(){document.querySelectorAll('.num.hide').forEach(n=>n.onclick=()=>n.classList.remove('hide'))}
+
+/* ---------- little pictures ---------- */
+const pic={
+whale:`<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#2b6cb0" opacity=".25"/><path d="M14 46 C30 24 80 24 96 42 L112 30 L106 46 L114 60 L96 50 C80 66 30 64 14 46Z" fill="#3b5f8a"/><circle cx="26" cy="42" r="2" fill="#fff"/></svg>`,
+turtle:`<svg viewBox="0 0 120 80"><rect y="50" width="120" height="30" fill="#f1dfb2"/><ellipse cx="60" cy="44" rx="28" ry="18" fill="#3f8f5a"/><path d="M44 36 l8 8 l-8 8 M76 36 l-8 8 l8 8" stroke="#2c6b42" stroke-width="2" fill="none"/><circle cx="92" cy="42" r="8" fill="#6aae7a"/><ellipse cx="36" cy="58" rx="8" ry="4" fill="#6aae7a"/><ellipse cx="84" cy="58" rx="8" ry="4" fill="#6aae7a"/></svg>`,
+bear:`<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#cfe9f2"/><path d="M0 60 H70 L80 80 H0Z" fill="#fff"/><rect x="70" y="62" width="50" height="18" fill="#2b6cb0"/><ellipse cx="40" cy="48" rx="24" ry="13" fill="#f4f1e8"/><circle cx="64" cy="40" r="9" fill="#f4f1e8"/><circle cx="68" cy="38" r="1.6" fill="#333"/><circle cx="72" cy="41" r="1.8" fill="#333"/><rect x="22" y="56" width="7" height="8" fill="#f4f1e8"/><rect x="48" y="56" width="7" height="8" fill="#f4f1e8"/></svg>`,
+coral:`<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#2b6cb0" opacity=".3"/><g stroke-width="5" stroke-linecap="round" fill="none"><path d="M34 76 V50 M34 58 l-12 -14 M34 54 l12 -16 M46 38 l-4 -10 M22 44 l-2 -10" stroke="#ff8fa3"/><path d="M80 76 V48 M80 58 l-12 -14 M80 54 l12 -16 M92 38 l4 -10 M68 44 l-2 -10" stroke="#f4f1e8"/></g><text x="58" y="14" font-size="9" fill="#12313a">healthy → bleached</text></svg>`,
+fish:`<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#2b6cb0" opacity=".25"/><path d="M30 40 C46 22 76 24 86 40 C76 56 46 58 30 40Z" fill="#ff9a1f"/><path d="M86 40 L104 28 V52Z" fill="#ff9a1f"/><circle cx="42" cy="38" r="3" fill="#12313a"/><circle cx="18" cy="24" r="3" fill="none" stroke="#fff"/><circle cx="12" cy="14" r="2" fill="none" stroke="#fff"/></svg>`,
+bird:`<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#ffe8c7"/><circle cx="96" cy="18" r="10" fill="#ff9a1f"/>${[[20,40],[40,30],[60,44],[34,56]].map(([x,y])=>`<path d="M${x} ${y} q8 -8 14 0 q6 -8 14 0" stroke="#12313a" stroke-width="3" fill="none"/>`).join('')}</svg>`
+};
+
+/* ---------- the stops ---------- */
+const S=[
+{k:'Welcome',t:'Hi Bareera! Ready to cool the planet?',sub:'This trip covers <b>Unit 5: Climate Change</b>. The thermometer at the top fills up as you go.',
+html:`<div class="scene"><svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#10284a"/>
+${[[30,30],[80,60],[150,20],[260,40],[330,25],[370,70],[200,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}
+<circle cx="350" cy="50" r="22" fill="#ffc94a"/><g class="spin"><circle cx="200" cy="150" r="70" fill="#2b6cb0"/><path d="M160 110 q20 -10 30 10 q10 20 -10 30 q-20 5 -25 -15z M215 125 q25 -5 35 15 q5 25 -20 30 q-25 -10 -15 -45z M170 175 q20 -5 30 10 q-10 12 -30 5z" fill="#5fae5a"/></g>
+<circle cx="200" cy="150" r="82" fill="none" stroke="#ff7a1a" stroke-width="6" opacity=".35"/>
+<text x="18" y="190" font-size="13" font-weight="800" fill="#fff">Our planet is getting warmer… let's find out why!</text></svg></div>
+${pts(['Each stop has a <b>picture to play with</b>, key points, and a <b>star question</b>.','There are <b>13 stars</b> to collect, and a <b>Big Climate Quiz</b> at the end.','Orange dashed boxes are <b>memory tricks</b>. Say them out loud!'])}
+<div class="row"><button class="btn alt" id="reset">Start again</button></div>`,
+init(){document.getElementById('reset').onclick=()=>{state={i:0,stars:{}};save();go(0)}}},
+
+{k:'Stop 1 · Weather vs climate',t:'Weather or climate?',sub:'They sound the same, but they are different!',
+html:`<div class="grid">
+<div class="num"><div class="v">Weather</div><div class="k">The <b>current</b> conditions of the air in a place. It <b>changes all the time</b>. Studied by <b>meteorology</b>.</div></div>
+<div class="num"><div class="v">Climate</div><div class="k">A place's <b>long-term</b>, average weather and seasons. It changes over <b>30 years</b>. Studied by <b>climatology</b>.</div></div></div>
+${trick('Weather is your outfit, climate is your wardrobe','Weather = what you wear <b>today</b>. Climate = the clothes you keep for the <b>whole year</b>, built up over many years.')}
+<h3>Sorting game</h3>
+${sorter('wc',['Weather','Climate'],[['It is raining in Lahore today',0],['Karachi is usually warm all year',1],['A storm is coming tomorrow',0],['The average over 30 years',1],['Changes all the time',0],['Summers in Sindh are usually very hot',1],['Studied by meteorology',0],['Studied by climatology',1]])}`,
+init(){initSorter('wc')},
+q:['Climate is a place\'s long-term weather, measured over about…',['1 day','1 month','30 years'],2,'Weather changes all the time; climate changes over 30 years.']},
+
+{k:'Stop 2 · Global warming',t:'Earth is getting warmer',sub:'Watch the temperature line from NASA climb.',
+html:`<div class="scene"><svg viewBox="0 0 400 200" id="tc">
+<rect width="400" height="200" style="fill:var(--sky)"/>
+<line x1="40" y1="120" x2="390" y2="120" stroke="var(--soft)" stroke-dasharray="4 4"/>
+<text x="6" y="124" font-size="11" fill="var(--soft)">0.0</text><text x="6" y="44" font-size="11" fill="var(--soft)">+1.0</text><text x="6" y="164" font-size="11" fill="var(--soft)">−0.4</text>
+${[1970,1980,1990,2000,2010,2020].map((y,k)=>`<text x="${40+k*66}" y="194" font-size="11" fill="var(--soft)">${y}</text>`).join('')}
+<polyline class="draw" fill="none" stroke="#e5484d" stroke-width="3.5" stroke-linejoin="round" points="${[-.05,-.3,-.1,-.25,-.15,-.35,-.1,-.2,0,-.1,.05,-.15,.1,0,.15,.05,.2,.1,.3,.15,.4,.25,.35,.45,.4,.5,.55,.45,.6,.7,.65,.8,.9,.75,.95,.85].map((v,k)=>`${40+k*10},${120-v*80}`).join(' ')}"/>
+<text x="250" y="30" font-size="13" font-weight="800" fill="#e5484d">warmer and warmer</text></svg>
+<p class="hint" style="padding:0 10px;margin:4px 0">Rough shape of the NASA chart in your book (1970–2022)</p><div class="row" style="padding:0 10px 10px"><button class="btn alt" id="tcB">Draw it again</button></div></div>
+${pts(['<b>Climate change</b> = a change in the Earth\'s <mark>normal weather patterns</mark>.','The Earth is getting warmer. This is called <b>global warming</b>.','Since the <b>1980s</b>, each decade has been warmer than the one before.','The warmest 7 years were all since <b>2015</b>. Top three: <b>2016, 2019, 2020</b>.','Land and oceans warmed by <b>0.65°C to 1.06°C</b> between 1880 and 2012.','Scientists measure this with <b>weather stations, balloons and satellites</b>.'])}
+${trick('Our Volcano Gasps','What changes Earth\'s temperature: <b>O</b>ceans moving heat around · <b>V</b>olcanic eruptions (dust blocks the Sun) · <b>G</b>ases in the atmosphere.')}`,
+init(){document.getElementById('tcB').onclick=()=>{const p=document.querySelector('#tc .draw');p.classList.remove('draw');void p.getBoundingClientRect();p.classList.add('draw')}},
+q:['What is "global warming"?',['The Earth\'s temperature rising over time','Weather on one hot day','The ozone layer getting thicker'],0,'Global warming = the Earth\'s temperature rising over time.']},
+
+{k:'Stop 3 · Greenhouse effect',t:'Turn up the greenhouse gases',sub:'Drag the slider. Watch how much heat gets trapped.',
+html:`<div class="scene"><svg viewBox="0 0 400 240" id="gh">
+<rect width="400" height="240" fill="#10284a"/>
+<circle cx="50" cy="40" r="24" fill="#ffc94a"/>
+<path id="ghAtm" d="M-20 240 Q200 20 420 240" fill="none" stroke="#ff7a1a" stroke-width="26"/>
+<path d="M-20 240 Q200 110 420 240Z" id="ghEarth" fill="#2b6cb0"/>
+<path d="M120 240 q20 -40 60 -30 q30 10 20 30z M240 220 q30 -20 60 0 q10 20 -10 20z" fill="#5fae5a"/>
+<path d="M70 58 L150 170" stroke="#ffc94a" stroke-width="4" marker-end="url(#ya)"/><path d="M90 50 L190 160" stroke="#ffc94a" stroke-width="4" marker-end="url(#ya)"/>
+<g id="ghH"></g>
+<defs><marker id="ya" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffc94a"/></marker><marker id="ra" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a4a"/></marker></defs>
+<rect x="362" y="70" width="18" height="110" rx="9" fill="#fff"/><rect id="ghT" x="366" y="150" width="10" height="26" rx="5" fill="#e5484d"/><circle cx="371" cy="184" r="12" fill="#e5484d"/>
+<text x="8" y="100" font-size="12" font-weight="800" fill="#ffc94a">Sun's rays in</text><text x="230" y="70" font-size="12" font-weight="800" fill="#ffb29e">heat out</text></svg>
+<div style="padding:6px 10px"><div class="stage" id="ghS"></div><input type="range" id="ghR" min="0" max="100" value="45" aria-label="Amount of greenhouse gases"><div class="hint">Amount of greenhouse gases</div></div></div>
+<h3>How a greenhouse works</h3>
+${pts(['A greenhouse is made of <b>glass or clear plastic</b>, used to grow plants in cold winters.','The Sun shines <b>through the glass</b> and warms the air and ground. The warm air <b>cannot escape</b>.','It is like the inside of a <b>car on a hot day</b>.'])}
+<h3>The greenhouse effect</h3>
+${pts(['Greenhouse gases act like the <mark>glass walls</mark> of a greenhouse.','They <b>absorb heat</b> from the Sun\'s rays and <b>radiate it in all directions</b>, so some goes back to Earth and warms it.','The <b>natural</b> greenhouse effect is <b>essential</b>: it keeps the Earth warm enough for life.','But if greenhouse gases increase too much, the Earth gets <b>too hot</b>.'])}
+${trick('When Cats Meet New Owls','The greenhouse gases: <b>W</b>ater vapour · <b>C</b>arbon dioxide · <b>M</b>ethane · <b>N</b>itrous oxide · <b>O</b>zone.')}`,
+init(){const r=document.getElementById('ghR'),g=document.getElementById('ghH'),S=document.getElementById('ghS'),T=document.getElementById('ghT'),A=document.getElementById('ghAtm'),E=document.getElementById('ghEarth');
+ const xs=[150,190,230,270,310];
+ const draw=()=>{const v=+r.value,trap=Math.round(v/100*5);
+  g.innerHTML=xs.map((x,k)=>k<trap?`<path d="M${x} ${180-k*4} L${x+12} 104 L${x+24} ${170-k*4}" stroke="#ff5a4a" stroke-width="3.5" fill="none" marker-end="url(#ra)"/>`:`<path d="M${x} ${180-k*4} L${x+30} 18" stroke="#ff5a4a" stroke-width="3.5" fill="none" opacity=".7" marker-end="url(#ra)"/>`).join('');
+  A.setAttribute('opacity',.15+v/100*.75);const h=14+v*.9;T.setAttribute('y',176-h);T.setAttribute('height',h);
+  E.setAttribute('fill',v>75?'#c2643a':v>55?'#6f7f6a':'#2b6cb0');
+  S.textContent=v<20?'Freezing! With almost no greenhouse gases, heat escapes and Earth is too cold for life.':v<60?'Just right: the natural greenhouse effect keeps Earth warm enough for life.':'Too hot! Extra gases trap too much heat. That is global warming.'};
+ r.oninput=draw;draw()},
+q:['Which list contains only greenhouse gases?',['Oxygen, nitrogen, helium','Carbon dioxide, methane, water vapour','Hydrogen, oxygen, argon'],1,'When Cats Meet New Owls: water vapour, CO₂, methane, nitrous oxide, ozone.']},
+
+{k:'Stop 4 · Where gases come from',t:'Where do the extra gases come from?',sub:'Most scientists think <b>human activities</b> are adding extra greenhouse gases.',
+html:`${trick('Fat Cats Can\'t Leave Lazy Pets','The 6 main human causes: <b>F</b>ossil fuels burned · <b>C</b>ars and other vehicles · <b>C</b>learing forests · <b>L</b>ivestock (methane from digestion) · <b>L</b>andfill decaying · <b>P</b>eat bogs.')}
+<h3>Carbon dioxide or methane? Sort them</h3>
+${sorter('cm',['Mostly carbon dioxide','Mostly methane'],[['Burning fossil fuels',0],['Cows, goats and sheep',1],['Using cars',0],['Decaying landfill',1],['Clearing forests',0],['Peat bogs',1],['Urbanisation (building cities)',0]])}
+${pts(['<b>Fossil fuels</b> = coal, crude oil and natural gas. Burning them causes <mark>most</mark> greenhouse gas emissions.','The increase comes from <b>vehicle exhaust</b>, <b>smokestacks</b> at factories and power plants, and <b>agriculture</b>.','Since the early <b>1900s</b>, greenhouse gases have increased, making the climate warm quickly.'])}`,
+init(){initSorter('cm')},
+q:['Most of the methane in the atmosphere comes from…',['Solar panels','Livestock, landfill and peat bogs','Wind turbines'],1,'Methane comes from raising livestock, decaying landfill and peat bogs.']},
+
+{k:'Stop 5 · Effects',t:'What does the greenhouse effect do?',sub:'Tap each letter to reveal an effect.',
+html:`${trick('Dry gets drier, wet gets wetter','Dry places get more <b>droughts</b>. Damp places get more <b>floods</b>.')}
+<h3>Effects: Dry Cats Find Big Mice</h3>
+${letters('ef',[['D','<b>Dry</b> regions get drier, wet regions get wetter'],['C','More tropical <b>cyclones</b>'],['F','More <b>floods</b> and extremely high sea levels'],['B','More <b>bushfires</b> when it is warmer and drier'],['M','<b>Melting</b> glaciers, land ice and sea ice at the poles']])}
+${pts(['More <b>fresh water</b> is flowing into the oceans because ice around the <b>Poles</b> is melting.','Wet regions get more rain because water from the oceans <b>evaporates faster</b> when it is hot.','Example: Singapore\'s yearly rainfall rose by <b>more than 400 mm</b> between 1980 and 2015.'])}`,
+init(){initLetters('ef')},
+q:['Why has the flow of fresh water into the oceans increased?',['People pour water into the sea','Global warming is melting ice around the Poles','The oceans are shrinking'],1,'Melting polar ice sends more fresh water into the oceans.']},
+
+{k:'Stop 6 · Ozone layer',t:'Our Sun shield: the ozone layer',sub:'Tap the button to make a hole in the ozone layer.',
+html:`<div class="scene"><svg viewBox="0 0 400 230" id="oz">
+<rect width="400" height="230" fill="#2a2a6a"/><circle cx="370" cy="30" r="26" fill="#ffc94a"/>
+<path d="M-20 260 Q120 40 420 160" fill="none" stroke="#7fc8ff" stroke-width="16" opacity=".55" id="ozB"/>
+<path id="ozGap" d="M150 95 L200 82" stroke="#2a2a6a" stroke-width="22" opacity="0"/>
+<path d="M-20 260 Q80 140 260 230Z" fill="#2b6cb0"/><path d="M40 230 q20 -40 50 -30 q20 20 0 30z" fill="#5fae5a"/>
+${[[350,50,250,112],[340,58,220,105],[352,64,300,128]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}" stroke="#ffd84a" stroke-width="4"/><path d="M${c} ${d} l-6 -2 l2 6z" fill="#ffd84a"/>`).join('')}
+<path id="ozIn" d="M330 50 L176 92 L110 200" stroke="#ff5a4a" stroke-width="4" fill="none" opacity="0" stroke-dasharray="8 6"/>
+<text x="30" y="108" font-size="13" font-weight="800" fill="#bfe3ff">ozone layer</text><text x="270" y="190" font-size="12" font-weight="800" fill="#ffd84a">UV rays blocked</text><text x="40" y="222" font-size="12" font-weight="800" fill="#fff">Earth</text>
+<text id="ozL" x="150" y="175" font-size="13" font-weight="800" fill="#ff8a7a" opacity="0">UV gets through!</text></svg>
+<div style="padding:6px 10px"><div class="stage" id="ozS">The ozone layer keeps out most harmful ultraviolet (UV) rays.</div><div class="row"><button class="btn mango" id="ozB2">Add CFCs (make a hole)</button></div></div></div>
+${pts(['<b>Ozone</b> is a gas made by a reaction between <b>UV light and oxygen</b>. It is pale blue and smells like <b>chlorine</b> (bleach).','Symbol: ozone = <mark>O₃</mark>, oxygen = <b>O₂</b>. Only about <b>0.3 parts per million</b> in the air.','Most ozone is in the <b>ozone layer</b>, in the lower part of the <b>stratosphere</b>.','Some UV is needed for life, but too much is harmful. The ozone layer <b>keeps out most</b> of the harmful UV.','Human activities have made it <b>thinner</b> and made <b>holes</b>. These gases last <b>50–100 years</b>.'])}
+${trick('CFCs: All Fridges Freeze Air','Chlorofluorocarbons (<b>CFCs</b>) damage the ozone layer. They were used in <b>A</b>erosols, <b>F</b>ridges, insulation <b>F</b>oam and <b>A</b>ir conditioners.')}
+<div class="num" style="text-align:left"><b>International action:</b> <b>197 countries</b> signed the <b>Montreal Protocol</b> in <b>1987</b> to reduce CFCs. Good news: the ozone layer is <b>recovering</b>!</div>
+<h3>Why is LOW-level ozone harmful?</h3>
+${pts(['Close to the ground it can harm living things. It damages <b>plant leaves</b> and how they make food from sunlight.','It is one of the gases in <b>smog</b> (polluted fog in cities).'])}
+${trick('HECC (say "heck!")','Low-level ozone gives people <b>H</b>eadaches, <b>E</b>ye irritation, <b>C</b>oughs and <b>C</b>hest discomfort.')}`,
+init(){let on=0;const b=document.getElementById('ozB2');b.onclick=()=>{on=!on;['ozGap','ozIn','ozL'].forEach(id=>document.getElementById(id).setAttribute('opacity',on?1:0));
+ document.getElementById('ozS').textContent=on?'A hole! Harmful UV rays now pass through to Earth.':'The ozone layer keeps out most harmful ultraviolet (UV) rays.';b.textContent=on?'Montreal Protocol: fix it':'Add CFCs (make a hole)'}},
+q:['What is the symbol for ozone?',['O₂','O₃','CO₂'],1,'Ozone is O₃. Oxygen is O₂.']},
+
+{k:'Stop 7 · Permafrost and peat',t:'Frozen carbon stores',sub:'Some places lock carbon away. That is good, until they melt!',
+html:`<div class="grid">
+<div class="num" style="text-align:left"><div class="v">Permafrost</div><div class="k">Soil below the surface that <b>stays frozen</b>, even in summer. It <b>stores carbon</b>. Found in Canada, Alaska and Russia.</div></div>
+<div class="num" style="text-align:left"><div class="v">Peat bogs</div><div class="k"><b>Carbon sinks</b>: areas that store carbon and keep CO₂ <b>out of</b> the atmosphere.</div></div></div>
+<div class="flow">${['Temperatures rise','Permafrost melts','It releases carbon dioxide','Frozen peat bogs give out methane','Even more warming!'].map((x,k)=>`<div><b>${k+1}</b>${x}</div>`).join('')}</div>
+${pts(['A <b>carbon sink</b> stores carbon: forests, peat bogs and permafrost are carbon sinks.','A <b>trend</b> is a gradual change in one direction, e.g. higher temperatures, more storms or higher sea levels.'])}
+${trick('Freezer full of carbon','Think of permafrost as a freezer full of carbon. Switch the freezer off (warming) and the gas escapes!')}`,
+q:['What happens when permafrost melts?',['It releases carbon dioxide into the atmosphere','It makes the ozone layer thicker','Nothing changes'],0,'Permafrost stores carbon; melting releases CO₂ (and methane from peat bogs).']},
+
+{k:'Stop 8 · Disappearing ice',t:'Melt a glacier',sub:'Drag the slider to warm the mountains.',
+html:`<div class="scene"><svg viewBox="0 0 400 220" id="gl">
+<rect width="400" height="220" style="fill:var(--sky)"/>
+<path d="M0 214 L95 18 L325 18 L400 150 V220 H0Z" fill="#8a7a6a"/><path d="M95 18 L120 30 L300 30 L325 18Z" fill="#fff"/>
+<path id="glIce" d="M150 40 L270 40 L250 130 L190 150 L160 120Z" fill="#f4fbff" stroke="#bfe3ff" stroke-width="3"/>
+<ellipse id="glLake" cx="215" cy="160" rx="10" ry="4" fill="#4fa7e6"/>
+<path id="glFlood" d="M240 165 Q300 180 330 210 L400 214" stroke="#4fa7e6" stroke-width="12" fill="none" opacity="0"/>
+<g fill="#d96a3a"><rect x="330" y="196" width="14" height="12"/><rect x="352" y="198" width="14" height="10"/></g><g fill="#7a3a1a"><path d="M328 196 l9 -8 l9 8z M350 198 l9 -8 l9 8z"/></g>
+<text x="300" y="190" font-size="11" font-weight="800" fill="#12313a">village</text></svg>
+<div style="padding:6px 10px"><div class="stage" id="glS"></div><input type="range" id="glR" min="0" max="100" value="0" aria-label="Warming"></div></div>
+${pts(['Higher temperatures make most glaciers <b>retreat</b> (shrink back). <b>Lakes</b> form in the melted ice.','Not all glaciers retreat: a few in the <b>Karakoram</b> are <b>advancing</b>.','Greater Himalayan glaciers are retreating about <b>18–20 m a year</b>.','<b>Chitral 2015:</b> melting ice and heavy rain made a <b>glacial lake overflow</b>, causing floods.','<b>Attabad 2010:</b> a <b>landslide</b> dammed the <b>Hunza River</b>. The lake flooded towns, fields and part of the <b>Karakoram Highway</b>. A channel was dug to stop it overflowing.'])}
+<h3>Everest glaciers (1976–2007)</h3>
+<table class="stack"><thead><tr><th>Glacier</th><th>Retreat per year</th></tr></thead><tbody><tr><td>Rongbuk</td><td>20 m</td></tr><tr><td>Khumbu</td><td>18 m</td></tr><tr><td>Sikkim</td><td>13.02 m</td></tr></tbody></table>`,
+init(){const r=document.getElementById('glR'),I=document.getElementById('glIce'),L=document.getElementById('glLake'),F=document.getElementById('glFlood'),S=document.getElementById('glS');
+ const draw=()=>{const v=+r.value/100;const b=130-v*70,c=150-v*80;I.setAttribute('d',`M${150+v*20} 40 L${270-v*20} 40 L${250-v*30} ${b} L${190+v*10} ${c} L${160+v*15} ${b-10}`);
+  L.setAttribute('cy',150-v*60+10);L.setAttribute('rx',10+v*40);L.setAttribute('ry',4+v*10);F.setAttribute('opacity',v>.85?1:0);F.setAttribute('d',`M${215+10+v*40-8} ${150-v*60+10} Q300 180 330 210 L400 214`);
+  S.textContent=v<.3?'A healthy glacier fills the valley.':v<.6?'It is retreating, and a lake forms in the melted ice.':v<.86?'The glacial lake is getting dangerously big…':'Overflow! The glacial lake floods the village below.';if(v>.86&&!r.dataset.b){r.dataset.b=1}};
+ r.oninput=draw;draw()},
+q:['What caused the Attabad Lake in 2010?',['A landslide that dammed the Hunza River','A new dam built by engineers','Heavy snowfall in Karachi'],0,'A landslide near Attabad blocked the Hunza River and formed a lake.']},
+
+{k:'Stop 9 · Sea ice vs land ice',t:'Which ice raises the sea?',sub:'Do the experiment: press Melt!',
+html:`<div class="scene"><svg viewBox="0 0 400 210" id="ice">
+<rect width="400" height="210" style="fill:var(--sky)"/>
+<g><path d="M40 60 V190 H160 V60" fill="none" stroke="#6b8a99" stroke-width="4"/><rect x="42" y="120" width="116" height="68" fill="#4fa7e6" opacity=".8"/>
+<rect class="cube" x="80" y="104" width="34" height="26" rx="4" fill="#f4fbff" stroke="#bfe3ff" stroke-width="2"/>
+<text x="56" y="206" font-size="13" font-weight="800" fill="var(--ink)">Sea ice (floating)</text></g>
+<g><path d="M240 60 V190 H360 V60" fill="none" stroke="#6b8a99" stroke-width="4"/><rect id="landW" x="242" y="120" width="116" height="68" fill="#4fa7e6" opacity=".8"/>
+<rect x="290" y="30" width="90" height="16" fill="#8a7a6a"/><rect class="cube" x="300" y="6" width="44" height="24" rx="4" fill="#f4fbff" stroke="#bfe3ff" stroke-width="2"/>
+<path id="drip" d="M300 46 Q290 70 296 110" stroke="#4fa7e6" stroke-width="5" fill="none" opacity="0"/>
+<text x="248" y="206" font-size="13" font-weight="800" fill="var(--ink)">Land ice (on rock)</text></g>
+<line x1="30" y1="120" x2="370" y2="120" stroke="#e5484d" stroke-dasharray="5 5"/><text x="168" y="116" font-size="11" fill="#e5484d">start level</text></svg>
+<div style="padding:6px 10px"><div class="stage" id="iceS">Two glasses at the same water level.</div><div class="row"><button class="btn mango" id="iceB">Melt the ice</button><button class="btn alt" id="iceR">Reset</button></div></div></div>
+${pts(['<b>Sea ice</b> = frozen sea water around the North and South Poles. Melting sea ice does <mark>NOT</mark> raise sea level (it is already floating).','But sea ice matters: its <b>white</b> surface <b>reflects sunlight</b>, slowing warming. (Try white vs black fabric in the Sun!)','In 2012 the Arctic\'s permanent ice shrank to its <b>smallest ever</b>.','<b>Land ice</b> (glaciers) holds about <b>75%</b> of Earth\'s fresh water. If it all melted, seas would rise about <mark>70 metres</mark>!','<b>Greenland</b> melts more than Antarctica because it is <b>not as cold</b>. In July 2012, <b>97%</b> of its ice surface melted.','Antarctica\'s sea ice is <b>not shrinking</b>; in some places it is thicker.','Sea levels rose about <b>1.5–2.0 mm a year</b> (15–20 cm) in the 20th century.'])}`,
+init(){const S=document.getElementById('iceS'),W=document.getElementById('landW'),D=document.getElementById('drip'),cubes=document.querySelectorAll('#ice .cube');
+ document.getElementById('iceB').onclick=()=>{cubes.forEach(c=>c.style.opacity=0);D.setAttribute('opacity',1);W.setAttribute('y',96);W.setAttribute('height',92);S.textContent='Sea ice glass: same level! Land ice glass: the level ROSE. Land ice raises sea levels.'};
+ document.getElementById('iceR').onclick=()=>{cubes.forEach(c=>c.style.opacity=1);D.setAttribute('opacity',0);W.setAttribute('y',120);W.setAttribute('height',68);S.textContent='Two glasses at the same water level.'}},
+q:['True or false: "Melting sea ice does not make sea levels rise."',['True','False'],0,'True! Sea ice is already floating. Melting LAND ice raises sea levels.']},
+
+{k:'Stop 10 · Causes and effects',t:'The big picture',sub:'Causes on the left, effects on the right.',
+html:`<div class="grid">
+<div><h3 style="margin-top:0">Causes</h3>${letters('ca',[['E','<b>Energy</b> use (burning fossil fuels)'],['A','<b>Agriculture</b> and land use'],['I','<b>Industry</b> and transport'],['P','<b>Pollution</b>'],['G','<b>Growing demands</b> for food and water']])}</div>
+<div><h3 style="margin-top:0">Effects</h3>${letters('eff',[['F','<b>Food</b> insecurity'],['L','<b>Loss</b> of land'],['D','<b>Displaced</b> people'],['N','<b>Natural</b> disasters']])}</div></div>
+${trick('Every Angry Insect Pinches Gently → Fish Like Deep Nets','Causes: <b>E</b>nergy, <b>A</b>griculture, <b>I</b>ndustry, <b>P</b>ollution, <b>G</b>rowing demands. Effects: <b>F</b>ood insecurity, <b>L</b>oss of land, <b>D</b>isplaced people, <b>N</b>atural disasters.')}
+${pts(['<b>Energy from fossil fuels:</b> causes most greenhouse gas emissions. Only <b>a quarter</b> of electricity comes from wind, solar and other renewables.','<b>Industry and transport:</b> mining and factories burn fossil fuels to make cement, steel, plastics and clothes. Most cars, ships and planes use fossil fuels.','<b>Overuse of land:</b> cut-down trees release their stored carbon. About <b>12 million hectares</b> of forest are destroyed every year.','<b>Population and overconsumption:</b> more people need more food and land. Fast fashion stops people using the <b>3Rs</b> (reduce, reuse, recycle).'])}`,
+init(){initLetters('ca');initLetters('eff')},
+q:['Why does cutting down forests add greenhouse gases?',['Trees release the carbon they stored','Trees make the ozone layer','It cools the planet'],0,'Trees store carbon; cutting them down releases it.']},
+
+{k:'Stop 11 · Animals',t:'How animals are affected',sub:'Tap each card to flip it. These are the D1 homework animals too!',
+html:`${pts(['Many animals <b>migrate</b> to higher latitudes or higher ground to find a suitable climate.','Some may become <b>endangered</b> because their food supply is dying out.'])}
+<div class="grid">
+<button class="flip"><div class="in"><div class="f">${pic.whale}Whales<small>tap me</small></div><div class="b">Warmer water has less <b>plankton</b> (their food). Whales are <b>starving</b>, travel farther and wash up on new beaches, such as the <b>east coast of England</b>.</div></div></button>
+<button class="flip"><div class="in"><div class="f">${pic.turtle}Sea turtles<small>tap me</small></div><div class="b">Lay eggs on beaches in <b>Brazil</b>. Rising seas endanger eggs. <b>Heat makes female</b> hatchlings, cool makes males, so <b>male numbers are dropping</b>.</div></div></button>
+<button class="flip"><div class="in"><div class="f">${pic.bear}Polar bears<small>tap me</small></div><div class="b">Live near the <b>North Pole</b> and hunt <b>seals</b> from sea ice. Melting ice means they swim farther and get <b>very tired</b>. Many are <b>starving</b>.</div></div></button>
+<button class="flip"><div class="in"><div class="f">${pic.coral}Coral and shellfish<small>tap me</small></div><div class="b">Oceans absorb more CO₂ and become <b>acidic</b>, so shells and skeletons can't form. Warm seas turn coral <b>white</b> (it loses its pink colour) and it fights disease less well.</div></div></button>
+<button class="flip"><div class="in"><div class="f">${pic.fish}Fish<small>tap me</small></div><div class="b">Warming harms marine <b>biodiversity</b>. Spring floods wash away <b>salmon eggs</b>. A <b>5°C</b> rise could wipe out <b>60%</b> of fish species.</div></div></button>
+<button class="flip"><div class="in"><div class="f">${pic.bird}Birds<small>tap me</small></div><div class="b">Some <b>migrate earlier</b> to cooler places. They may <b>starve</b> if the insects they eat have not hatched yet.</div></div></button></div>
+${trick('Hungry animals everywhere','Almost every animal story is about <b>FOOD</b>: whales lose plankton, polar bears lose seals, birds miss insects.')}`,
+init:initFlips,
+q:['Why are polar bears in danger?',['Sea ice is melting, so they swim farther to hunt seals and get very tired','They are eating too much','The ozone layer is too thick'],0,'Polar bears hunt seals from sea ice; melting ice makes hunting harder.']},
+
+{k:'Stop 12 · Plants and people',t:'Plants and people feel it too',sub:'Tap the blurry numbers to reveal them.',
+html:`<h3>Plants</h3>
+${pts(['Global warming increases <b>droughts, wildfires</b> and <b>pest outbreaks</b>, so some species are lost.','Plants bud <b>earlier</b> in warmth, but <b>overnight frost</b> can kill the buds.','<b>Alpine plants</b> live high up. If it gets too warm, there is <b>nowhere higher</b> to go.'])}
+<h3>People</h3>
+<div class="numgrid">
+<button class="num hide"><div class="v">49°C</div><div class="k">Southern Pakistan heatwave, June 2015</div></button>
+<button class="num hide"><div class="v">1,300+</div><div class="k">Deaths in that heatwave (dehydration and heatstroke)</div></button>
+<button class="num hide"><div class="v">50,000</div><div class="k">Deaths in Europe's 2003 heatwave</div></button>
+<button class="num hide"><div class="v">500 years</div><div class="k">Europe's 2022 drought was its worst in this long</div></button></div>
+<h3>Effects on humans: Few Dogs Fear Cats, People Don't Eat</h3>
+${letters('hu',[['F','<b>Freshwater</b> supplies decrease (Pakistan already needs more water)'],['D','<b>Droughts</b>'],['F','<b>Floods</b> (flood water polluted with sewage)'],['C','<b>Crop</b> damage: too hot, less water for irrigation, storms'],['P','<b>Pollution</b>: ozone, sulphur dioxide, nitrogen oxide'],['D','<b>Diseases</b>: mosquitoes and ticks survive longer in warm winters'],['E','More <b>electricity</b> used for air conditioning']])}
+${pts(['Coastal lowlands and small islands face <b>floods</b> as seas rise. Millions could lose homes.','Cities like Tokyo, New Delhi, Riyadh and London already have harmful air pollution.'])}`,
+init(){initNums();initLetters('hu')},
+q:['Why do diseases spread more with climate change?',['Mosquitoes and ticks survive longer in warmer winters','Hospitals close in summer','Ozone kills germs'],0,'Warmer winters let disease-carrying mosquitoes and ticks survive longer.']},
+
+{k:'Stop 13 · Fix the planet',t:'Cool the planet down!',sub:'Tap the actions that REDUCE greenhouse gases. Watch out for traps!',
+html:`<div class="scene"><svg viewBox="0 0 400 150" id="fx"><rect width="400" height="150" fill="#10284a"/>
+<circle id="fxE" cx="140" cy="80" r="55" fill="#c2643a"/><path d="M110 50 q20 -10 30 10 q10 20 -10 30 q-20 5 -25 -15z M150 70 q25 -5 30 15 q-5 20 -25 15z" fill="#8a9a5a" id="fxL"/>
+<rect x="300" y="20" width="22" height="110" rx="11" fill="#fff"/><rect id="fxT" x="305" y="26" width="12" height="96" rx="6" fill="#e5484d"/><circle cx="311" cy="132" r="13" fill="#e5484d"/>
+<text id="fxN" x="230" y="80" font-size="22" font-weight="800" fill="#fff">HOT</text></svg>
+<div class="stage" id="fxS" style="padding:6px 10px">0 of 8 good actions found</div></div>
+<div class="chips" id="fxC">${[['Use solar, wind and hydro power',1],['Cut down forests for farms',0],['Switch off lights and devices',1],['Car-pool to school',1],['Plant trees (afforestation)',1],['Leave the AC on all day',0],['Use biofuels and electric cars',1],['Insulate buildings',1],['Throw everything in landfill',0],['Recycle steel, aluminium, paper',1],['Buy energy-efficient fridges',1]].map(([t,g])=>`<button class="chip" data-g="${g}">${t}</button>`).join('')}</div>
+<h3>Ways to reduce greenhouse gases: Really Bright Ants Recycle Energy Carefully</h3>
+${letters('rd',[['R','<b>Reduce</b> the use of fossil fuels'],['B','Use <b>biofuels</b> (made from plant sugar and oils)'],['A','Choose <b>alternate</b> energy: wind, solar, hydro, tidal'],['R','Use <b>recycled</b> materials'],['E','Produce <b>energy</b> from waste'],['C','<b>Control</b> deforestation']])}
+${pts(['<b>Power stations:</b> wind, solar, hydro and tidal power, plus energy-efficient goods. Hydel power has low emissions.','<b>Industry:</b> non-fossil energy, recycled steel and aluminium, less waste, <b>carbon capture</b> (storing carbon underground).','<b>Transport:</b> biofuels, electric and solar cars. Electric cars avoided <b>5.0 million tons</b> of CO₂ in 2020. <b>Car-pool!</b>','<b>Buildings:</b> insulation, switching things off, rain gardens, green roofs, permeable pavements, rainwater harvesting.','<b>Forests:</b> <b>2.3 million km²</b> were cut down from 2000 to 2012. Only <b>6.2</b> of <b>16 million km²</b> of forest is left. <b>Afforestation</b> helps because forests are carbon sinks.','<b>Climate-smart agriculture (CSA):</b> grows more food that resists pests and droughts, and cuts emissions.'])}`,
+init(){initLetters('rd');let n=0;const C=document.getElementById('fxC');
+ C.onclick=e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('sel'))return;
+  if(c.dataset.g==='1'){c.classList.add('sel');n++;const T=document.getElementById('fxT'),h=96-n*10;T.setAttribute('y',122-h);T.setAttribute('height',h);
+   document.getElementById('fxE').setAttribute('fill',n>=8?'#2b6cb0':n>=4?'#8a7a6a':'#c2643a');document.getElementById('fxL').setAttribute('fill',n>=8?'#5fae5a':'#8a9a5a');
+   document.getElementById('fxN').textContent=n>=8?'COOL!':n>=4?'WARM':'HOT';document.getElementById('fxS').textContent=n>=8?'You found all 8! The planet is cooling down.':n+' of 8 good actions found';if(n>=8)boom(120)}
+  else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');document.getElementById('fxS').textContent='Oops! That one makes climate change WORSE.'}}},
+q:['Why does afforestation slow climate change?',['Forests are carbon sinks that store carbon','Trees make it rain acid','Forests block the Sun completely'],0,'Planting trees helps because forests absorb and store carbon.']},
+
+{k:'Final challenge',t:'The Big Climate Quiz',sub:'10 questions. Can you get them all?',html:`<div id="fq"></div>`,init(){quiz()}}
+];
+
+/* ---------- final quiz ---------- */
+const POOL=[
+['___ means a change in the Earth\'s normal weather patterns.',['Ozone layer','Climate change','Greenhouse gases'],1],
+['Changes in Earth\'s temperature happen because of different ___ in the atmosphere.',['Sulphur','Phosphate','Methane'],2],
+['Settlements on lowlands are threatened by ___ due to climate change.',['Floods','Heatwaves','Deserts'],0],
+['Most greenhouse gases come from burning…',['Wood','Water','Fossil fuels'],2],
+['Oceans have become ___ by absorbing more carbon dioxide.',['Permafrost','Ultra-violet','Acidic'],2],
+['The symbol for ozone is…',['O₂','O₃','O₄'],1],
+['___ stores carbon, but when melting it gives off CO₂.',['Plants','Ozone','Permafrost'],2],
+['___ bogs are a carbon sink.',['Ocean','Peat','Glasshouse'],1],
+['Climate is measured over about…',['30 years','30 days','3 years'],0],
+['Which gas group damages the ozone layer?',['CFCs','Oxygen','Water vapour'],0],
+['The Montreal Protocol (1987) was signed by…',['19 countries','197 countries','7 countries'],1],
+['Which ice raises sea level when it melts?',['Sea ice','Land ice (glaciers)','Ice in a drink'],1],
+['If all land ice melted, seas would rise about…',['7 cm','70 metres','700 metres'],1],
+['Why does Greenland melt more than Antarctica?',['It is not as cold','It is closer to the Sun','It has no ice'],0],
+['Warm sand makes sea turtle hatchlings mostly…',['male','female','bigger'],1],
+['Whales are starving because warm water has less…',['plankton','salt','sand'],0],
+['Low-level ozone can cause…',['headaches and coughs','stronger bones','better eyesight'],0],
+['The 2015 heatwave in southern Pakistan reached…',['39°C','49°C','59°C'],1],
+['Which is a way to reduce greenhouse gases?',['Car-pooling','Cutting forests','Burning more coal'],0],
+['The natural greenhouse effect is…',['harmful and must stop','essential to keep Earth warm enough for life','the same as the ozone hole'],1],
+['Which helps keep carbon dioxide out of the atmosphere?',['Healthy peat bogs and forests','Farm animals','Deserts'],0]];
+function quiz(){
+ const box=document.getElementById('fq');const qs=[...POOL].sort(()=>Math.random()-.5).slice(0,10);let i=0,score=0;
+ const show=()=>{if(i>=qs.length){const msg=score>=9?'Climate champion!':score>=7?'Great work, nearly there!':'Good try! Revisit the stops and play again.';
+   box.innerHTML=`<div class="scene" style="text-align:center;padding:24px"><div class="big">${score}/10</div><h2 style="margin:8px 0">${msg}</h2><p class="sub">Stars collected on the trip: <b>${Object.keys(state.stars).length} of ${S.filter(s=>s.q).length}</b></p><button class="btn mango" id="again">Play again</button></div>`;
+   if(score>=7)boom(160);document.getElementById('again').onclick=quiz;return}
+  const [q,o,a]=qs[i];box.innerHTML=`<div class="check"><div class="kicker">Question ${i+1} of 10 · Score ${score}</div><div class="qt">${q}</div><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div></div>`;
+  box.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||box.dataset.lock)return;box.dataset.lock=1;const k=+b.dataset.k;
+   box.querySelectorAll('.opt')[a].classList.add('right');if(k===a){score++;boom(20)}else b.classList.add('wrong');
+   setTimeout(()=>{delete box.dataset.lock;i++;show()},1100)}};
+ delete box.dataset.lock;show();
+}
+
+/* ---------- star question ---------- */
+function check(i,[q,o,a,why]){
+ const got=state.stars[i];
+ return `<div class="check" id="ck"><div class="kicker">Star question</div><div class="qt">${q}</div><div class="opts">${o.map((x,k)=>`<button class="opt${got&&k===a?' right':''}" data-k="${k}">${x}</button>`).join('')}</div>
+ <div class="why${got?' show':''}" id="why"><span class="earn"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#ff9a1f" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>Star earned!</span> ${why}</div></div>`}
+function bindCheck(i,a){const ck=document.getElementById('ck');if(!ck)return;
+ ck.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const k=+b.dataset.k;
+  if(k===a){b.classList.add('right');document.getElementById('why').classList.add('show');if(!state.stars[i]){state.stars[i]=1;save();stars();boom(60)}}
+  else{b.classList.add('wrong');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}}
+
+/* ---------- navigation ---------- */
+const dots=document.getElementById('dots');dots.innerHTML=S.map(()=>'<i></i>').join('');
+function stars(){document.getElementById('starN').textContent=Object.keys(state.stars).length}
+function go(i){
+ state.i=Math.max(0,Math.min(S.length-1,i));save();const s=S[state.i];
+ app.innerHTML=`<section class="step"><div class="kicker">${s.k}</div><h2>${s.t}</h2><p class="sub">${s.sub}</p>${s.html}${s.q?check(state.i,s.q):''}</section>`;
+ if(s.init)s.init();if(s.q)bindCheck(state.i,s.q[2]);
+ document.getElementById('where').textContent=state.i===0?'Start':state.i===S.length-1?'Finish line':`Stop ${state.i} of ${S.length-2}`;
+ document.getElementById('boat').style.left=(2+state.i/(S.length-1)*94)+'%';
+ dots.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k<=state.i));
+ document.getElementById('back').disabled=state.i===0;document.getElementById('back').style.opacity=state.i===0?.4:1;
+ document.getElementById('next').textContent=state.i===0?'Start the trip':state.i===S.length-2?'Final challenge':state.i===S.length-1?'Back to start':'Next stop';
+ stars();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('next').onclick=()=>go(state.i===S.length-1?0:state.i+1);
+document.getElementById('back').onclick=()=>go(state.i-1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(state.i+1);if(e.key==='ArrowLeft')go(state.i-1)});
+
+/* ---------- confetti ---------- */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boom(n){if(reduce)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ff9a1f','#1aa3b8','#ffe27a','#7cbf5a','#e5484d'];
+ for(let k=0;k<n;k++)parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:-Math.random()*10-3,c:cols[k%5],r:Math.random()*6+4,a:Math.random()*6});
+ if(!raf)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+ parts=parts.filter(p=>p.y<cv.height+20);raf=parts.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),null)}
+
+go(state.i);
+}
+</script>
+</body></html>

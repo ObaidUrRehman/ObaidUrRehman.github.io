@@ -23,6 +23,10 @@ module.exports = function(eleventyConfig) {
   // exclusion from page processing).
   eleventyConfig.addPassthroughCopy("src/spelling-bee");
 
+  // Bareera's Geography Quests: independent static study site, copied through as-is
+  // (matching exclusion from page processing lives in .eleventyignore).
+  eleventyConfig.addPassthroughCopy("src/bareera");
+
   return {
     dir: {
       input: "src",

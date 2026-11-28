@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bareera's Geography Quests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful school-bag map of quests. IDEA: a passport/stamp page, one stamp per unit.
+   PICTURE: a big illustrated hero of mountains, river, cloud and globe. COLOUR: teal, aqua, mango. TYPE: Baloo 2 + Nunito.
+   LAYOUT: hero, then three quest cards with live star counts, then the PDF guide link. */
+:root{color-scheme:light dark;--bg:light-dark(#f2fbfa,#0b1a20);--card:light-dark(#fff,#13282f);--ink:light-dark(#12313a,#e6f4f3);--soft:light-dark(#5a7680,#9dbcc2);--line:light-dark(#d6ecea,#24434b);--mango:#ff8a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,54px)}h2{font-size:26px}
+.hero{background:linear-gradient(160deg,#0b6f86,#1aa3b8 60%,#7fd3e0);color:#fff;padding:clamp(24px,5vw,56px) max(5vw,16px) 0;overflow:hidden}
+.hero .in{max-width:1000px;margin:0 auto;display:grid;gap:10px}
+.hero p{margin:0;max-width:40ch;opacity:.95}
+.hero svg{display:block;width:100%;max-width:1000px;margin:14px auto 0}
+main{max-width:1000px;margin:0 auto;padding:24px max(5vw,16px) 48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;transition:transform .2s,box-shadow .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 10px 30px rgba(11,111,134,.18);outline:none}
+a.card svg{width:100%;height:auto;border-radius:14px}
+.unit{font-weight:800;font-size:14px;color:var(--soft)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-top:auto}
+.stars{color:var(--mango);white-space:nowrap}
+.go{background:var(--mango);color:#fff;border-radius:12px;padding:8px 14px;box-shadow:0 3px 0 #c06a00}
+.pdf{display:flex;gap:14px;align-items:center;margin-top:20px;background:var(--card);border:2px dashed var(--mango);border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit}
+.pdf b{font-family:'Baloo 2',Nunito,sans-serif;font-size:20px}
+.pdf small{display:block;color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+  <div style="font-weight:800;letter-spacing:.5px">Grade 7 Geography · Oxford</div>
+  <h1>Bareera's Geography Quests</h1>
+  <p>Pick a quest, play with the pictures, collect stars and beat the final quiz.</p></div>
+  <svg viewBox="0 0 1000 200" aria-hidden="true"><path d="M0 160 L120 60 L190 110 L300 20 L420 140 L520 80 L640 160Z" fill="#d7eef2" opacity=".55"/><path d="M300 20 l26 30 l-50 4z M120 60 l18 20 l-34 3z" fill="#fff"/>
+  <path d="M0 200 V150 Q250 120 500 160 T1000 150 V200Z" fill="#9bd06f"/><path d="M300 60 C310 120 230 140 320 170 S 560 180 700 200" stroke="#0b6f86" stroke-width="12" fill="none"/>
+  <ellipse cx="820" cy="60" rx="70" ry="24" fill="#fff"/><ellipse cx="860" cy="48" rx="46" ry="22" fill="#fff"/><circle cx="930" cy="140" r="44" fill="#2b6cb0"/><path d="M905 120 q20 -10 30 10 q8 18 -12 26 q-22 2 -18 -36z" fill="#5fae5a"/></svg>
+</header>
+<main>
+<div class="cards">
+ <a class="card" href="unit1-plains-and-rivers.html"><svg viewBox="0 0 300 120"><rect width="300" height="120" fill="#cdeff3"/><path d="M0 120 V80 Q150 60 300 90 V120Z" fill="#9bd06f"/><path d="M40 0 C60 50 20 70 90 90 S 220 100 300 110" stroke="#1aa3b8" stroke-width="9" fill="none"/></svg>
+  <span class="unit">Unit 1</span><h2>Plains and Rivers</h2><span>Grow an oxbow lake, build a delta and sail the Indus.</span><span class="meta"><span class="stars" data-k="riverQuest" data-n="14"></span><span class="go">Start</span></span></a>
+ <a class="card" href="unit2-water-resources.html"><svg viewBox="0 0 300 120"><rect width="300" height="120" fill="#d9f3ff"/><ellipse cx="210" cy="34" rx="44" ry="16" fill="#fff"/><path d="M195 52 v12 M210 52 v14 M225 52 v12" stroke="#0f8fb8" stroke-width="4" stroke-linecap="round"/><path d="M0 120 V90 Q120 80 180 96 V120Z" fill="#0f8fb8"/><path d="M180 120 V96 L240 70 L300 92 V120Z" fill="#6aa84f"/><path d="M80 40 C70 56 68 62 80 68 C92 62 90 56 80 40Z" fill="#0f8fb8"/></svg>
+  <span class="unit">Unit 2</span><h2>Water Resources and Management</h2><span>Spin a 3D water cycle, explore Pakistan's water map and clean sewage.</span><span class="meta"><span class="stars" data-k="waterQuest" data-n="16"></span><span class="go">Start</span></span></a>
+ <a class="card" href="unit5-climate-change.html"><svg viewBox="0 0 300 120"><rect width="300" height="120" fill="#10284a"/><circle cx="260" cy="26" r="16" fill="#ffc94a"/><circle cx="130" cy="90" r="52" fill="#2b6cb0"/><path d="M100 62 q20 -8 28 10 q6 16 -12 22 q-18 2 -16 -32z M140 76 q20 -4 24 12 q-4 14 -22 10z" fill="#5fae5a"/><circle cx="130" cy="90" r="62" fill="none" stroke="#ff7a1a" stroke-width="6" opacity=".4"/></svg>
+  <span class="unit">Unit 5</span><h2>Climate Change</h2><span>Trap heat with greenhouse gases, patch the ozone and cool the planet.</span><span class="meta"><span class="stars" data-k="climateQuest" data-n="13"></span><span class="go">Start</span></span></a>
+</div>
+<a class="pdf" href="unit1-plains-and-rivers-exam-guide.pdf"><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><path d="M4 2h26l10 10v40H4z" fill="#fff" stroke="#c0466e" stroke-width="3"/><text x="9" y="38" font-size="12" font-weight="800" fill="#c0466e">PDF</text></svg>
+ <span><b>Unit 1 exam guide (printable)</b><small>16-page revision sheet with memory tricks, model answers and a practice test</small></span></a>
+</main>
+<footer>Stars are saved on this device only.</footer>
+<script>
+{for(const el of document.querySelectorAll('.stars')){let n=0;try{const s=JSON.parse(localStorage.getItem(el.dataset.k)||'null');if(s&&s.stars)n=Object.keys(s.stars).length}catch(e){}el.textContent=`★ ${n} / ${el.dataset.n} stars`}}
+</script>
+</body></html>
