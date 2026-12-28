@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 quiz: Measuring value · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 2.2 · Domain 2 · seven questions</p>
+<h1>Measuring value quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/2.2-measuring-value.html">Read lesson 2.2</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l2.2">Flashcards for 2.2</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="2.2">
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">1. A sponsor asks how to prove an AI claims assistant works. The team plans to launch next week. What should happen first?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Launch, then survey users after three months</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Report the model's accuracy on test data</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Measure current claim handling time and cost as a baseline</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Compare with industry benchmarks after launch</span></button>
+    <div class="explain"><span class="verdict"></span> You can't show improvement without a measured starting point taken the same way the results will be.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">2. An AI tool costs $200,000 in total for the year and brings $500,000 of benefit. What's the ROI?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>40%</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>150%</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>250%</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>60%</span></button>
+    <div class="explain"><span class="verdict"></span> ($500,000 − $200,000) ÷ $200,000 = 1.5, or 150%. 250% is benefit divided by cost, which isn't ROI.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">3. One month after launch, revenue results are months away. Which metric best predicts whether a sales-email assistant will succeed?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>How many reps use it weekly and how often they send its drafts with few edits</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Annual revenue growth</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The number of parameters in the model</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Total tokens processed</span></button>
+    <div class="explain"><span class="verdict"></span> Adoption and acceptance rate are leading indicators. Revenue is lagging. Token volume shows cost, not value.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">4. A company runs a document summarizer every night on 2 million pages. Nobody needs results before morning. Which pricing choice cuts cost most?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Provisioned throughput sized for peak daytime traffic</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>On-demand inference with the largest model</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>A larger context window to fit more pages per request</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Batch inference</span></button>
+    <div class="explain"><span class="verdict"></span> Large, non-urgent jobs are what batch inference is for, at a lower price than on-demand.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,E">
+    <div class="stem">5. A GenAI assistant's monthly bill tripled as adoption grew. Which two steps reduce cost without cutting access? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Move every request to the most capable model</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Route simple requests to a smaller, cheaper model</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Turn off budget alerts to avoid noise</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Paste whole manuals into every prompt</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Cache the long instructions repeated in every prompt</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Right-sizing (B) and prompt caching (E) cut cost per request. A and D raise it, and C removes visibility.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">6. Delivery times improved 18% after an AI route optimizer launched, but a new warehouse manager reorganized dispatch the same month and no baseline was recorded. Which baseline is most defensible?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The month before launch</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>An industry benchmark</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The prior 12-month average, split by route type and season</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The target the project promised</span></button>
+    <div class="explain"><span class="verdict"></span> A longer, segmented history smooths out seasonality and one-off effects. You still need to acknowledge the confounding change.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">7. Six months in, a bank’s AI project has spent $380K of $500K. Compute is three times the plan because experiments use full production data, nothing is ever deleted, and the team requests $120K for GPUs. What should you do first?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Approve the GPUs so the project finishes faster</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Sample experiment data, set a 90-day retention policy and defer the GPU request until utilization is reviewed</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Cancel the project</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Move to a cheaper model vendor</span></button>
+    <div class="explain"><span class="verdict"></span> Sampling and retention fix the actual cost drivers. Buying capacity before checking utilization usually adds to an overrun.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you're done, run the <a href="../flashcards.html?deck=l2.2">2.2 flashcards</a>, note anything unclear in <a href="../notes.html#d2">My notes</a> and tick skills 2.2.1 to 2.2.5 on the <a href="../exam-guide.html#d2">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/2.2-measuring-value.html"><small>Back</small>Lesson 2.2</a>
+  <a class="next" href="../lessons/2.3-competitive-advantage.html"><small>Next</small>2.3 Competitive advantage</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

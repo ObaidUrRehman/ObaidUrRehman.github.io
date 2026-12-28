@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 Readiness and maturity · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="4.1">
+<main><div class="content">
+
+<p class="meta">Lesson 4.1 · Domain 4 · about 50 minutes</p>
+<h1>Assessing AI readiness and maturity</h1>
+<p class="lede">Find out honestly whether an organization is ready for AI, what stage it’s at, which gap is really in the way, and what to fix first when there’s only money for one thing.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/4.1.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l4.1">Flashcards for 4.1</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h</a>
+</div>
+<p class="small muted">The matching course is “Assess Business AI Readiness and Maturity”. Most questions here describe a confident claim (“we’re ready”) and test whether you spot what it leaves out.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#dimensions">Readiness dimensions</a><a href="#maturity">Maturity models</a><a href="#gaps">Capability gaps</a><a href="#prioritize">Prioritizing</a><a href="#course">Course notes: ready to scale?</a><a href="../quizzes/4.1.html">Quiz</a>
+</nav>
+
+<h2 id="dimensions">The six readiness dimensions <span class="skill">4.1.1</span></h2>
+<p>Readiness isn’t one score. An organization can be strong on technology and still fail because nobody was trained or no one owns the data. The course uses six dimensions a business leader can assess without being an engineer. The exam guide names the first five; the course adds money.</p>
+<figure class="dg">
+<div class="dg-ring"><div class="dg-rc"><div>Culture<small>touches every other dimension</small></div></div><div class="dg-rn" style="--a:0deg"><b>Leadership alignment</b>shared vision, agreed priorities, willing to trade off</div><div class="dg-rn" style="--a:72deg"><b>Data quality</b>accessible, consistent, joined up</div><div class="dg-rn" style="--a:144deg"><b>Financial readiness</b>a way to actually fund AI work</div><div class="dg-rn" style="--a:216deg"><b>Governance</b>policies, oversight, accountability</div><div class="dg-rn" style="--a:288deg"><b>Technical infrastructure</b>compute, integration, pipelines</div></div>
+<figcaption><b>Five dimensions around culture.</b> Culture sits in the middle because it affects all the others. It’s the one most often skipped, and the one that kills technically sound projects.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Dimension</th><th>Ready looks like</th><th>Warning sign</th></tr>
+  <tr><td class="k">Leadership alignment</td><td>Business and technology leaders created the AI vision together and accept trade-offs</td><td>Only the technical team owns the AI strategy</td></tr>
+  <tr><td class="k wrap">Data quality and access</td><td>Data is complete, consistent and reachable across systems</td><td>Each system is fine, but nothing connects them</td></tr>
+  <tr><td class="k">Culture</td><td>People are open to change, know the basics of AI, and get support</td><td>“This is how we’ve always done it”; no training; managers left out</td></tr>
+  <tr><td class="k wrap">Technical infrastructure</td><td>Systems can run AI at production scale</td><td>“We moved to the cloud, so we’re ready”</td></tr>
+  <tr><td class="k">Governance</td><td>Policies for ethics, privacy, oversight and accountability</td><td>Nobody can say who is liable if the model is wrong</td></tr>
+  <tr><td class="k">Financial readiness</td><td>Budget cycles and approvals fit AI timelines</td><td>Even an approved business case waits months for money</td></tr>
+</table></div>
+<div class="note-block trap"><b>Two over-claims to catch.</b> “We’re in the cloud” is not AI readiness. “Our pilot worked” is not enterprise readiness. A pilot proves the technology works in a controlled setting, with clean data and close attention.</div>
+<p>AWS offers two references for this. The <b>Cloud Adoption Framework for AI (CAF-AI)</b> groups capabilities into six perspectives: business, people, governance, platform, security and operations. The <b>Generative AI Workload Assessment</b> is a question list covering cloud infrastructure, data pipelines, AI literacy, MLOps experience and funding commitment. Both make the same point: a gap in one dimension can stall everything.</p>
+<h3>Blocking gaps and enabling gaps</h3>
+<p>Every organization has gaps. The skill is telling which kind each one is.</p>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node warn"><b>Blocking gap</b><span>No workaround. Everything after it waits. Example: plant data split across three vendors with nothing joining it, so the model can’t be copied to other plants.</span></div><i>vs</i><div class="dg-node"><b>Enabling gap</b><span>Slows progress but doesn’t stop it. Example: low AI literacy. You can work on it alongside other things.</span></div></div>
+<figcaption><b>Ask which gap, left alone, stops everything else from working.</b> Fix that one first. Watch combinations: weak governance plus poor data can together become a blocker.</figcaption>
+</figure>
+
+<h2 id="maturity">AI maturity models <span class="skill">4.1.2</span></h2>
+<p>Readiness asks “can we?”. Maturity asks “where are we now?”. The AWS generative AI maturity model has four levels. Each has a typical mistake, and the exam likes to describe the mistake and ask for the right next step.</p>
+<figure class="dg">
+<div class="dg-stairs" style="--n:4"><div class="dg-st " style="--h:34"><b>Envision</b>vision, use cases, a sponsor</div><div class="dg-st " style="--h:56"><b>Experiment</b>pilots that test value</div><div class="dg-st " style="--h:78"><b>Launch</b>first real production use</div><div class="dg-st hi" style="--h:100"><b>Scale</b>how the company works everywhere</div></div><div class="dg-axis"><span>Exploring</span><span>Enterprise-wide</span></div>
+<figcaption><b>Classify by evidence, not ambition.</b> A chief executive’s announcement doesn’t move you up a step. Working production deployments do.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Stage</th><th>Common mistake</th><th>Right move</th></tr>
+  <tr><td class="k">Envision</td><td>Jumping straight to a pilot because a competitor made news</td><td>Build a shared vision, secure a sponsor, find champions, assess readiness honestly</td></tr>
+  <tr><td class="k">Experiment</td><td>Calling one good pilot a success and scaling it</td><td>Run structured pilots while building data foundations, talent and basic governance</td></tr>
+  <tr><td class="k">Launch</td><td>Treating production as a bigger pilot</td><td>Set up governance, change management, monitoring and stronger operations</td></tr>
+  <tr><td class="k">Scale</td><td>Assuming what worked in one unit will work in the next</td><td>Set up a center of excellence, track sustained value, protect business continuity</td></tr>
+</table></div>
+<div class="note-block key"><b>A company is rarely at one stage.</b> One plant can be at Experiment while the enterprise strategy is still at Envision. Ask what stage <b>each initiative</b> is at and what that means for its next investment. Moving an initiative back a stage is honest assessment, not failure.</div>
+
+<h2 id="gaps">Capability gaps: people, process, technology, governance <span class="skill">4.1.3</span></h2>
+<p>“We have gaps” isn’t something anyone can act on. When AI stalls, leaders usually blame the technology. Trace the symptom back to one of four dimensions before spending anything.</p>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node warn"><b>Symptom</b><span>“The pilot worked, but we can’t scale it”</span></div><div class="dg-kids" style="--n:4"><div><div class="dg-node"><b>People</b><span>can’t use what was built, or too few people to build it</span></div></div><div><div class="dg-node"><b>Process</b><span>nobody mapped how an AI output becomes a decision</span></div></div><div><div class="dg-node"><b>Technology</b><span>the pilot environment doesn’t match production</span></div></div><div><div class="dg-node"><b>Governance</b><span>nobody can say who is responsible if it goes wrong</span></div></div></div></div>
+<figcaption><b>One symptom, four possible causes.</b> Treating the symptom wastes the budget. Finding the right column changes what you invest in.</figcaption>
+</figure>
+<p>Four interview questions get you there quickly:</p>
+<dl class="defs">
+  <dt>Ask the CIO</dt><dd>What happens when the pilot model gets production volumes of data? A hedge or “we would need to…” points to a technology gap.</dd>
+  <dt>Ask HR</dt><dd>How many people today could read an AI recommendation and act on it? The number tells you if it’s a people gap.</dd>
+  <dt>Ask operations</dt><dd>What process changes do you need to act on the output? If nobody has mapped them, it’s a process gap.</dd>
+  <dt>Ask the CFO</dt><dd>Does our funding process fit AI timelines, or does the budget cycle limit what we can try?</dd>
+</dl>
+<div class="note-block"><b>Same technology, different result.</b> A maintenance model worked in one plant, where the manager had championed it. The identical system failed in three others, whose managers were never involved in the design. The gap was people, not technology.</div>
+
+<h2 id="prioritize">Prioritizing investment <span class="skill">4.1.4</span></h2>
+<p>With money for one initiative, don’t ask which gap is biggest. Ask <b>which gap, if fixed first, unlocks the others</b>. Weigh four things: strategic impact, dependencies, time to value, and the risk of leaving it alone.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node hi"><b>Join up the data</b><span>the prerequisite</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Copy AI to other plants</b><span>now possible</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Train the workforce</b><span>on tools that actually run</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Adoption and value</b></div></div><div class="dg-strip">Governance runs in parallel from day one, so the rules exist before production</div>
+<figcaption><b>Dependencies set the order.</b> Governance is the exception: it runs alongside, because rules discovered late can force a rebuild.</figcaption>
+</figure>
+<p>The cheap, quick option is tempting and often wrong. Train people first and they learn tools that don’t work in their plant yet. By the time the data is fixed, the training is stale and has to be repeated. You pay twice, and people trust the next announcement less.</p>
+<h3>Making the case to a finance leader</h3>
+<dl class="defs">
+  <dt>Payback</dt><dd>“This costs X, enables Y in value within Z months, and pays back in Q quarters.”</dd>
+  <dt>Risk</dt><dd>“Without it, every later AI project has to be rebuilt plant by plant at three times the cost.”</dd>
+  <dt>Opportunity cost</dt><dd>“Each quarter we wait, pilots that already work can’t spread, and we lose that value.”</dd>
+</dl>
+<p>Use all three together, show ROI as scenarios instead of a single number, and involve the CFO from the first day. AWS’s <b>Five V’s</b> give a sequence for moving from idea to production: <b>value</b> (pick high-impact work), <b>visualize</b> (define success metrics), <b>validate</b> (test against real constraints), <b>verify</b> (build a scalable path to production) and <b>venture</b> (secure long-term resources).</p>
+
+<h2 id="course">Course notes: “we’re ready to scale”</h2>
+<p class="meta">Summary of the Skill Builder course “Assess Business AI Readiness and Maturity”, rewritten in plain language</p>
+<p>A manufacturer with 6,500 employees and eight plants ran a maintenance pilot in Plant A that cut unplanned downtime by 18%. The board wants it everywhere. The CIO says the company is ready, the CFO wants proof, and most plant managers weren’t involved. Here is the scorecard behind the claim:</p>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Leadership alignment<small>CEO keen, CFO skeptical, COO uncommitted</small></b><div class="dg-track"><div class="dg-fill " style="--w:55%"></div></div><em>Partial</em></div><div class="dg-bar"><b>Technical infrastructure<small>cloud done, factory systems not connected</small></b><div class="dg-track"><div class="dg-fill " style="--w:55%"></div></div><em>Moderate</em></div><div class="dg-bar"><b>Financial readiness<small>6 to 8 week approvals, annual budget cycle</small></b><div class="dg-track"><div class="dg-fill " style="--w:38%"></div></div><em>Constrained</em></div><div class="dg-bar"><b>Culture<small>12-year average tenure, no AI training</small></b><div class="dg-track"><div class="dg-fill " style="--w:25%"></div></div><em>Low</em></div><div class="dg-bar"><b>Data quality<small>three factory-system vendors, two plants on paper</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:16%"></div></div><em>Poor: blocks</em></div><div class="dg-bar"><b>Governance<small>no policy, no owner, no answer on liability</small></b><div class="dg-track"><div class="dg-fill " style="--w:5%"></div></div><em>Absent</em></div></div>
+<figcaption><b>The lowest score isn’t automatically the first fix.</b> Governance is absent, but it can be built in parallel. Split data stops the model from being copied at all, so data is the blocker.</figcaption>
+</figure>
+<p>Three options compete for one budget: data integration ($1.2 million, 9 months), workforce literacy ($400,000, 6 months) and a governance framework ($300,000, 4 months). The course picks <b>data integration</b>, the most expensive and slowest, because the other two can’t pay off without it. Splitting the budget three ways would finish none of them.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/4.1.html">4.1 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="3.3-enterprise-risks.html"><small>Back</small>3.3 Enterprise AI risks</a>
+  <a class="next" href="../quizzes/4.1.html"><small>Next</small>4.1 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

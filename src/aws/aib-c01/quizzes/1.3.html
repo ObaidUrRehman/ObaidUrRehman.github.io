@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 quiz: GenAI concepts · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 1.3 · Domain 1 · seven questions</p>
+<h1>GenAI concepts quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/1.3-genai-concepts.html">Read lesson 1.3</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l1.3">Flashcards for 1.3</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="1.3">
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">1. An HR team wants an assistant that answers staff questions from policy documents that change every month, and shows which policy each answer came from. What's the best approach?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Fine-tune a model on the policies each month</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Train a new model from scratch</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>RAG over the policy documents, for example with Amazon Bedrock Knowledge Bases</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Raise the temperature so answers are more complete</span></button>
+    <div class="explain"><span class="verdict"></span> Changing, private knowledge with citations is exactly what RAG does. Updating the documents updates the answers with no retraining.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">2. A marketing team gets good facts from a model, but the tone never matches the brand, even with detailed prompts. They have 5,000 approved past posts. What should they try next?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Fine-tune the model on the approved posts</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Add the posts to a RAG knowledge base</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Switch to a model with a larger context window</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Train their own foundation model</span></button>
+    <div class="explain"><span class="verdict"></span> Prompting has been tried and the problem is behavior (tone), not knowledge. Fine-tuning on good examples changes style. Training your own model is far too costly.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">3. Users say a support assistant “forgets” instructions given at the start of long chats. What's the most likely cause?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The temperature is too low</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>The conversation has outgrown the model's context window</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The model needs fine-tuning on chat logs</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The vector database is out of date</span></button>
+    <div class="explain"><span class="verdict"></span> When the history exceeds the context window, the earliest content drops out. Summarizing earlier turns or keeping key instructions in the system prompt fixes it.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">4. A team is starting a GenAI project to draft product descriptions in a fixed format. Nothing is built yet. What should they try first?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Continued pre-training on retail text</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Fine-tuning on past descriptions</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Building a RAG pipeline</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Prompt engineering with a few examples of the format</span></button>
+    <div class="explain"><span class="verdict"></span> Start with the cheapest step. Clear instructions plus a few examples (few-shot) often deliver a fixed format with no training at all.</div>
+  </div>
+
+  <div class="panel q" data-answer="A,C">
+    <div class="stem">5. Which two steps reduce hallucinations in a customer-facing GenAI assistant? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Ground answers in approved documents with RAG and ask for citations</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Raise the temperature</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Tell the model to say it doesn't know when the sources lack the answer</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Remove the system prompt to save tokens</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Use the largest model available</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Grounding (A) and permission to say “I don't know” (C) both cut invented answers. Higher temperature makes answers more random. Bigger models still hallucinate.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">6. Personalized emails start mentioning a customer’s oldest purchases and ignoring recent ones once purchase histories get long. The vendor offers a context window four times larger at triple the price. What should you do first?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Buy the larger window</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Switch to fine-tuning</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Send a summary of recent history instead of the full list, then re-check</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Lower the temperature setting</span></button>
+    <div class="explain"><span class="verdict"></span> The earliest text is silently falling out of the window. Sending less fixes it at no cost; a bigger window treats the symptom and costs more.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">7. The customer service bot must answer using the current return policy, which changes several times a year. Which technique fits?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Fine-tuning on the policy text</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>RAG over the policy documents</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>A larger context window</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Few-shot prompting with old answers</span></button>
+    <div class="explain"><span class="verdict"></span> Information that changes often belongs in a RAG library you can update without retraining. Fine-tuning would need retraining after every change.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">That's Domain 1. Run the <a href="../flashcards.html?deck=d1">Domain 1 flashcards</a>, try the <a href="../exam.html?domain=1#study">Domain 1 practice questions</a> in study mode, note anything unclear in <a href="../notes.html#d1">My notes</a> and tick skills 1.3.1 to 1.3.3 on the <a href="../exam-guide.html#d1">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/1.3-genai-concepts.html"><small>Back</small>Lesson 1.3</a>
+  <a class="next" href="../lessons/2.1-ai-strategy.html"><small>Next</small>2.1 AI strategy</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

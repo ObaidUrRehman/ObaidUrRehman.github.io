@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 quiz: Core AI concepts · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 1.1 · Domain 1 · seven questions</p>
+<h1>Core AI concepts quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/1.1-core-ai-concepts.html">Read lesson 1.1</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l1.1">Flashcards for 1.1</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="1.1">
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">1. A retailer wants to estimate next quarter's demand for each store from five years of sales data. Which approach fits best?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A generative AI model that writes demand reports</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A traditional ML forecasting model trained on historical structured data</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>A rule-based system with fixed reorder thresholds</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>A large language model fine-tuned on product descriptions</span></button>
+    <div class="explain"><span class="verdict"></span> Predicting a number from structured history is classic ML. GenAI (A, D) creates content. Fixed rules (C) can't learn seasons or trends.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">2. An executive asks why the GenAI assistant's cost rose sharply when no new models were trained. What's the most likely reason?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Training costs are recharged monthly</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Inference costs grow with usage, and more people used it</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Foundation models are retrained every time they're used</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Storage costs for structured data went up</span></button>
+    <div class="explain"><span class="verdict"></span> Nothing was trained, so the cost is inference, which grows with every request or token.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">3. A loan model did well in testing but rejects far more applicants from a market the bank just entered. What's the most likely root cause?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The wrong algorithm was chosen</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>The model responds too slowly</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The training data didn't represent the new market</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The model has too few parameters</span></button>
+    <div class="explain"><span class="verdict"></span> Results dropped for a group missing from the training data, so the data wasn't representative. “Change the algorithm” is a common distractor.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">4. A company wants a recognized management system for governing AI across the organization, one it can be certified against. Which standard fits?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>ISO/IEC 23053</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>ISO/IEC 42001</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>ISO/IEC 22989</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>ISO 9001</span></button>
+    <div class="explain"><span class="verdict"></span> 42001 is the AI management system standard and supports certification. 23053 describes ML-based systems. 22989 is terminology.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,D">
+    <div class="stem">5. Which two problems suit generative AI better than traditional ML? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Predicting which customers will cancel next month</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Drafting personal replies to support emails</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Spotting fraudulent card payments in real time</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Summarizing long contracts for the sales team</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Forecasting warehouse staffing</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> B and D produce or condense language. A, C and E predict or classify from structured data, which is traditional ML.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">6. A vendor’s churn model scores 99% accuracy in testing. You learn the training data included whether each customer had already submitted a cancellation request. What is the problem?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The model is overfitted to too little data</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>The training data leaks the answer, so the model will be useless on new customers</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The data is unstructured</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The model needs a larger context window</span></button>
+    <div class="explain"><span class="verdict"></span> The cancellation request is the outcome itself. The model learned to read the answer, so the test score means nothing for predicting future churn.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">7. A vendor says its product is “aligned with ISO/IEC 42001”. What is the best response?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Treat it as equivalent to certification</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Ignore it as marketing noise</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Ask which controls it covers, whether it was independently audited and where the mapping is documented</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Require the vendor to certify against ISO/IEC 23053 instead</span></button>
+    <div class="explain"><span class="verdict"></span> Alignment is self-declared, so it’s a signal worth following up, not a guarantee. 23053 is a vocabulary standard and isn’t certifiable.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you're done, run the <a href="../flashcards.html?deck=l1.1">1.1 flashcards</a>, note anything unclear in <a href="../notes.html#d1">My notes</a> and tick skills 1.1.1 to 1.1.6 on the <a href="../exam-guide.html#d1">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/1.1-core-ai-concepts.html"><small>Back</small>Lesson 1.1</a>
+  <a class="next" href="../lessons/1.2-choosing-ai-solutions.html"><small>Next</small>1.2 Choosing AI solution types</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

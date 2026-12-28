@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 Measuring value · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="2.2">
+<main><div class="content">
+
+<p class="meta">Lesson 2.2 · Domain 2 · about 50 minutes</p>
+<h1>Measuring and proving AI value</h1>
+<p class="lede">Pick the right KPIs, measure the starting point, work out ROI honestly, spot early signs of success, and keep costs under control as usage grows.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/2.2.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l2.2">Flashcards for 2.2</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h</a>
+</div>
+<p class="small muted">The matching course is “Measure and Demonstrate AI Business Value”. Expect at least one question that needs a quick ROI or payback calculation.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#kpis">KPIs</a><a href="#baseline">Baselines</a><a href="#roi">ROI</a>
+  <a href="#leading">Leading indicators</a><a href="#costs">Cost controls</a><a href="#course">Course notes: preparing the board update</a><a href="../quizzes/2.2.html">Quiz</a>
+</nav>
+
+<h2 id="kpis">Tangible and intangible KPIs <span class="skill">2.2.1</span></h2>
+<p>A KPI ties the AI to a business goal. Model accuracy matters to the technical team, but executives fund outcomes.</p>
+<div class="table-wrap"><table>
+  <tr><th>Type</th><th>What it covers</th><th>Examples</th></tr>
+  <tr><td class="k">Tangible</td><td>Measured directly in money or units</td><td>Cost per transaction, revenue per customer, hours saved, error rate, processing time</td></tr>
+  <tr><td class="k">Intangible</td><td>Real value that is harder to price</td><td>Customer satisfaction (CSAT, NPS), employee productivity and satisfaction, decision speed, brand trust</td></tr>
+</table></div>
+<p>Report both. Intangibles often decide whether a project survives. Where you can, link them to money: higher satisfaction tends to mean fewer cancellations, which has a value you can estimate.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Model metric</b><span>Accuracy 85% → 92%</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Operational result</b><span>Fewer wrong refunds</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Business KPI</b><span>Refund cost down, satisfaction up</span></div></div>
+<figcaption><b>Executives fund the right-hand box.</b> Tangible KPIs are measured in money or units. Intangible ones, like satisfaction and trust, are real too, and you can often estimate their value.</figcaption>
+</figure>
+<div class="note-block trap"><b>Exam trap.</b> “Model accuracy went from 85% to 92%” is not business value on its own. The better answer links the model to a business result such as fewer refunds, shorter calls or more sales.</div>
+
+<h2 id="baseline">Baselines before launch <span class="skill">2.2.2</span></h2>
+<p>A baseline is the measured “before” picture. Without it, nobody can prove what changed, and every result gets argued over.</p>
+<ol class="steps">
+  <li><span><b>Pick the KPIs</b> the business already trusts, with an owner for each</span></li>
+  <li><span><b>Measure them before launch</b>, over long enough to cover normal swings such as seasons and month-end peaks</span></li>
+  <li><span><b>Record how they were measured</b> so the “after” uses exactly the same method</span></li>
+  <li><span><b>Use a comparison group</b> where you can: some teams with AI and some without, at the same time, so outside changes don't get credited to AI</span></li>
+</ol>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Team without AI<small>Before</small></b><div class="dg-track"><div class="dg-fill " style="--w:100%"></div></div><em>10.0 min</em></div><div class="dg-bar"><b><small>After</small></b><div class="dg-track"><div class="dg-fill " style="--w:95%"></div></div><em>9.5 min</em></div><div class="dg-sep"></div><div class="dg-bar"><b>Team with AI<small>Before</small></b><div class="dg-track"><div class="dg-fill " style="--w:100%"></div></div><em>10.0 min</em></div><div class="dg-bar"><b><small>After</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:80%"></div></div><em>8.0 min</em></div></div>
+<figcaption><b>Average handling time, measured the same way before and after.</b> The AI team improved by 2 minutes, but the team without AI also improved by half a minute (new scripts, a quiet month). The AI’s real effect is about 1.5 minutes; without the comparison group you’d overclaim.</figcaption>
+</figure>
+<div class="note-block"><b>A scenario you'll see.</b> “The pilot is finished and the sponsor wants proof of value, but nothing was measured beforehand.” The lesson is to set baselines first. If it's too late, the next-best answer is to compare with a group that didn't use the tool.</div>
+
+<h2 id="roi">Calculating ROI <span class="skill">2.2.3</span></h2>
+<p>ROI = (total benefit − total cost) ÷ total cost. The hard part is counting everything on both sides.</p>
+<div class="two-col">
+  <div>
+    <h3>Benefits</h3>
+    <ul>
+      <li>Time saved, valued at the loaded cost of that time</li>
+      <li>Costs reduced: fewer errors, less rework, fewer outside services</li>
+      <li>Revenue gained: higher conversion, new products, better retention</li>
+      <li>Productivity: more output with the same people</li>
+      <li>Risk avoided: fewer fines, less fraud</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Costs (total cost of ownership)</h3>
+    <ul>
+      <li>Build and integration work</li>
+      <li>Inference and platform usage, which grow with adoption</li>
+      <li>Data preparation and storage</li>
+      <li>Monitoring, evaluation, retraining and support</li>
+      <li>Training staff and change management</li>
+      <li>Governance, security and legal review</li>
+    </ul>
+  </div>
+</div>
+<h3>A worked example</h3>
+<p>A contact center adds an agent assistant that drafts replies and summaries.</p>
+<div class="table-wrap"><table>
+  <tr><th>Line</th><th>How it's worked out</th><th class="right">Year 1</th></tr>
+  <tr><td class="k">Time saved</td><td>2 minutes on each of 500,000 calls = 16,667 hours, at $30 an hour</td><td class="right">$500,000</td></tr>
+  <tr><td class="k">Fewer escalations</td><td>Measured against the baseline</td><td class="right">$100,000</td></tr>
+  <tr><td class="k">Total benefit</td><td></td><td class="right"><b>$600,000</b></td></tr>
+  <tr><td class="k">Build and integration</td><td>Upfront</td><td class="right">$150,000</td></tr>
+  <tr><td class="k">Staff training</td><td>Upfront</td><td class="right">$20,000</td></tr>
+  <tr><td class="k">Inference</td><td>Running</td><td class="right">$80,000</td></tr>
+  <tr><td class="k">Monitoring and support</td><td>Running</td><td class="right">$70,000</td></tr>
+  <tr><td class="k">Total cost</td><td></td><td class="right"><b>$320,000</b></td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Total benefit<small>Time saved, fewer escalations</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:100%"></div></div><em>$600k</em></div><div class="dg-bar"><b>Total cost<small>Build, training, inference, support</small></b><div class="dg-track"><div class="dg-fill " style="--w:53%"></div></div><em>$320k</em></div><div class="dg-bar"><b>Net gain<small>Benefit minus cost</small></b><div class="dg-track"><div class="dg-fill " style="--w:47%"></div></div><em>$280k</em></div></div>
+<figcaption><b>ROI = net gain ÷ cost = $280k ÷ $320k = 87.5%.</b></figcaption>
+</figure>
+<p><b>ROI</b> = ($600,000 − $320,000) ÷ $320,000 = <b>87.5%</b>.</p>
+<p><b>Payback</b>: the benefit is $50,000 a month and running costs are $12,500 a month, so the net gain is $37,500 a month. $170,000 upfront ÷ $37,500 ≈ <b>4.5 months</b>.</p>
+<figure class="dg">
+<div class="dg-cols" style="--n:13" role="img" aria-label="Cumulative net gain by month: minus 170 thousand at launch, crossing zero between months 4 and 5, plus 280 thousand at month 12"><div><i class="neg" style="top:62.22%;height:37.78%"></i><small>0</small></div><div><i class="neg" style="top:62.22%;height:29.44%"></i><small>1</small></div><div><i class="neg" style="top:62.22%;height:21.11%"></i><small>2</small></div><div><i class="neg" style="top:62.22%;height:12.78%"></i><small>3</small></div><div><i class="neg" style="top:62.22%;height:4.44%"></i><small>4</small></div><div><i class="hi" style="bottom:37.78%;height:3.89%"></i><small>5</small></div><div><i class="hi" style="bottom:37.78%;height:12.22%"></i><small>6</small></div><div><i class="hi" style="bottom:37.78%;height:20.56%"></i><small>7</small></div><div><i class="hi" style="bottom:37.78%;height:28.89%"></i><small>8</small></div><div><i class="hi" style="bottom:37.78%;height:37.22%"></i><small>9</small></div><div><i class="hi" style="bottom:37.78%;height:45.56%"></i><small>10</small></div><div><i class="hi" style="bottom:37.78%;height:53.89%"></i><small>11</small></div><div><i class="hi" style="bottom:37.78%;height:62.22%"></i><small>12</small></div><div class="zero" style="--z:62.22%"></div><div class="pay" style="--x:38.7%"><span>Payback ≈ 4.5 months</span></div></div><div class="dg-axis"><span>Month 0: launch, $170k down</span><span>Month 12: $280k up</span></div>
+<figcaption><b>Cumulative net gain by month.</b> Upfront costs put you $170k down at launch, and each month adds a net $37.5k. The running total crosses zero between months 4 and 5.</figcaption>
+</figure>
+
+<div class="note-block trap"><b>Time saved isn't always cash saved.</b> Two minutes saved per call only becomes $500,000 if the freed time is used: fewer new hires, less overtime, or more calls handled. Otherwise it's capacity, which is a real but softer benefit. Exam answers that question “hours saved” claims are usually the careful ones.</div>
+
+<h2 id="leading">Leading indicators <span class="skill">2.2.4</span></h2>
+<p>Revenue and cost results (lagging indicators) can take quarters to show. Leading indicators tell you early whether you're on track.</p>
+<figure class="dg">
+<div class="dg-tl" style="--n:4"><div class=""><b>Weeks 1 to 4</b>Adoption: active and repeat users</div><div class=""><b>Months 1 to 2</b>Acceptance: suggestions used without big edits</div><div class=""><b>Months 2 to 3</b>Task completion and escalation rates</div><div class="hi"><b>Quarter 2 onward</b>Cost and revenue results (lagging)</div></div>
+<figcaption><b>Leading indicators warn you early; lagging ones confirm later.</b> If adoption is flat in week four, the revenue result two quarters out is already in doubt.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Leading indicator</th><th>What it predicts</th></tr>
+  <tr><td class="k">Adoption: active users, repeat use</td><td>Whether the benefits will arrive at all. Unused tools deliver nothing.</td></tr>
+  <tr><td class="k">Acceptance rate: suggestions used without major edits</td><td>Real time savings and output quality</td></tr>
+  <tr><td class="k">User feedback and satisfaction</td><td>Lasting adoption</td></tr>
+  <tr><td class="k">Task completion and escalation rate</td><td>Cost reduction in service work</td></tr>
+  <tr><td class="k">Quality against the evaluation set</td><td>Whether results will hold as use grows</td></tr>
+  <tr><td class="k">Executive sponsorship and a clear owner</td><td>Whether the project gets funding and survives problems</td></tr>
+</table></div>
+
+<h2 id="costs">Basic cost controls <span class="skill">2.2.5</span></h2>
+<p>GenAI costs mostly come from inference, so they grow with usage. That's good news if value grows too, but it needs planning.</p>
+<h3>Planning</h3>
+<ul>
+  <li>Estimate usage: users, requests per user, tokens per request. Model low, expected and high cases.</li>
+  <li>Set budgets and alerts with <b>AWS Budgets</b>, and watch trends in <b>AWS Cost Explorer</b>.</li>
+  <li>Tag resources by project or team (cost allocation tags) so each business unit sees what it spends.</li>
+  <li>Use the <b>AWS Pricing Calculator</b> to estimate before you build.</li>
+</ul>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Users</b></div><div class="dg-arr x" aria-hidden="true"></div><div class="dg-node"><b>Requests per user</b></div><div class="dg-arr x" aria-hidden="true"></div><div class="dg-node"><b>Tokens per request</b></div><div class="dg-arr x" aria-hidden="true"></div><div class="dg-node"><b>Price per token</b></div><div class="dg-arr eq" aria-hidden="true"></div><div class="dg-node hi"><b>Monthly inference cost</b><span>Estimate low, expected and high</span></div></div>
+<figcaption><b>Inference cost grows with every term.</b> Each lever below shrinks one of them: shorter prompts cut tokens, a smaller model cuts the price.</figcaption>
+</figure>
+<h3>Optimizing</h3>
+<div class="table-wrap"><table>
+  <tr><th>Lever</th><th>How it saves</th></tr>
+  <tr><td class="k">Right-size the model</td><td>Use the smallest model that meets the quality bar. Route simple requests to a cheaper model.</td></tr>
+  <tr><td class="k">Shorter prompts and answers</td><td>Fewer input and output tokens per request</td></tr>
+  <tr><td class="k">Prompt caching</td><td>Reuses a long, repeated part of the prompt (such as instructions or a document) at a lower price</td></tr>
+  <tr><td class="k">Batch inference</td><td>Cheaper for work that doesn't need an instant answer, such as overnight document processing</td></tr>
+  <tr><td class="k">Provisioned throughput</td><td>Reserved capacity for steady, high volume. Wasteful for spiky or low use.</td></tr>
+  <tr><td class="k">RAG instead of huge prompts</td><td>Sends only the relevant passages, not whole documents</td></tr>
+  <tr><td class="k">Model distillation</td><td>Trains a small, cheap model to copy a large model on your specific task</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Can the work wait, such as overnight document processing?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Batch inference</b><span>Cheaper per request</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Is usage steady and high all day?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Provisioned throughput</b><span>Reserved capacity</span></div></div><div class="dg-dno">No</div><div class="dg-node hi"><b>On-demand</b><span>Pay per token: right for spiky or low use</span></div></div>
+<figcaption><b>Match the pricing mode to the traffic.</b> Provisioned throughput is wasted on spiky or low use.</figcaption>
+</figure>
+<div class="note-block key"><b>Remember:</b> on-demand for spiky or low use, provisioned throughput for steady heavy use, batch when it isn't urgent.</div>
+
+<h2 id="course">Course notes: preparing the board update</h2>
+<p class="meta">Summary of the Skill Builder course “Measure and Demonstrate AI Business Value”, rewritten in plain language</p>
+<p>The packaging manufacturer's CFO presents to the private equity board in a week. There are three initiatives: vision quality control (live on three lines), demand forecasting (still training) and predictive maintenance (delayed). The lesson: a pilot that worked isn't the same as a pilot that can prove it worked, and most lose funding at the second step. The most common failure isn't that the AI didn't work; it's that nobody defined “working” before launch.</p>
+
+<h3>One result, three audiences</h3>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Same vision QC results</b><span>scrap and inspection data from three lines</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>CFO</b><span>“$1.1M a year less scrap, paid back within a year”</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Plant managers</b><span>“3.2% to 2.1% scrap, 1,100 fewer rejects per shift”</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Board</b><span>“First AI at scale, improving every month”</span></div></div>
+<figcaption><b>Frame the same evidence for what each audience is asking.</b> The numbers don’t change; the question they answer does.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th>Stakeholder</th><th>Their question</th><th>Lead with</th></tr>
+  <tr><td class="k">CFO</td><td>What's the financial return?</td><td>Cost reduction, payback, revenue. Translate intangibles into financial proxies: an 8-point CSAT gain means 3% less churn, which keeps $X of revenue.</td></tr>
+  <tr><td class="k">CHRO</td><td>What does it do to the workforce?</td><td>Productivity and satisfaction, framed as “hours recovered”, never “headcount reduced”</td></tr>
+  <tr><td class="k">CIO</td><td>Does it fit the roadmap?</td><td>Adoption, integration health, less technical debt, running through governed channels instead of shadow tools</td></tr>
+</table></div>
+
+<h3>A KPI without a baseline is an opinion</h3>
+<p>Record baselines in four areas before launch: <b>process</b> (cycle time, error rate, throughput), <b>customer</b> (CSAT, NPS, complaints), <b>operational</b> (scrap, downtime, equipment effectiveness) and <b>financial</b> (cost per unit, revenue per customer, margin).</p>
+<div class="note-block key"><b>The launch test.</b> “If this delivers exactly what we expect, which number changes, and what is that number today?” If you can't answer both halves, you're not ready to launch.</div>
+<p>In the course, only vision QC had a clean baseline. Forecasting never measured pre-AI forecast accuracy, and maintenance had incident records but never tracked time between failures.</p>
+<div class="note-block trap"><b>Watch for a second change in the same month.</b> A route-optimization tool claimed 18% faster deliveries, but a new warehouse manager reorganized dispatch at the same time. The defensible baseline is the prior 12-month average, split by route type and season: not one month, not an industry benchmark, not the target.</div>
+<p>For the board slide: lead with what's proven (vision QC, $890K, clean baseline), name the forecasting baseline gap as a risk, and present maintenance as a pipeline with a quantified opportunity ($720K a year in avoided failures). Never blend proven and projected numbers.</p>
+
+<h3>The vision QC business case</h3>
+<p>ROI = (total benefits − total costs) ÷ total costs × 100. Most cases fail on incomplete inputs: direct savings only, upfront costs only, no ongoing costs. Include four components: <b>direct savings</b>, <b>indirect gains</b>, <b>hidden ongoing costs</b> and <b>productivity gains</b>.</p>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Scrap reduction<small>direct saving</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:60%"></div></div><em>$890K</em></div><div class="dg-bar"><b>Productivity<small>52.5 hours a week × $95, the CFO will challenge this</small></b><div class="dg-track"><div class="dg-fill " style="--w:17.5%"></div></div><em>$258K</em></div><div class="dg-bar"><b>Inspection labor<small>direct saving</small></b><div class="dg-track"><div class="dg-fill " style="--w:14.2%"></div></div><em>$210K</em></div><div class="dg-bar"><b>Fewer complaints<small>indirect gain</small></b><div class="dg-track"><div class="dg-fill " style="--w:8.1%"></div></div><em>$120K</em></div><div class="dg-sep"></div><div class="dg-bar"><b>Year 1 cost<small>$680K partner fee, $95K upkeep, $48K compute, $80K data science time</small></b><div class="dg-track"><div class="dg-fill warn" style="--w:61%"></div></div><em>$903K</em></div><div class="dg-bar"><b>Year 2 cost<small>ongoing costs only</small></b><div class="dg-track"><div class="dg-fill warn" style="--w:15%"></div></div><em>$223K</em></div></div>
+<figcaption><b>$1,478K of annual benefits against $903K in year 1 and $223K after.</b> Payback ≈ $680K ÷ $1,135K annual net ≈ 7 months (about 8 with a phased start). Two-year ROI is 203% on a year-1 cost basis, about 163% on total two-year cost, so always state the basis.</figcaption>
+</figure>
+
+<p>Payback = one-time investment ÷ (annual direct savings + annual productivity gains − annual operating costs). Count operating costs once. A quality-guarantee premium was left out on purpose: leaving out something you can't quantify is defensible; a placeholder number isn't. Expect the CFO to ask about opportunity cost (a 12% hurdle rate), risk (an 8-month payback at 90% confidence is not the same as at 60%) and sensitivity (what if scrap falls 0.8 points, not 1.1, or compute rises 20%?).</p>
+
+<h3>Four leading indicators</h3>
+<figure class="dg">
+<div class="dg-scale" style="--n:4"><div class=""><b>Adoption</b>under 40% at 3 months is a warning; under 20% at 6 months with no recovery plan is a stop signal</div><div class=""><b>Pipeline health</b>dropped or stale records predict accuracy loss before the accuracy metric shows it</div><div class=""><b>Sponsor engagement</b>a sponsor going quiet looks like normal business, so notice the absence</div><div class="pick"><b>Accuracy trajectory</b>direction beats level: 78% and improving beats 85% and flat</div></div>
+<figcaption><b>Read them together.</b> One yellow means monitor, two yellows mean investigate, two reds mean escalate. A contract-review tool at 23% adoption whose sponsor was reassigned is the highest-risk case.</figcaption>
+</figure>
+
+
+<h3>Quiet cost drivers</h3>
+<p>Compute is the most common overrun: inference grows with volume and experiments grow with iterations. Running experiments on full production data can triple to quintuple the bill in the first six months. Storage grows steadily and retraining adds cycles. Review costs monthly, not quarterly.</p>
+<div class="table-wrap"><table>
+  <tr><th>Control</th><th>What it prevents</th></tr>
+  <tr><td class="k">Right-sizing</td><td>Paying for peak capacity while running at 30 to 40% utilization</td></tr>
+  <tr><td class="k">Data sampling</td><td>Experiment bills 3 to 5 times too high; run experiments on a 10 to 20% sample</td></tr>
+  <tr><td class="k">Retention policies</td><td>Storage piling up; delete superseded artifacts after 90 days</td></tr>
+  <tr><td class="k">Shared infrastructure</td><td>Duplicate platforms; consolidating saves 25 to 35% once you run three or more models</td></tr>
+</table></div>
+<p>The capstone's lesson: the weakest line in a board update is a vague “continue investing across all three”. Replace it with a call for each initiative (scale, continue or intervene), the evidence behind it, and the signal that would change it.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/2.2.html">2.2 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="2.1-ai-strategy.html"><small>Back</small>2.1 AI strategy</a>
+  <a class="next" href="../quizzes/2.2.html"><small>Next</small>2.2 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

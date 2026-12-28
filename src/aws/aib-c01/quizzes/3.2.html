@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 quiz: Governance and compliance · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 3.2 · Domain 3 · seven questions</p>
+<h1>Governance and compliance quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/3.2-governance-compliance.html">Read lesson 3.2</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l3.2">Flashcards for 3.2</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="3.2">
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">1. A company forms a committee to oversee an AI tool that screens job applicants. Members are the CTO, the head of data science and the security lead. Who is most clearly missing?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The marketing director</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A cloud architect</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>HR and legal</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The finance team</span></button>
+    <div class="explain"><span class="verdict"></span> Hiring decisions carry employment and anti-discrimination risk. The people who own that process and its legal exposure must be in the room.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">2. Under the EU AI Act, a customer service chatbot that doesn't make significant decisions about people is most likely to carry which obligation?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>It is banned</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Transparency: users must be told they're interacting with AI</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Full high-risk conformity assessment</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>No obligations of any kind</span></button>
+    <div class="explain"><span class="verdict"></span> Chatbots fall in the limited-risk tier, where the main duty is transparency. High-risk duties apply to uses like hiring and credit.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">3. An internal assistant answers questions using RAG over all company documents. A junior employee gets an answer quoting confidential salary data. What's the best fix?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Make retrieval respect each user's existing document permissions</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Shut down the assistant permanently</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Add a line to the prompt asking the model not to reveal salaries</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Switch to a more accurate model</span></button>
+    <div class="explain"><span class="verdict"></span> The root cause is access control. A prompt instruction is easy to bypass; permission-aware retrieval stops the data reaching the model at all.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">4. An internal pilot that summarizes support tickets for staff is now being extended to send summaries directly to customers. What should governance do?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Nothing, since the pilot was already approved</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Ban customer-facing use of AI</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Ask the vendor to confirm it's safe</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Reclassify the risk and add the controls the higher tier needs before launch</span></button>
+    <div class="explain"><span class="verdict"></span> A change of audience changes the risk. Classification is revisited when the use changes, and controls scale up to match.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,C">
+    <div class="stem">5. Which two statements about AI governance frameworks are accurate? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The NIST AI RMF is a law with fines in the United States</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>ISO/IEC 42001 is a management system standard organizations can be certified against</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The EU AI Act sets obligations based on the risk level of the AI use</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The EU AI Act only applies to companies headquartered in the EU</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Risk classification is done once at project start and never revisited</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> 42001 is certifiable (B) and the EU AI Act is risk-based (C). NIST AI RMF is voluntary, the EU AI Act applies to AI used in the EU wherever the company is based, and classification is revisited.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">6. A junior data analyst retrained and redeployed a production fraud model because their onboarding permissions were never narrowed. What kind of issue is this?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Data security</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Access control</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Both access control and data security</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Neither: it’s a training problem</span></button>
+    <div class="explain"><span class="verdict"></span> The failure is about who was allowed to act on the model. Nothing about how the data itself was protected went wrong.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">7. A loan approval model scores likelihood 4 × severity 5 for unresolved bias against two protected groups. The business wants to launch this quarter with an “AI is used” disclaimer. What should governance decide?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Approve with the disclaimer</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Launch in one region to limit exposure</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Deny deployment until the bias is fixed, validated and re-scored below Critical</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Let the business unit decide, since it owns the revenue target</span></button>
+    <div class="explain"><span class="verdict"></span> A score of 20 is Critical. A disclaimer adds transparency but doesn’t fix the unfair outcomes the regulation targets.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you're done, run the <a href="../flashcards.html?deck=l3.2">3.2 flashcards</a>, note anything unclear in <a href="../notes.html#d3">My notes</a> and tick skills 3.2.1 to 3.2.4 on the <a href="../exam-guide.html#d3">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/3.2-governance-compliance.html"><small>Back</small>Lesson 3.2</a>
+  <a class="next" href="../lessons/3.3-enterprise-risks.html"><small>Next</small>3.3 Enterprise AI risks</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

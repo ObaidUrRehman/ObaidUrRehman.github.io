@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2 quiz: Choosing AI solution types · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 1.2 · Domain 1 · seven questions</p>
+<h1>Choosing AI solution types quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/1.2-choosing-ai-solutions.html">Read lesson 1.2</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l1.2">Flashcards for 1.2</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="1.2">
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">1. A bank must decide whether a transfer needs a second approval. The rule is fixed: over $10,000, or to a new payee. Auditors must be able to trace every decision. What should it use?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A machine learning model trained on past approvals</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A generative AI assistant that reads each transfer</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Rule-based automation</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>An AI agent with access to the payments system</span></button>
+    <div class="explain"><span class="verdict"></span> The rule is clear, stable and must be applied exactly and audited. Rules do that cheaply and predictably. AI adds cost and uncertainty for no gain.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">2. An insurer wants a system that reads a new claim, checks the policy, asks the customer for missing photos, and books an assessor, with a person approving payouts. What fits best?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A pre-built image analysis service</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A chatbot that answers policy questions</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>A custom model that predicts claim value</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>An AI agent that uses tools, with human approval for payouts</span></button>
+    <div class="explain"><span class="verdict"></span> The work has several steps across systems with decisions in between, which is what agents do. The human checkpoint on payouts is the right control for a costly, irreversible action.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">3. A fraud model's catch rate fell steadily over six months, though nothing in the system changed. What's the most likely cause and response?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A software bug. Roll back to the previous release</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Concept drift as fraud tactics changed. Monitor and retrain on recent data</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>The model has too few parameters. Replace it with a foundation model</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Overfitting. Remove half of the training data</span></button>
+    <div class="explain"><span class="verdict"></span> A slow decline with no system change is drift. Fraudsters adapt, so the old patterns stop working. Ongoing monitoring and retraining is the standard answer.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">4. A security team finds staff pasting customer data into free public chatbots. What's the best first step to reduce this?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Publish a list of approved, under-evaluation and blocked AI tools, and provide an approved option</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Ban all AI tools across the company</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Ask staff to remove names before pasting</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Wait for regulators to publish guidance</span></button>
+    <div class="explain"><span class="verdict"></span> Classifying tools tells people what they can use, and a good approved option removes the reason for workarounds. Blanket bans push use onto personal devices.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,E">
+    <div class="stem">5. Which two are signs a problem needs AI rather than rules? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The decision logic fits on one page and rarely changes</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>The inputs are free-text emails in many styles</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Every output must be identical for identical inputs</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>There's no historical data and no suitable pre-trained model</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>The patterns shift often and are hard to describe in rules</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Messy inputs (B) and shifting, hard-to-describe patterns (E) are where AI helps. A and C point to rules. D means AI can't learn anything yet.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">6. A vendor pitches an AI agent to replace a rules-based invoice matcher. Invoices have a few structured fields, the right match never depends on context, and errors are easy to spot. What should you recommend?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Adopt the agent, because agents handle multi-step work</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Keep the rules system, since most task characteristics point to rules</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Replace it with a fine-tuned model</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Run a GenAI pilot first</span></button>
+    <div class="explain"><span class="verdict"></span> High predictability, simple structured data and low variability all point to rules. AI would add cost without adding value.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">7. Staff are pasting customer data into a free personal AI account. An enterprise version of the same tool exists but hasn’t been reviewed. What is the best response?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Ban all AI tools company-wide</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Approve the free tool, since staff already rely on it</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Block personal-account use with sensitive data, put the enterprise version under evaluation with a deadline, and tell staff what they can use meanwhile</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Ignore it until an incident happens</span></button>
+    <div class="explain"><span class="verdict"></span> Block the risky use, start a time-boxed evaluation of a safer option and communicate alternatives. A ban with no alternative pushes use underground.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you're done, run the <a href="../flashcards.html?deck=l1.2">1.2 flashcards</a>, note anything unclear in <a href="../notes.html#d1">My notes</a> and tick skills 1.2.1 to 1.2.4 on the <a href="../exam-guide.html#d1">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/1.2-choosing-ai-solutions.html"><small>Back</small>Lesson 1.2</a>
+  <a class="next" href="../lessons/1.3-genai-concepts.html"><small>Next</small>1.3 GenAI concepts</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 quiz: AI strategy · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 2.1 · Domain 2 · seven questions</p>
+<h1>AI strategy quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/2.1-ai-strategy.html">Read lesson 2.1</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l2.1">Flashcards for 2.1</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="2.1">
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">1. A mid-size insurer wants AI meeting summaries for all staff within a month. Meeting notes don't set it apart from competitors, and it has no ML team. What's the best approach?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Build a custom summarization model on SageMaker AI</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Buy a ready-made product or managed service</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Hire an ML team, then build</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Wait until the technology matures</span></button>
+    <div class="explain"><span class="verdict"></span> A common, non-differentiating need with a short deadline and no ML skills points to buying.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">2. A pilot met its accuracy target, but its data comes from a system being retired next quarter and the replacement isn't ready. What should leadership decide?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Scale it now to lock in the value</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Stop it, because the pilot failed</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Pause it until the new data source is ready</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Switch to a larger model</span></button>
+    <div class="explain"><span class="verdict"></span> The value is shown but a fixable dependency blocks it. That's the definition of pause.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">3. Invoice approvals take two weeks. Analysis shows most of the delay is invoices waiting for a manager who is often travelling. What should the strategist recommend?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A GenAI assistant that summarizes each invoice</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>An ML model that predicts which invoices are urgent</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>An AI agent that approves invoices automatically</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Fix the process, for example delegated approval limits, before considering AI</span></button>
+    <div class="explain"><span class="verdict"></span> The bottleneck is a process and policy problem, not a lack of intelligence. AI wouldn't remove the wait.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">4. A use case would bring high value, but the needed customer data is spread across five systems with poor quality. Where does it sit, and what's the next step?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A strategic bet: invest in the data foundation and plan it for later</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A quick win: start building now</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Drop it, because feasibility is low</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Buy a model so the data doesn't matter</span></button>
+    <div class="explain"><span class="verdict"></span> High value with low feasibility is a strategic bet. You fix the blocker, here data, rather than drop a valuable idea.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,D">
+    <div class="stem">5. A company plans to move its support assistant to a different foundation model. Which two steps best protect the business? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Switch all traffic at once to save on running costs</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Test the new model on the company's own examples against the current baseline</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Reuse the old prompts unchanged</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Roll out in phases with a way to roll back</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Delete the old setup before launch to avoid confusion</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Testing against the baseline (B) protects performance, and a phased rollout with rollback (D) protects continuity. Prompts often need rework for a new model.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">6. Shipping cost is calculated as weight × distance × carrier rate. A team proposes an ML model to estimate it. What is the best advice?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Build the model, since ML handles numeric prediction</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Use a lookup table or rules, because the answer is deterministic</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Partner with a vendor to co-train a model</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Use GenAI to explain each quote</span></button>
+    <div class="explain"><span class="verdict"></span> If you can write the exact steps every time, it’s deterministic. Rules are cheaper, faster and fully explainable.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">7. A pilot has been paused for three months waiting for its pricing data to be structured. No progress has been made and the business case depended on that data. What should the portfolio review decide?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Extend the pause indefinitely</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Scale it to more regions to generate data</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Stop it and redeploy the budget</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Restart it without the data</span></button>
+    <div class="explain"><span class="verdict"></span> A pause needs a condition and a date. When the condition isn’t met and the case depends on it, stopping is the evidence-based call; anything else is drift.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you're done, run the <a href="../flashcards.html?deck=l2.1">2.1 flashcards</a>, note anything unclear in <a href="../notes.html#d2">My notes</a> and tick skills 2.1.1 to 2.1.5 on the <a href="../exam-guide.html#d2">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/2.1-ai-strategy.html"><small>Back</small>Lesson 2.1</a>
+  <a class="next" href="../lessons/2.2-measuring-value.html"><small>Next</small>2.2 Measuring value</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

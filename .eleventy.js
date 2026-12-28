@@ -27,6 +27,10 @@ module.exports = function(eleventyConfig) {
   // (matching exclusion from page processing lives in .eleventyignore).
   eleventyConfig.addPassthroughCopy("src/bareera");
 
+  // AWS study sites (AIB-C01 exam prep at /aws/aib-c01): independent static site, copied through as-is
+  // (matching exclusion from page processing lives in .eleventyignore).
+  eleventyConfig.addPassthroughCopy("src/aws");
+
   return {
     dir: {
       input: "src",

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 quiz: Enterprise AI risks · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 3.3 · Domain 3 · seven questions</p>
+<h1>Enterprise AI risks quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/3.3-enterprise-risks.html">Read lesson 3.3</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l3.3">Flashcards for 3.3</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="3.3">
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">1. A hiring model was tested as fair at launch. Eighteen months later, interview rates for older applicants have fallen steadily. What's missing?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A bigger training dataset at launch</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Ongoing monitoring of outcomes by group to catch bias drift</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Removing age from the input data</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>A faster model</span></button>
+    <div class="explain"><span class="verdict"></span> A gradual change after launch is bias drift. Fairness has to be monitored over time, not tested once. Removing age alone leaves proxies in place.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">2. A public GenAI assistant for a retailer sometimes produces offensive replies when users provoke it. Which control addresses this most directly?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Fine-tuning on product descriptions</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A larger context window</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>RAG over the product catalog</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Content filters and denied topics in Amazon Bedrock Guardrails on both prompts and responses</span></button>
+    <div class="explain"><span class="verdict"></span> Harmful content calls for content filtering. RAG and fine-tuning improve accuracy and style, not safety against provocation.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">3. A demand forecast suddenly became badly wrong the week after a supplier changed the format of its delivery data feed. What's the most likely risk and control?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Data quality degradation; add data quality checks and alerts on incoming feeds</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Model drift; retrain on five more years of history</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Hallucination; add grounding checks</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Bias; test outcomes by customer group</span></button>
+    <div class="explain"><span class="verdict"></span> A sudden failure tied to an upstream change is a data quality problem. Drift is gradual. Checks on incoming data would have caught it.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">4. A marketing team plans to publish AI-generated images in a national campaign. What's the most important IP step?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Use the highest image resolution available</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Raise the temperature for more original images</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Review outputs for resemblance to protected work, and use a provider whose terms cover IP risk</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Avoid telling anyone the images are AI-generated</span></button>
+    <div class="explain"><span class="verdict"></span> Published content carries copyright exposure. Reviewing outputs and choosing providers with IP indemnity are the direct controls. Hiding AI use adds a transparency problem.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,D">
+    <div class="stem">5. An AI agent can issue refunds and read customer emails. Which two controls best limit the damage if it's tricked by a prompt injection hidden in an email? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Give the agent administrator access so it never gets blocked</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Least-privilege access, with refund limits</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>A higher temperature setting</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Human approval for refunds above a set amount</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Turning off logging to protect customer privacy</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Limiting what the agent can do (B) and requiring a person for high-impact actions (D) cap the harm. Wide access and no logs make it worse.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">6. A product-support chatbot has started answering customers’ medical questions. No harm has occurred yet, but usage is growing. What should you prioritize first?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Shut down the chatbot until the model is retrained</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Add a denied topic for medical advice, update the acceptable-use policy, route edge cases to human review and monitor guardrail activations</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Email customers that the bot isn’t a doctor</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Keep monitoring until a harmful outcome occurs</span></button>
+    <div class="explain"><span class="verdict"></span> Guardrail topic restrictions fix the behavior quickly without retraining, and policy, review and monitoring cover what slips through.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">7. A recommendation engine’s accuracy fell for two weeks unnoticed: data science thought platform engineering was monitoring it, and platform engineering thought the reverse. What prevents this from happening again?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>A shared chat channel for alerts</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A monthly cross-team model health meeting</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>More sensitive drift thresholds</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Naming one person accountable for monitoring and responding to drift on that model</span></button>
+    <div class="explain"><span class="verdict"></span> The gap was ownership, not detection. More alerts or meetings still leave everyone assuming someone else will act.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">That's Domain 3. Run the <a href="../flashcards.html?deck=d3">Domain 3 flashcards</a>, try the <a href="../exam.html?domain=3#study">Domain 3 practice questions</a> in study mode, and tick skills 3.3.1 to 3.3.4 on the <a href="../exam-guide.html#d3">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/3.3-enterprise-risks.html"><small>Back</small>Lesson 3.3</a>
+  <a class="next" href="../lessons/4.1-readiness-maturity.html"><small>Next</small>4.1 Readiness and maturity</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

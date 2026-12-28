@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Scaling pilots · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="4.4">
+<main><div class="content">
+
+<p class="meta">Lesson 4.4 · Domain 4 · about 60 minutes</p>
+<h1>Scaling AI from pilot to enterprise</h1>
+<p class="lede">Move AI from “it worked once” to “it’s how we work”: phases, quick wins, structure, metrics, production readiness and region-by-region decisions.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/4.4.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l4.4">Flashcards for 4.4</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h</a>
+</div>
+<p class="small muted">The matching course is “Scale AI from Pilots to Enterprise-wide Deployments”. Questions often offer “push everything forward” and “stop everything” as distractors. The better answer usually treats each initiative on its own evidence.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#phases">Phases</a><a href="#wins">Quick wins</a><a href="#coe">Centers of excellence</a><a href="#feedback">Feedback and metrics</a><a href="#production">Production grade</a><a href="#factors">Scaling factors</a><a href="#course">Course notes: enterprise rollout</a><a href="../quizzes/4.4.html">Quiz</a>
+</nav>
+
+<h2 id="phases">Four phases: envision, experiment, launch, scale <span class="skill">4.4.1</span></h2>
+<p>The phases use the same names as the maturity levels in lesson 4.1. Maturity asks “where are we?”. The phases ask “what do we do here, and when do we move on?”.</p>
+<figure class="dg">
+<div class="dg-tl" style="--n:4"><div class=""><b>Envision</b>Vision, use cases, stakeholder agreement</div><div class=""><b>Experiment</b>Pilots that prove value; build data and skills</div><div class=""><b>Launch</b>First production use; governance, change, operations</div><div class="hi"><b>Scale</b>Across the enterprise; centers of excellence, sustained value</div></div><div class="dg-loop"><span>Going back a phase is allowed, and is often the cheapest option</span></div>
+<figcaption><b>Decide phase by phase for each initiative.</b> The costliest failures come from skipping a phase, not from returning to one.</figcaption>
+</figure>
+<p>One initiative can be healthy in Launch while another needs to go back to Experiment. If a pilot’s data pipeline can’t support seven more plants, keep the pilot running and return the others to Experiment until the pipeline is ready.</p>
+<div class="note-block"><b>AWS uses two similar cycles.</b> The maturity model says envision, <b>experiment</b>, launch, scale, and so does the exam guide. The Cloud Adoption Framework for AI says envision, <b>align</b>, launch, scale. Both are iterative.</div>
+
+<h2 id="wins">Quick wins that lead somewhere <span class="skill">4.4.2</span></h2>
+<p>Quick wins build confidence and funding. Test each candidate on three things: <b>visibility</b> (will the people whose support you need see it?), <b>value</b> (will a CFO recognize it?) and <b>scalability</b> (what will the next project reuse?).</p>
+<div class="table-wrap"><table class="dg-dots"><tr><th></th><th>Visibility</th><th>Value</th><th>Scalability</th></tr><tr><td>Expense report automation</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="0 of 3"><i class=""></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Customer service knowledge assistant</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Maintenance in one more plant</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr></table></div><p class="muted">The course picks the customer service assistant: it’s strong on all three, and its retrieval and prompt patterns can be reused. The easy back-office win leaves nothing behind.</p>
+<figure class="dg">
+<div class="dg-svg"><svg viewBox="0 0 680 290" role="img" aria-label="Cost per outcome is low in the pilot, spikes during scaling, then falls below the pilot level at steady state.">
+<rect class="band" x="215" y="20" width="230" height="212"/>
+<path class="ax" d="M50 20 V232 H660"/>
+<path class="ln" d="M50 170 C140 168 190 160 235 105 C270 58 300 45 330 45 C375 45 400 110 445 160 C500 205 570 208 655 208"/>
+<line class="thr" x1="50" y1="170" x2="655" y2="170"/>
+<text x="330" y="36" text-anchor="middle" class="t-b">The spike</text>
+<text x="650" y="162" text-anchor="end" class="t-a">Pilot cost level</text>
+<text x="132" y="254" text-anchor="middle" class="t-b">Pilot</text><text x="132" y="273" text-anchor="middle" class="t-s">small team, tidy data</text>
+<text x="330" y="254" text-anchor="middle" class="t-b">Scaling</text><text x="330" y="273" text-anchor="middle" class="t-s">hardening, integration, hiring</text>
+<text x="552" y="254" text-anchor="middle" class="t-b">Steady state</text><text x="552" y="273" text-anchor="middle" class="t-s">shared parts carry new work</text>
+<text x="24" y="126" transform="rotate(-90 24 126)" text-anchor="middle" class="t-s">Cost per outcome</text>
+</svg></div>
+<figcaption><b>Costs rise before they fall.</b> That’s why a $50,000 pilot can cost $800,000, not $150,000, to extend to three departments. Reusable parts make the next project’s spike smaller; one-off wins repeat it in full.</figcaption>
+</figure>
+<p>Teams that chose slightly harder first projects with reusable parts finished their second and third in about half the time and for less than half the cost. Show the CFO this curve <b>before</b> asking for money to scale.</p>
+
+<h2 id="coe">Centers of excellence <span class="skill">4.4.3</span></h2>
+<p>A center of excellence (CoE) stops every department from building its own version of the same thing. There are three models:</p>
+<div class="table-wrap"><table>
+  <tr><th>Model</th><th>How it works</th><th>Fits when</th></tr>
+  <tr><td class="k">Centralized</td><td>One team sets standards, builds and supports</td><td>Early maturity, few AI specialists, consistency matters most</td></tr>
+  <tr><td class="k">Federated</td><td>Each unit has its own AI team, with light coordination</td><td>High maturity, very different needs, strong culture of independence</td></tr>
+  <tr><td class="k">Hybrid (hub and spoke)</td><td>A central team owns standards and shared platforms; AI leads inside each unit deliver</td><td>Most large organizations at scale</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node hi"><b>Central team</b><span>standards, shared platform, governance</span></div><div class="dg-kids" style="--n:4"><div><div class="dg-node"><b>Unit A lead</b><span>local use cases</span></div></div><div><div class="dg-node"><b>Unit B lead</b><span>local use cases</span></div></div><div><div class="dg-node"><b>Unit C lead</b><span>local use cases</span></div></div><div><div class="dg-node"><b>Unit D lead</b><span>local use cases</span></div></div></div><div class="dg-strip">Shared platform first, then a community of practice, staff rotation and a common scorecard</div></div>
+<figcaption><b>In a hybrid CoE, the shared platform comes first.</b> Without it, four units build four of everything. One manufacturer ended up with four data platforms and three deployment pipelines, and fixing that cost more than the AI had.</figcaption>
+</figure>
+
+<h2 id="feedback">Feedback loops and success metrics <span class="skill">4.4.4</span></h2>
+<p>Pilot metrics describe a controlled test. A 20% gain in a pilot can shrink to 5% across the enterprise, and quarterly results won’t show it until it’s too late. Use both kinds of indicator:</p>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node hi"><b>Leading, checked weekly</b><span>Adoption, cost per unit, data quality trend, model drift, time to value of each new deployment. You can still act.</span></div><i>then</i><div class="dg-node"><b>Lagging, checked quarterly</b><span>Downtime reduction, revenue, total cost of ownership, customer satisfaction. They confirm what already happened.</span></div></div>
+<figcaption><b>Leading indicators warn, lagging indicators confirm.</b> Leaders drift toward lagging ones because they’re easier to collect. Insist on both.</figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Metric</b><span>moves past its threshold</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Insight</b><span>find out why</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Intervention</b><span>by someone with the authority to act</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Adjusted metric</b><span>check that it worked</span></div></div><div class="dg-loop"><span>Repeat for as long as the system runs</span></div>
+<figcaption><b>Metrics without a loop are just reporting.</b> Someone must have the authority to act on them.</figcaption>
+</figure>
+<div class="note-block trap"><b>The dangerous pattern: high adoption, falling accuracy.</b> Everyone is using the system, and everyone is acting on bad output. Low adoption at least shows. Always read accuracy next to adoption.</div>
+<p>Time to value per deployment tells you whether the foundation is paying off. If the fifth project takes as long as the first, nothing is being reused.</p>
+
+<h2 id="production">From experiment to production grade <span class="skill">4.4.5</span></h2>
+<p>A pilot has tidy data, few users and data scientists watching it. Production has live data, everyone using it, and an operations team that may never have run AI. Most failures happen in this move.</p>
+<div class="table-wrap"><table>
+  <tr><th>Barrier</th><th>What goes wrong</th><th>What bridges it</th></tr>
+  <tr><td class="k">Governance isn’t ready</td><td>Policies cover only the pilot; the first incident has no owner</td><td>Production readiness checklist: rollback authority, audit trail, compliance documents, decision rights</td></tr>
+  <tr><td class="k wrap">Operations isn’t prepared</td><td>The new team doesn’t know what to watch or when to react</td><td>Embedded rotation: operations staff help run it during the late pilot, then take over with a runbook</td></tr>
+  <tr><td class="k wrap">The pipeline isn’t hardened</td><td>Live data overwhelms or corrupts it, unnoticed</td><td>Load test at production volume, then fix what it finds</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Successful pilot</b><span>1,000 customers, curated data</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Three workstreams together</b><span>governance, operations, pipeline: about three months</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Production</b><span>500,000 customers, live data</span></div></div>
+<figcaption><b>Run all three workstreams before moving, not after the first incident.</b> Failed transitions usually skipped one or squeezed it into a few weeks.</figcaption>
+</figure>
+
+<h2 id="factors">What to weigh when scaling <span class="skill">4.4.6</span></h2>
+<p>Each region or unit is a new setting. Check what differs: <b>data patterns</b>, <b>regulations</b>, <b>workforce readiness</b>, <b>whether training stuck</b>, <b>local management support</b> and <b>legacy systems</b>.</p>
+<p>Scale also adds risks a pilot never had. One shared platform can take every unit down at once. One wrong output can feed several other processes before anyone sees it. More regulations apply at the same time.</p>
+<dl class="defs">
+  <dt>Rollback plan</dt><dd>Written in advance, with a named person who can trigger it</dd>
+  <dt>Parallel operation</dt><dd>The old process runs alongside until an agreed point</dd>
+  <dt>Phased deployment</dt><dd>Regions go one after another, so each teaches the next</dd>
+  <dt>Circuit breaker</dt><dd>An automatic pause when a leading indicator passes a limit</dd>
+  <dt>Local calibration</dt><dd>One central model, tuned with each region’s data. Try this before building a separate model per region.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node"><b>Four regions, one board question</b><span>“Do we continue?”</span></div><div class="dg-kids" style="--n:4"><div><div class="dg-node"><b>Region 1: on track</b><span>Continue</span></div></div><div><div class="dg-node"><b>Region 2: on track</b><span>Continue</span></div></div><div><div class="dg-node warn"><b>Region 3: accuracy down 8 points</b><span>Pause and diagnose</span></div></div><div><div class="dg-node warn"><b>Region 4: staff not ready</b><span>Delay until trained</span></div></div></div></div>
+<figcaption><b>Decide region by region.</b> Pushing on everywhere spreads the problem. Stopping everywhere throws away proven value. Rolling back Region 3 before a diagnosis is an over-correction.</figcaption>
+</figure>
+
+<h2 id="course">Course notes: from one plant to the enterprise</h2>
+<p class="meta">Summary of the Skill Builder course “Scale AI from Pilots to Enterprise-wide Deployments”, rewritten in plain language</p>
+<p>The board has approved scaling and wants it done in under a year. The CFO wants the cost curve first. The enterprise architect warns that the pipeline is only half ready. The course follows six decisions:</p>
+<div class="table-wrap"><table>
+  <tr><th>Decision</th><th>The call</th></tr>
+  <tr><td class="k">Which phase?</td><td>Plant A stays in Launch; the other seven plants return to Experiment until their pipelines are hardened</td></tr>
+  <tr><td class="k">Which quick win?</td><td>The customer service knowledge assistant: visible, valuable and reusable</td></tr>
+  <tr><td class="k">What structure?</td><td>Hybrid CoE, with the shared platform first</td></tr>
+  <tr><td class="k">Which metrics?</td><td>Adoption, cost per unit, data quality and drift every week; total cost of ownership and downtime every quarter</td></tr>
+  <tr><td class="k wrap">Is it ready for production?</td><td>Close all three gaps first: load test, operations rotation and readiness checklist</td></tr>
+  <tr><td class="k">Continue the rollout?</td><td>Continue two regions, pause one, delay one</td></tr>
+</table></div>
+<p>One manufacturer went from 50 users to 5,000 while still using its pilot metrics. Reports showed the 20% gain holding for two quarters. The real figure had fallen to 5%, the cost per unit was above the pilot’s, and adoption had stalled at 60%.</p>
+<div class="note-block key"><b>Two habits to keep.</b> Judge one initiative and one region at a time, never the whole company at once. And build for the next team, so that it inherits a foundation and not just a success story.</div>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/4.4.html">4.4 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="4.3-change-workforce.html"><small>Back</small>4.3 Change and workforce</a>
+  <a class="next" href="../quizzes/4.4.html"><small>Next</small>4.4 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

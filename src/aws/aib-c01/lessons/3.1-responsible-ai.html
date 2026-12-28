@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 Responsible AI decisions · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="3.1">
+<main><div class="content">
+
+<p class="meta">Lesson 3.1 · Domain 3 · about 55 minutes</p>
+<h1>Responsible AI in business decisions</h1>
+<p class="lede">Recognize which responsible AI dimension a scenario is about, weigh it against business goals, build it in from the start, and decide where people must stay in control.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/3.1.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l3.1">Flashcards for 3.1</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h</a>
+</div>
+<p class="small muted">The matching course is “Responsible AI Principles and Dimensions”. In the practice bank this task has the most questions in Domain 3, mostly on trade-offs and human oversight.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#dimensions">The dimensions</a><a href="#tradeoffs">Trade-offs</a><a href="#bydesign">Governance by design</a>
+  <a href="#oversight">Human oversight</a><a href="#course">Course notes: principles in practice</a><a href="../quizzes/3.1.html">Quiz</a>
+</nav>
+
+<h2 id="dimensions">The responsible AI dimensions <span class="skill">3.1.1</span></h2>
+<p>AWS describes responsible AI through eight dimensions. Exam scenarios rarely name the dimension. They describe a symptom and expect you to recognize it.</p>
+<figure class="dg">
+<div class="dg-ring many"><div class="dg-rc"><div>Responsible AI<small>eight dimensions</small></div></div><div class="dg-rn" style="--a:0deg"><b>Fairness</b>no group unfairly harmed</div><div class="dg-rn" style="--a:45deg"><b>Explainability</b>why this answer</div><div class="dg-rn" style="--a:90deg"><b>Privacy and security</b>lawful, protected data</div><div class="dg-rn" style="--a:135deg"><b>Safety</b>no harmful output</div><div class="dg-rn" style="--a:180deg"><b>Controllability</b>people can steer and stop it</div><div class="dg-rn" style="--a:225deg"><b>Veracity and robustness</b>correct, even under pressure</div><div class="dg-rn" style="--a:270deg"><b>Governance</b>owners and approvals</div><div class="dg-rn" style="--a:315deg"><b>Transparency</b>open that AI is used</div></div>
+<figcaption><b>Scenarios describe a symptom, not the dimension.</b> Use the table below to map each symptom to one of these eight.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Dimension</th><th>Plain meaning</th><th>What it looks like in a scenario</th></tr>
+  <tr><td class="k">Fairness</td><td>Outcomes don't unfairly favor or harm groups of people</td><td>Approval rates differ sharply by age, gender or postcode</td></tr>
+  <tr><td class="k">Explainability</td><td>You can say why the system produced an output</td><td>A customer or regulator asks why a claim was declined</td></tr>
+  <tr><td class="k">Privacy and security</td><td>Data is used lawfully and protected from misuse or leaks</td><td>Staff paste customer records into prompts; a model reveals personal details</td></tr>
+  <tr><td class="k">Safety</td><td>Prevents harmful output and misuse</td><td>A chatbot gives dangerous advice or offensive replies</td></tr>
+  <tr><td class="k">Controllability</td><td>People can monitor, steer, override and stop it</td><td>No way to switch off an agent that's acting wrongly</td></tr>
+  <tr><td class="k">Veracity and robustness</td><td>Correct outputs, even with unexpected or adversarial input</td><td>Confident wrong answers; breaks when inputs change slightly</td></tr>
+  <tr><td class="k">Governance</td><td>Processes, roles and accountability for how AI is built and used</td><td>Nobody owns the model; no approval before launch</td></tr>
+  <tr><td class="k">Transparency</td><td>Being open that AI is used, how, and with what limits</td><td>Customers don't know they're talking to a bot; no published limits</td></tr>
+</table></div>
+<div class="note-block trap"><b>Explainability or transparency?</b> Transparency is telling people <i>that</i> AI is involved and what it can and can't do. Explainability is telling them <i>why</i> it gave this particular answer. “Disclose that a bot is answering” is transparency. “Show the main reasons for this credit decision” is explainability.</div>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Transparency: <i>that</i></b><span>“You’re chatting with an AI assistant. It can’t give legal advice.”</span></div><i>vs</i><div class="dg-node hi"><b>Explainability: <i>why</i></b><span>“Declined mainly because of the debt-to-income ratio and a missed payment.”</span></div></div>
+<figcaption><b>One is about the system, the other about one answer.</b> Disclosure and published limits are transparency. Reasons for this particular output are explainability.</figcaption>
+</figure>
+
+<p>AWS tools that support these dimensions include Amazon SageMaker Clarify (bias and explainability), Amazon Bedrock Guardrails (safety and privacy filters), SageMaker Model Cards and AWS AI Service Cards (transparency and documentation), and the Well-Architected Responsible AI Lens for reviews.</p>
+
+<h2 id="tradeoffs">When business goals and responsible AI conflict <span class="skill">3.1.2</span></h2>
+<p>Real decisions involve trade-offs. The exam rewards answers that find a way to meet the business goal within responsible limits, not answers that drop either side.</p>
+<div class="table-wrap"><table>
+  <tr><th>Tension</th><th>Typical resolution</th></tr>
+  <tr><td class="k">Accuracy vs explainability</td><td>Use a more explainable model where decisions affect people's rights or money, or add explanations to a complex model. Accept a small accuracy loss where the law or trust requires it.</td></tr>
+  <tr><td class="k">Personalization vs privacy</td><td>Use only data customers agreed to share, minimize and anonymize where possible, and give people a choice.</td></tr>
+  <tr><td class="k">Speed to market vs safety testing</td><td>Launch in a limited scope with guardrails and human review, rather than skipping tests or delaying indefinitely.</td></tr>
+  <tr><td class="k">Automation vs human control</td><td>Automate low-risk, reversible decisions; keep people on high-impact or irreversible ones.</td></tr>
+  <tr><td class="k">Cost vs fairness testing</td><td>Test fairness in proportion to the harm a biased decision could do. High-impact uses get thorough testing.</td></tr>
+</table></div>
+<h3>A simple way to decide</h3>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Name the harm</b><span>Who, how badly, can it be undone?</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Check the hard limits</b><span>Laws and policy aren’t up for trade</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Find options that meet both</b><span>Narrower scope, human review, better data</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Decide in proportion</b><span>Document it; name who accepted the remaining risk</span></div></div>
+<figcaption><b>Four steps for any trade-off.</b></figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class="s5"><b>Launch now, fix later</b>Ignores the harm</div><div class="s4 pick"><b>Controlled path</b>Limited scope, guardrails, human review, phased rollout</div><div class="s5"><b>Cancel the project</b>Ignores the business</div></div>
+<figcaption><b>The best answer is usually in the middle:</b> meet the business goal within responsible limits rather than dropping either side.</figcaption>
+</figure>
+
+<div class="note-block trap"><b>Exam trap.</b> Two answers to avoid: “launch now and fix issues later” (ignores the harm) and “cancel the project” (ignores the business). The best answer is usually a controlled path: reduced scope, added safeguards, or phased rollout.</div>
+
+<h2 id="bydesign">Governance by design <span class="skill">3.1.3</span></h2>
+<p>Responsible AI is cheapest when it's built in from the first planning meeting. Bolted on at the end, it means rework, delay or a launch that never happens.</p>
+<div class="table-wrap"><table>
+  <tr><th>Project phase</th><th>What to do</th></tr>
+  <tr><td class="k">Idea and business case</td><td>Classify the risk level. Identify affected people and the harms that could happen.</td></tr>
+  <tr><td class="k">Requirements</td><td>Write responsible AI needs as requirements with acceptance criteria: explanations, fairness limits, data rules, human review points.</td></tr>
+  <tr><td class="k">Vendor or model selection</td><td>Make those needs scored selection criteria. A vendor that can't explain decisions can't be fixed later.</td></tr>
+  <tr><td class="k">Data and build</td><td>Check data for representativeness and consent; document in a model card.</td></tr>
+  <tr><td class="k">Testing</td><td>Test fairness, robustness and safety, not just accuracy; red-team high-risk systems.</td></tr>
+  <tr><td class="k">Launch and operation</td><td>Monitor for drift and bias drift, review incidents, re-assess when the use changes.</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-tl" style="--n:6"><div class=""><b>Idea</b>Classify the risk; name who could be harmed<i class="rise" style="--w:8%"></i></div><div class=""><b>Requirements</b>Responsible AI needs with acceptance criteria<i class="rise" style="--w:18%"></i></div><div class="hi"><b>Vendor or model selection</b>Make them scored criteria<i class="rise" style="--w:30%"></i></div><div class=""><b>Data and build</b>Representative, consented data; model card<i class="rise" style="--w:52%"></i></div><div class=""><b>Testing</b>Fairness, robustness, safety; red teaming<i class="rise" style="--w:76%"></i></div><div class=""><b>Launch and operation</b>Monitor drift and bias; reassess on change<i class="rise" style="--w:100%"></i></div></div>
+<figcaption><b>The red bars show the cost of adding a missed requirement at each phase.</b> Built in early it’s a line in a document; bolted on late it’s rework, delay, or a launch that never happens. Vendor selection is the last cheap moment.</figcaption>
+</figure>
+<div class="note-block"><b>A scenario you'll see.</b> A requirement was missed in discovery and the project is mid-way through vendor selection. The best time to add it is now, as a scored selection criterion, because once a vendor is chosen the capability either exists or it doesn't. Waiting for user acceptance testing is too late; restarting discovery is too costly.</div>
+
+<h2 id="oversight">Human oversight and safeguards <span class="skill">3.1.4</span></h2>
+<p>Match the level of human involvement to the risk:</p>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class="s2"><b>Human out of the loop</b>Fully automated. Only for low-risk, reversible tasks, with monitoring.</div><div class="s3"><b>Human on the loop</b>The AI acts; a person monitors and can step in. Medium risk at volume.</div><div class="s4"><b>Human in the loop</b>A person approves each output first. Credit, hiring, medical, legal, payments.</div></div><div class="dg-axis"><span>Low risk, reversible</span><span>High impact, irreversible</span></div>
+<figcaption><b>Match human involvement to the risk.</b></figcaption>
+</figure>
+
+<h3>The safeguards the guide names</h3>
+<div class="table-wrap"><table>
+  <tr><th>Safeguard</th><th>What it does</th></tr>
+  <tr><td class="k">Hallucination detection</td><td>Ground answers in sources (RAG) with citations, run contextual grounding checks in Amazon Bedrock Guardrails, use Automated Reasoning checks to verify answers against defined rules, and sample outputs for review.</td></tr>
+  <tr><td class="k">Guardrails</td><td>Block harmful content, denied topics and personal information in prompts and responses; apply the same policy across models.</td></tr>
+  <tr><td class="k">Escalation criteria</td><td>Clear triggers that hand a case to a person: low confidence, a sensitive topic, a complaint, a high-value transaction, an angry customer, or the user asking for a human.</td></tr>
+  <tr><td class="k">Kill switch and rollback</td><td>A way to stop the system quickly and fall back to the old process.</td></tr>
+  <tr><td class="k">Feedback loop</td><td>Let users flag bad answers, and review them regularly.</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Any escalation trigger? Low confidence, a sensitive topic, a complaint, a high-value transaction, an upset customer, or the user asks for a person.</div><div class="dg-dy">Yes</div><div class="dg-node hi"><b>Hand to a person</b><span>With the context attached</span></div></div><div class="dg-dno">No</div><div class="dg-node"><b>The AI responds</b><span>Outputs sampled for review; users can flag bad answers</span></div></div>
+<figcaption><b>Escalation criteria aim human attention where the risk is,</b> so reviewers don’t end up rubber-stamping thousands of low-risk outputs. A kill switch sits above all of this.</figcaption>
+</figure>
+<div class="note-block trap"><b>Review fatigue.</b> Asking people to approve thousands of AI outputs a day often turns into rubber-stamping. Focus human review where risk is highest, using escalation criteria, rather than reviewing everything equally.</div>
+
+<h2 id="course">Course notes: principles in practice</h2>
+<p class="meta">Summary of the Skill Builder course “Responsible AI Principles and Dimensions”, rewritten in plain language</p>
+<p>The course defines responsible AI as three things working together: an organizational structure, a set of defined principles (the dimensions), and practices built into every stage of the lifecycle, so every team makes these calls the same way. It pays off in better products, the ability to audit outputs before and after launch, governance that scales, and lower legal and reputational risk.</p>
+
+<h3>Three incidents with one cause</h3>
+<figure class="dg">
+<div class="dg-tl" style="--n:3"><div class=""><b>2018 · Recruiting tool</b>Learned from ten years of mostly male hires and penalized résumés that mentioned “women’s”</div><div class=""><b>Hospital algorithm</b>Used past spending as a stand-in for medical need, so patients with less access to care were ranked as healthier</div><div class="hi"><b>2023 · Airline chatbot</b>Invented a bereavement fare policy; a tribunal held the airline liable for what its bot said</div></div>
+<figcaption><b>All three lacked the same things:</b> bias testing, human oversight, output checks and someone accountable. None was a technology failure alone.</figcaption>
+</figure>
+
+
+<h3>The eight dimensions in one view</h3>
+<figure class="dg">
+<div class="dg-ring many"><div class="dg-rc"><div>Responsible AI</div></div><div class="dg-rn" style="--a:0deg"><b>Controllability</b>humans can monitor, intervene and shut it down</div><div class="dg-rn" style="--a:45deg"><b>Governance</b>who is accountable, with what process</div><div class="dg-rn" style="--a:90deg"><b>Privacy and security</b>collect only what’s needed, protect it</div><div class="dg-rn" style="--a:135deg"><b>Safety</b>no harm; fails gracefully</div><div class="dg-rn" style="--a:180deg"><b>Fairness</b>no disparate impact, checked continuously</div><div class="dg-rn" style="--a:225deg"><b>Veracity and robustness</b>accurate, holds up under odd inputs</div><div class="dg-rn" style="--a:270deg"><b>Explainability</b>the reasoning, pitched to the audience</div><div class="dg-rn" style="--a:315deg"><b>Transparency</b>tell people it’s AI, what it uses, its limits</div></div>
+<figcaption><b>The dimensions reinforce each other.</b> You can’t show fairness without explainability, and you can’t enforce governance without transparency.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th>Scenario from the course</th><th>Dimension at stake</th></tr>
+  <tr><td>Loans denied in patterns that follow zip codes</td><td class="k">Fairness</td></tr>
+  <tr><td>A chatbot stores card numbers unencrypted, 200 employees can see them, and no one consented</td><td class="k">Privacy and security</td></tr>
+  <tr><td>Dosage suggestions exceed safe limits for elderly patients, who were rare in the training data, and nothing blocks them</td><td class="k">Safety</td></tr>
+  <tr><td>Three teams run credit models, nobody owns them, and a regulator is asking questions</td><td class="k">Governance</td></tr>
+</table></div>
+
+<h3>When the business case and responsible AI collide</h3>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Surface it early</b><span>open discussion with stakeholders, not a quiet call by one team</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Weigh and document</b><span>quantify both sides; 3% more conversions with demographic bias isn’t a net gain</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Look for a creative path</b><span>phased rollout with safeguards, another model, ethics metrics in the KPIs</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Escalate if stuck</b><span>objective, principle at risk, consequences of each path, recommendation</span></div></div>
+<figcaption><b>A documented decision beats an undocumented default.</b> If leadership overrides your recommendation, record that too.</figcaption>
+</figure>
+
+<p>The course's case: a personalization engine raised average order value 18%, but it inferred income and family status, set prices from those guesses, and had no privacy assessment, disclosure or opt-out. A competitor lost 12% of customers after a similar backlash. The answer was <b>not to ship it as designed</b>: launch a reduced version that uses only explicit data (browsing, purchases) with no inferred-attribute pricing, and run a privacy impact assessment, a legal review of pricing-fairness law and updated disclosures in parallel. Bring the rest back later with opt-in, price explanations and fairness monitoring. The strategist's job isn't to block the project but to make it sustainable.</p>
+
+<h3>When humans must be in the loop</h3>
+<p>Require human oversight for high-stakes domains (healthcare, finance, legal, hiring), outputs that affect someone's rights or safety, unusual cases outside the training data, and low-confidence outputs. GenAI can sound confident while being wrong, so its confidence isn't a reliable signal on its own. Streaming recommendations don't need a human; radiology results sent straight to patients do.</p>
+<div class="table-wrap"><table>
+  <tr><th>Safeguard</th><th>What it does</th><th>Course example</th></tr>
+  <tr><td class="k">Confidence thresholds</td><td>Below a set level, route to a person</td><td>Any output under the minimum score goes to review</td></tr>
+  <tr><td class="k">Hallucination detection</td><td>Checks claims against several sources</td><td>An investment summary is checked against three sources and needs two to agree</td></tr>
+  <tr><td class="k">Guardrails</td><td>Real-time filters that block harmful or out-of-policy output; the first line of defense</td><td>A benefits chatbot refuses waiver advice, other people's data and off-topic questions</td></tr>
+  <tr><td class="k">Audit trails</td><td>Record each output, its data and any human override</td><td>Supports compliance and incident investigation</td></tr>
+  <tr><td class="k">Escalation criteria</td><td>Rules decided in advance that send cases to people</td><td>Claims over $50K, filers under 18, disputed claim types</td></tr>
+</table></div>
+<div class="note-block trap"><b>Hallucinations hide among true facts.</b> A bank chatbot got every detail of a loan right except the rate: it said 4.9% APR when the real rate was 5.4%. The correct details around the error are what make it convincing.</div>
+<p>Two judgment calls from the knowledge check: an emergency-room triage tool that misreads translated symptoms and delays cardiac care should be <b>halted</b>. A claims model that underestimates coastal claims by 15 to 20% while human adjusters, anchored on its numbers, approve them needs <b>stronger oversight controls</b>, not just a human who rubber-stamps.</p>
+<p class="muted">Human oversight isn't a sign the AI failed. The aim is a person in the loop exactly where it matters, not on every output.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/3.1.html">3.1 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="2.3-competitive-advantage.html"><small>Back</small>2.3 Competitive advantage</a>
+  <a class="next" href="../quizzes/3.1.html"><small>Next</small>3.1 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

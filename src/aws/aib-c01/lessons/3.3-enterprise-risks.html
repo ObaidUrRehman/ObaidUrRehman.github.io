@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 Enterprise AI risks · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="3.3">
+<main><div class="content">
+
+<p class="meta">Lesson 3.3 · Domain 3 · about 60 minutes</p>
+<h1>Enterprise AI risks and how to control them</h1>
+<p class="lede">Know where things go wrong once AI is live, where bias creeps in, how harmful content and IP problems arise, and which control fits each risk.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/3.3.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l3.3">Flashcards for 3.3</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h 30m</a>
+</div>
+<p class="small muted">The matching course is “AI Risk Controls and Mitigation Strategies”. The skill being tested is matching a specific risk to a specific control, so the summary table at the end is worth memorizing.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#production">Controls in production</a><a href="#bias">Bias across the lifecycle</a><a href="#content">Harmful content and IP</a>
+  <a href="#reliability">Reliability</a><a href="#security">Security threats</a><a href="#map">Risk-to-control map</a><a href="#course">Course notes: controls after launch</a><a href="../quizzes/3.3.html">Quiz</a>
+</nav>
+
+<h2 id="production">Risk controls and monitoring in production <span class="skill">3.3.1</span></h2>
+<p>Testing before launch isn't enough. Real users, real data and a changing world bring new failures. Plan three kinds of control:</p>
+<dl class="defs">
+  <dt>Preventive</dt><dd>Stop problems before they happen: guardrails, access limits, input checks, approval before launch, human review of high-risk outputs.</dd>
+  <dt>Detective</dt><dd>Spot problems fast: monitoring of quality, bias, drift, cost and latency; logs; user feedback; regular sampling of outputs.</dd>
+  <dt>Corrective</dt><dd>Fix and recover: incident response, rollback to a previous version, a kill switch, retraining, and telling affected people.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Preventive</b><span>Stop it happening: guardrails, access limits, input checks, approvals</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Something goes wrong</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Detective</b><span>Spot it fast: monitoring, logs, feedback, sampling</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Corrective</b><span>Fix and recover: incident response, rollback, kill switch, retraining</span></div></div>
+<figcaption><b>Plan all three kinds of control.</b> Testing before launch covers only the first box.</figcaption>
+</figure>
+<p>Make monitoring actionable: each metric needs a threshold, an alert, an owner, and a decided response. Tools include Amazon CloudWatch for operational metrics, SageMaker Model Monitor for data and model quality, SageMaker Clarify for bias drift, Bedrock model invocation logging, and AWS CloudTrail for audit.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Metric</b><span>Quality, bias, drift, cost, latency</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Threshold</b><span>What counts as bad</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Alert</b><span>Someone is told</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Owner</b><span>A named person</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Decided response</b><span>Retrain, roll back, or switch off</span></div></div>
+<figcaption><b>A metric nobody acts on is just a chart.</b> Each one needs all five boxes.</figcaption>
+</figure>
+
+<div class="note-block"><b>A scenario you'll see.</b> A model has been live for a year with no one watching it, and a complaint reveals a problem. The answer isn't only to fix that case. It's to put ongoing monitoring with thresholds and an owner in place so the next problem is caught early.</div>
+
+<h2 id="bias">Bias at every stage of the lifecycle <span class="skill">3.3.2</span></h2>
+<p>Bias isn't only a data problem, and it isn't fixed once. It can enter at any stage:</p>
+<div class="table-wrap"><table>
+  <tr><th>Stage</th><th>How bias enters</th><th>Control</th></tr>
+  <tr><td class="k">Problem framing</td><td>Choosing a target that reflects past unfairness, such as “employees like those we hired before”</td><td>Diverse review of the goal and success measure</td></tr>
+  <tr><td class="k">Data collection</td><td>Groups missing or under-represented; outcomes recorded only for some people</td><td>Check representativeness; fill gaps; document limits</td></tr>
+  <tr><td class="k">Labeling</td><td>Human labelers bring their own judgments</td><td>Clear guidelines, several labelers, spot checks</td></tr>
+  <tr><td class="k">Features</td><td>Proxies for protected traits, such as postcode standing in for ethnicity</td><td>Review features for proxies; test outcomes by group</td></tr>
+  <tr><td class="k">Evaluation</td><td>Only overall accuracy measured, hiding poor results for some groups</td><td>Measure results for each group, with SageMaker Clarify</td></tr>
+  <tr><td class="k">Deployment and use</td><td>Used on a population it wasn't built for; people over-trust it</td><td>Limit scope; human review; training for users</td></tr>
+  <tr><td class="k">Feedback loops</td><td>The model's own decisions shape tomorrow's training data</td><td>Monitor over time; keep some decisions independent</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-tl" style="--n:7"><div class=""><b>Framing</b>Target reflects past unfairness</div><div class=""><b>Data</b>Groups missing</div><div class=""><b>Labeling</b>Labelers’ own judgments</div><div class=""><b>Features</b>Proxies such as postcode</div><div class=""><b>Evaluation</b>Overall accuracy hides groups</div><div class=""><b>Deployment</b>Wrong population, over-trust</div><div class="warn"><b>Feedback</b>Decisions shape new data</div></div><div class="dg-loop"><span>The model’s decisions become tomorrow’s training data</span></div>
+<figcaption><b>Bias can enter at every stage, and the last stage feeds the first.</b> That’s why a one-time fairness test isn’t enough.</figcaption>
+</figure>
+<p><b>Bias drift</b> is when a model that was fair at launch becomes unfair as the population or conditions change. It needs ongoing monitoring of outcomes by group, with alerts, not a one-time test.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Remove gender from the data</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Other features still carry it</b><span>Job titles, shopping history, postcode</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Bias remains</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Test outcomes by group</b><span>And keep monitoring</span></div></div>
+<figcaption><b>Removing the attribute doesn’t remove the bias.</b></figcaption>
+</figure>
+<div class="note-block trap"><b>Exam trap.</b> “Remove the protected attribute (such as gender) from the data” isn't enough. Other features can act as proxies. The better answer tests outcomes by group and keeps monitoring them.</div>
+
+<h2 id="content">Harmful content and intellectual property <span class="skill">3.3.3</span></h2>
+<h3>Harmful content</h3>
+<p>Generative AI can produce offensive, violent, dangerous or misleading content, sometimes because users try to make it. Controls:</p>
+<ul>
+  <li><b>Amazon Bedrock Guardrails</b>: content filters by category and strength, denied topics, word filters, and sensitive-information filters, applied to both prompts and responses</li>
+  <li>Clear acceptable-use policy for users, and abuse monitoring</li>
+  <li>Red teaming before launch, especially for public-facing apps</li>
+  <li>Human review for sensitive outputs, and a quick way to report problems</li>
+</ul>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>User prompt</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Input guardrail</b><span>Denied topics, prompt attacks, PII</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Model</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Output guardrail</b><span>Content filters, PII, grounding</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Response</b></div></div>
+<figcaption><b>Amazon Bedrock Guardrails checks both directions,</b> and the same policy can apply across different models.</figcaption>
+</figure>
+<h3>Intellectual property</h3>
+<div class="table-wrap"><table>
+  <tr><th>IP risk</th><th>Control</th></tr>
+  <tr><td class="k">Output closely copies protected work (text, code, images)</td><td>Review outputs for important uses; similarity or code-reference checks; prefer providers that offer IP indemnity</td></tr>
+  <tr><td class="k">Training or fine-tuning data you don't have rights to use</td><td>Check licenses and consent before using data; keep records of data sources</td></tr>
+  <tr><td class="k">Your own confidential information leaks into a public tool</td><td>Approved tools only, with terms that don't train on your data; staff guidance (see shadow AI in lesson 1.2)</td></tr>
+  <tr><td class="k">Unclear ownership of AI-generated work</td><td>Legal review of contracts and policy on who owns outputs; keep human authorship where ownership matters</td></tr>
+</table></div>
+<p>AWS offers IP indemnity for outputs of some of its generative AI services. Check the current terms for the services you use; it's a factor when comparing vendors.</p>
+
+<h2 id="reliability">Reliability risks <span class="skill">3.3.4</span></h2>
+<div class="table-wrap"><table>
+  <tr><th>Risk</th><th>Early warning signs</th><th>Controls</th></tr>
+  <tr><td class="k">Hallucination</td><td>Fluent answers with facts that don't appear in sources; user complaints about wrong details</td><td>RAG with citations, contextual grounding checks, Automated Reasoning checks, “say I don't know” instructions, human review for high stakes</td></tr>
+  <tr><td class="k">Data quality degradation</td><td>Missing fields rising, a source system changes format, upstream feeds go stale</td><td>Data quality checks on incoming data, data contracts with source owners, alerts on pipelines</td></tr>
+  <tr><td class="k">Model drift</td><td>Accuracy slipping over time against the baseline, input data that looks different from training data</td><td>Monitoring against a baseline, scheduled re-evaluation, retraining on recent data, rollback</td></tr>
+  <tr><td class="k">Provider model changes</td><td>A foundation model version is updated or retired; behavior shifts</td><td>Pin model versions, keep an evaluation set, retest before switching</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-ring cycle"><div class="dg-rc"><div>Evaluation set<small>real questions, known good answers</small></div></div><div class="dg-rn" style="--a:0deg"><b>Before launch</b></div><div class="dg-rn" style="--a:120deg"><b>After every change</b>prompt, model, data</div><div class="dg-rn" style="--a:240deg"><b>On a schedule</b>catches slow drift</div><i class="dg-ch" style="--a:60deg" aria-hidden="true"></i><i class="dg-ch" style="--a:180deg" aria-hidden="true"></i><i class="dg-ch" style="--a:300deg" aria-hidden="true"></i></div>
+<figcaption><b>One fixed test, run again and again.</b> When a provider updates a model you pinned, rerun it before switching.</figcaption>
+</figure>
+<div class="note-block key"><b>Keep an evaluation set.</b> A fixed collection of real questions with known good answers is the single most useful reliability tool. Run it before launch, after every change, and on a schedule.</div>
+
+<h2 id="security">AI-specific security threats</h2>
+<p>Not a separate skill in the guide, but these come up across Domain 3 scenarios:</p>
+<dl class="defs">
+  <dt>Prompt injection</dt><dd>Hidden instructions in user input or in content the AI reads (web pages, emails, documents) try to override its rules. Agents that read external content are most exposed. Controls: guardrails' prompt attack filters, least-privilege tool access, human approval for risky actions.</dd>
+  <dt>Jailbreaking</dt><dd>Crafted prompts that get around safety rules. Controls: guardrails, red teaming, monitoring.</dd>
+  <dt>Data leakage</dt><dd>Sensitive data exposed through prompts, outputs or logs. Controls: PII filters, permission-aware retrieval, data classification.</dd>
+  <dt>Over-reliance</dt><dd>People trusting AI without checking. Controls: training, showing sources and confidence, review steps for important decisions.</dd>
+</dl>
+
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node warn"><b>Hidden instruction</b><span>In a web page, email or document</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>The agent reads it</b><span>As part of its task</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>It tries to override the rules</b><span>“Ignore previous instructions…”</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Controls stop it</b><span>Prompt attack filter, least privilege, human approval for risky actions</span></div></div>
+<figcaption><b>Prompt injection.</b> Agents that read outside content are the most exposed, because the attacker never talks to them directly.</figcaption>
+</figure>
+<h2 id="map">Risk-to-control map</h2>
+<div class="table-wrap"><table>
+  <tr><th>If the scenario shows…</th><th>The control to pick</th></tr>
+  <tr><td class="k">Made-up facts</td><td>Grounding with RAG and citations, grounding checks</td></tr>
+  <tr><td class="k">Offensive or unsafe output</td><td>Guardrails content filters and denied topics</td></tr>
+  <tr><td class="k">Personal data in prompts or answers</td><td>Sensitive-information (PII) filters, data minimization</td></tr>
+  <tr><td class="k">Unfair outcomes for a group</td><td>Bias testing by group, representative data, ongoing bias monitoring</td></tr>
+  <tr><td class="k">Quality falling slowly over months</td><td>Drift monitoring against a baseline, retraining</td></tr>
+  <tr><td class="k">Sudden failure after an upstream change</td><td>Data quality checks and pipeline alerts</td></tr>
+  <tr><td class="k">Output resembling copyrighted work</td><td>Output review, IP indemnity, licensed data</td></tr>
+  <tr><td class="k">Agent taking unexpected actions</td><td>Least privilege, human approval for high-impact actions, logging, kill switch</td></tr>
+  <tr><td class="k">Nobody noticed the problem for months</td><td>Monitoring with thresholds, alerts and a named owner</td></tr>
+</table></div>
+
+<h2 id="course">Course notes: controls after launch</h2>
+<p class="meta">Summary of the Skill Builder course “AI Risk Controls and Mitigation Strategies”, rewritten in plain language</p>
+<p>This course is about what happens after launch. Production AI runs at scale, often in real time with little oversight, and GenAI can give different answers to the same input. One uncontrolled failure can reach thousands of users before anyone notices. The strategist's job is to set the requirements and hold teams to them; the technical team decides how to build them.</p>
+
+<h3>Four controls, layered</h3>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Data ingestion</b><span>validate and filter what comes in</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Model</b><span>safety training, least-privilege access to tools and data</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Application</b><span>guardrails: content filters, denied topics, PII redaction</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Output delivery</b><span>human review where the stakes are high</span></div></div><div class="dg-loop"><span>If one layer misses a bad output, the next one is the backstop</span></div>
+<figcaption><b>Defense in depth: no single control is enough.</b> Layers give you several chances to catch, log and respond before a bad output reaches a user.</figcaption>
+</figure>
+
+<dl class="defs">
+  <dt>Content guardrails</dt><dd>Amazon Bedrock Guardrails sits between model and user to block toxic content, keep answers on topic and mask personal data. Because it's separate from the model, you can update safety rules across many apps without touching the models behind them.</dd>
+  <dt>Least privilege</dt><dd>Every agent, function and service role gets only the permissions its task needs. That limits the blast radius: an agent can't delete data, read records outside its scope or grant itself more power.</dd>
+  <dt>Human in the loop</dt><dd>Not on every output: at decision points where an error is costly, confidence is low, or regulation requires a person to be accountable. Reviews also feed back into improving the system.</dd>
+</dl>
+
+<h3>Monitoring is a launch requirement</h3>
+<p>A point-in-time test can't catch a system whose behavior keeps changing. Monitor five things continuously: model performance (accuracy, latency, errors), data quality and drift, output quality (toxicity, hallucinations, off-topic answers), usage patterns (spikes, unusual access) and compliance over time. Send all of it to one place so problems surface in hours, not at the quarterly review.</p>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node hi"><b>One observability view</b><span>alerts and dashboards in CloudWatch</span></div><div class="dg-kids" style="--n:3"><div><div class="dg-node"><b>Security and visibility</b><span>CloudWatch: metrics, logs, alarms · CloudTrail: who called which API, when</span></div></div><div><div class="dg-node"><b>Privacy</b><span>GuardDuty: suspicious access · KMS: encryption keys and key-use logs · Macie: finds PII in S3</span></div></div><div><div class="dg-node"><b>GenAI workloads</b><span>Bedrock monitoring: invocations, input and output logs, guardrail triggers</span></div></div></div></div>
+<figcaption><b>Different services watch different risks.</b> A spike in guardrail triggers can be the first sign of misuse or prompt injection attempts.</figcaption>
+</figure>
+
+
+<h3>Bias drift</h3>
+<p>A system that passed every fairness test at launch can become unfair over time with no code change. Bias can enter at every stage: <b>data collection</b> (skewed history), <b>feature engineering</b> (variables that encode prejudice), <b>training</b> (amplifying patterns) and <b>deployment</b> (feedback loops).</p>
+<figure class="dg">
+<div class="dg-ring"><div class="dg-rc"><div>Bias drift</div></div><div class="dg-rn" style="--a:0deg"><b>Data drift</b>new markets bring customers unlike the training data</div><div class="dg-rn hi" style="--a:90deg"><b>Feedback loops</b>fewer recommendations for a group, less positive data for that group</div><div class="dg-rn" style="--a:180deg"><b>Concept drift</b>creditworthiness rules shift in a downturn</div><div class="dg-rn" style="--a:270deg"><b>Upstream changes</b>a data source or third-party feed changes quietly</div></div>
+<figcaption><b>Four drivers, all silent.</b> Regulators now judge ongoing behavior, not just launch-day fairness, so the difference is between launching responsibly and sustaining it.</figcaption>
+</figure>
+
+<p>Undetected bias drift costs on five fronts: regulatory penalties, reputation (people judge impact, not intent), money (churn and remediation), steadily worse decisions for some groups, and internal stakeholders who lose faith in future AI projects.</p>
+
+<h3>Harmful content and IP</h3>
+<p>Set the <b>what and why</b> (which categories to block, acceptable thresholds, which use cases need stricter controls) and let the technical team own the <b>how</b>, then validate. Rate each category on likelihood (how often it's triggered, how many and how varied the users, known guardrail gaps) and impact (worst realistic outcome, internal or external audience, one user or millions, how fast it spreads).</p>
+<figure class="dg">
+<div class="dg-mx"><div class="yl">Impact: low → high</div><div class="cell "><b>Escalation rules</b>Rare but severe, such as self-harm content for a consumer app: strong filters and a response plan</div><div class="cell hi"><b>Invest first</b>Frequent and severe: multiple layers, human review, red teaming</div><div class="cell dim"><b>Accept and log</b>Rare and minor: document and review periodically</div><div class="cell "><b>Threshold and monitor</b>Common but minor, such as mild off-topic replies: tune filters, watch rates</div><div></div><div class="xl">Likelihood: low → high</div></div>
+<figcaption><b>Put mitigation money where likelihood and impact meet.</b> Revisit the map when guardrail activity or user reports change.</figcaption>
+</figure>
+
+<p>Categories to cover: hate speech, sexual content, violence, misinformation, harassment, illegal activity, privacy leaks and self-harm. Prevention layers guardrails, written content policy, input checks against prompt injection, denied topics, human review, red teaming, monitoring of guardrail activation and an incident plan. When a support chatbot starts giving medical advice, the right first move is a denied topic, an updated acceptable-use policy, human review of edge cases and watching activation rates, not a shutdown and not waiting for harm.</p>
+<p>For intellectual property: know what the model was trained or fine-tuned on and whether it was licensed; filter near-verbatim copies of protected text or code; set rules for publishing and owning AI output; prefer providers that offer IP indemnity (AWS offers it for some Amazon Bedrock outputs, with conditions); keep your own confidential IP out of third-party models that may log or train on it; and involve legal counsel for each customer-facing use case.</p>
+
+<h3>Reliability: hallucinations, data quality, model drift</h3>
+<p>Reliability comes first: a fair but unreliable system still harms people, and a transparent but unreliable one just lets you watch it fail. Set reliability requirements by risk tier before development, require monitoring with alert thresholds and circuit breakers, define fallbacks for when confidence drops, put accuracy, latency, availability and fairness in SLAs, and hold vendor AI to the same standard.</p>
+<figure class="dg">
+<div class="dg-scale" style="--n:4"><div class=""><b>Narrow FAQ bot</b>fixed answers from a database</div><div class=""><b>Ticket classifier</b>sorts into set categories</div><div class=""><b>Summaries of provided text</b>grounded in the input</div><div class="pick"><b>Open-ended expert assistant</b>specialist domains, sparse or fast-changing data</div></div><div class="dg-axis"><span>Low hallucination risk</span><span>High hallucination risk</span></div>
+<figcaption><b>Scrutinize open-ended, knowledge-heavy use cases most.</b> Mitigate with RAG grounding, scope limits that let the system decline, output validation (Bedrock Guardrails Automated Reasoning checks), cited sources, human review for high stakes and an “I don’t know” option.</figcaption>
+</figure>
+
+<p>Spot hallucinations by tracking factual accuracy, checking confidence scores where available, treating support tickets and thumbs-down clicks as early signals, having domain experts audit samples, and probing with obscure, recent or ambiguous questions.</p>
+<p><b>Data quality degradation</b> means the data feeding the model gets less accurate, complete, consistent or current while the model stays the same. Signs: gradual decline with no code change, more missing fields, shifting distributions, late or stale feeds, complaints about outdated answers. Fixes: quality standards with owners, validation at ingestion, quality dashboards, cross-checking sources, freshness rules, documented lineage, regular audits, and a <b>graceful degradation</b> plan with tiered responses: fall back to a simpler model, alert a person, or pause automated decisions, depending on severity.</p>
+<figure class="dg">
+<div class="dg-stairs" style="--n:3"><div class="dg-st " style="--h:45"><b>Prediction distribution</b>fastest, cheapest tripwire, no labels needed: “approvals jumped 30%”</div><div class="dg-st " style="--h:70"><b>Input distribution</b>early warning and diagnosis: PSI, Kolmogorov-Smirnov, multivariate tests</div><div class="dg-st hi" style="--h:100"><b>Performance</b>confirms business harm, but ground truth arrives late; use proxies such as 30/60/90-day payments</div></div><div class="dg-axis"><span>Fastest signal</span><span>Strongest proof</span></div>
+<figcaption><b>Layer all three model-drift checks.</b> Predictions for speed, inputs for diagnosis, performance for confirmation, against a reference window, on a cadence matched to the data (real time for streaming, daily or weekly for batch). Set thresholds by business impact: a 2% drop can be noise for one model and a $10M problem for another.</figcaption>
+</figure>
+
+<p>The strategist's part in drift: set baselines and thresholds, set retraining policy (scheduled or triggered), make monitoring a launch condition, assign an owner for each model's health, match tolerance to business impact (a recommender and a fraud model differ), agree in advance when to retrain, roll back, add review or take a model offline, budget for upkeep, and tell stakeholders that performance naturally decays.</p>
+<div class="note-block key"><b>One model, one named person.</b> A recommendation engine degraded for two weeks because data science assumed platform engineering was watching it, and platform engineering assumed the opposite. The fix isn't a shared channel or a monthly meeting; it's one accountable owner.</div>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/3.3.html">3.3 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="3.2-governance-compliance.html"><small>Back</small>3.2 Governance and compliance</a>
+  <a class="next" href="../quizzes/3.3.html"><small>Next</small>3.3 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

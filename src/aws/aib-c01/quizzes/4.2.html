@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 quiz: Data and infrastructure · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 4.2 · Domain 4 · seven questions</p>
+<h1>Data and infrastructure quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/4.2-data-infrastructure.html">Read lesson 4.2</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l4.2">Flashcards for 4.2</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="4.2">
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">1. Sales, inventory and customer systems are each accurate and complete, but they use different customer IDs. Staff match records by hand every month. What blocks an AI demand forecast?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Poor data quality</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Not enough compute</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Lack of integration across the systems</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Too little historical data</span></button>
+    <div class="explain"><span class="verdict"></span> Each system is clean. The forecast needs them joined, and hand-matching won’t scale.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">2. Marketing and customer service both claim to own the customer interaction data an AI project needs. What should happen first?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Name one accountable owner for the dataset</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Publish a sharing policy that both teams must follow</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Let engineers build the integration while the teams argue</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Set up a committee to rule on each request</span></button>
+    <div class="explain"><span class="verdict"></span> Ownership comes first. Governance and sharing rules need someone accountable behind them.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">3. A CIO calls the infrastructure production-ready because the pilot pipeline has been reliable. It has never been tested at production volume. What is the main risk?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The pilot will have to be repeated</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>The model will need a new algorithm</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Staff won’t like the interface</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>The pipeline may fall behind, so the model makes normal-looking predictions from stale data</span></button>
+    <div class="explain"><span class="verdict"></span> Reliable at pilot volume isn’t hardened for production. The failure is quiet, which is why a load test comes before launch.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">4. A retailer has two data analysts and no ML engineers. It wants a GenAI assistant that answers from its product documents within three months. Which approach fits best?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Train a foundation model from scratch</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Use a managed service such as Amazon Bedrock with a knowledge base</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Build custom models in Amazon SageMaker AI</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Hire a research team first</span></button>
+    <div class="explain"><span class="verdict"></span> Limited skills and a short timeline point to a managed service that can ground answers in company documents.</div>
+  </div>
+
+  <div class="panel q" data-answer="B,D">
+    <div class="stem">5. Which two problems are about data <em>accessibility</em> rather than quality? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Some customer records have missing phone numbers</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Residency rules prevent the workload from using data held in one country</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Sales figures contain typing errors</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Nobody can trace a figure back to its source system</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Duplicate customer records exist</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Accessibility covers reaching data within the rules and tracing it (lineage). Missing, wrong and duplicate records are quality problems.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">6. Staff wait weeks for data approvals and have started putting files into personal AI tools. What does this suggest?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>The sharing framework is too restrictive and needs pre-agreed limits that let data move</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Staff need stricter punishment only</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Data ownership should be removed</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>All data should be open to everyone</span></button>
+    <div class="explain"><span class="verdict"></span> When controls are too tight, people work around them. Agree guardrails up front so that ordinary requests move quickly.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">7. A bank wants to block fraudulent payments as they happen. Its transaction data is accurate but reaches the model the next morning. What is the gap?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Accuracy</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Ownership</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Latency in the data pipeline</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Model size</span></button>
+    <div class="explain"><span class="verdict"></span> The data is right but too late. A real-time use case can’t run on an overnight feed.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you’re done, run the <a href="../flashcards.html?deck=l4.2">4.2 flashcards</a>, note anything unclear in <a href="../notes.html#d4">My notes</a> and tick skills 4.2.1 to 4.2.3 on the <a href="../exam-guide.html#d4">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/4.2-data-infrastructure.html"><small>Back</small>Lesson 4.2</a>
+  <a class="next" href="../lessons/4.3-change-workforce.html"><small>Next</small>4.3 Change and workforce</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

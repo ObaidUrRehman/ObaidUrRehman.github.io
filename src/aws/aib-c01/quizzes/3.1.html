@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 quiz: Responsible AI decisions · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="quizzes">
+<main><div class="content">
+
+<p class="meta">Quiz 3.1 · Domain 3 · seven questions</p>
+<h1>Responsible AI decisions quiz</h1>
+<p class="lede">Pick an answer to see why. Answers are saved, and your score appears on the overview when all seven are done.</p>
+<div class="actions-row">
+  <a class="btn ghost" href="../lessons/3.1-responsible-ai.html">Read lesson 3.1</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l3.1">Flashcards for 3.1</a>
+  <a class="btn ghost" href="../quizzes.html">All quizzes</a>
+</div>
+
+<div data-quiz="3.1">
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">1. A bank's chatbot answers account questions. Customers complain they didn't realize they were talking to software. Which dimension does this concern most directly?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Explainability</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Transparency</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Fairness</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Controllability</span></button>
+    <div class="explain"><span class="verdict"></span> Being open that AI is in use is transparency. Explainability is about why a specific output was produced.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">2. A lender's most accurate model can't explain individual decisions, and regulators require reasons for every decline. What should the strategist recommend?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Use the most accurate model and explain the general approach on request</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Cancel the project, since accuracy and explainability can't both be met</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Use a model that can give reasons for each decision, accepting a small loss in accuracy</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Launch now and add explanations in a later release</span></button>
+    <div class="explain"><span class="verdict"></span> A legal requirement is a hard limit, not something to trade. A slightly less accurate but explainable model meets the business goal within it.</div>
+  </div>
+
+  <div class="panel q" data-answer="A">
+    <div class="stem">3. When is the best time to define fairness and explainability requirements for a new AI hiring tool?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>During planning and requirements, before vendors or models are chosen</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>During user acceptance testing</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>After launch, once complaints show where problems are</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Only if a regulator asks</span></button>
+    <div class="explain"><span class="verdict"></span> Governance by design builds requirements in from the start, so they shape vendor and model choice. Later fixes are costly or impossible.</div>
+  </div>
+
+  <div class="panel q" data-answer="D">
+    <div class="stem">4. An insurer's AI drafts claim decisions. Most are small and routine; a few are large or involve injury. Which oversight design fits best?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Human approval of every decision, whatever its size</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Fully automated decisions with a quarterly audit</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Let the AI decide whether to involve a person</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Automate routine small claims with monitoring, and send large or injury claims to a person using clear escalation criteria</span></button>
+    <div class="explain"><span class="verdict"></span> Oversight should match risk. Reviewing everything causes rubber-stamping; automating everything leaves high-impact cases unchecked.</div>
+  </div>
+
+  <div class="panel q" data-answer="A,E">
+    <div class="stem">5. Which two safeguards most directly reduce the risk of a customer assistant giving made-up policy answers? <span class="multi">Pick two.</span></div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Grounding answers in approved policy documents with citations</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>A larger, more expensive model</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Removing the escalation path to reduce cost</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Raising the temperature for more natural answers</span></button>
+    <button class="opt" data-letter="E"><span class="letter">E</span><span>Contextual grounding checks that block answers not supported by the sources</span></button>
+    <div class="actions"><button class="btn small" data-check disabled>Check answers</button></div>
+    <div class="explain"><span class="verdict"></span> Grounding (A) and grounding checks (E) target hallucination directly. Bigger models still hallucinate, and higher temperature makes it worse.</div>
+  </div>
+
+  <div class="panel q" data-answer="C">
+    <div class="stem">6. A retailer’s personalization engine lifts order value 18% but infers customers’ income and family status, prices on those guesses, and has no privacy assessment or disclosure. What should the AI strategist recommend?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>Ship as designed, since the revenue gain is proven</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Cancel the project permanently</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Ship a reduced version using only explicit data, with no inferred-attribute pricing, while privacy, legal and disclosure work runs in parallel</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Ship it but add a line to the privacy policy</span></button>
+    <div class="explain"><span class="verdict"></span> This keeps most of the value while removing the riskiest part, and sets up the work needed to bring the rest back responsibly.</div>
+  </div>
+
+  <div class="panel q" data-answer="B">
+    <div class="stem">7. A claims model underestimates coastal property claims by 15–20%. Human adjusters review every estimate but tend to accept the model’s number. What is the best response?</div>
+    <button class="opt" data-letter="A"><span class="letter">A</span><span>No change, because humans already review every claim</span></button>
+    <button class="opt" data-letter="B"><span class="letter">B</span><span>Add stronger oversight controls, such as flagging coastal claims and checking adjuster overrides</span></button>
+    <button class="opt" data-letter="C"><span class="letter">C</span><span>Retrain the model only on coastal claims</span></button>
+    <button class="opt" data-letter="D"><span class="letter">D</span><span>Remove the human review to save time</span></button>
+    <div class="explain"><span class="verdict"></span> Review that anchors on the model’s number isn’t real oversight. The fix targets the known weak segment and makes review meaningful.</div>
+  </div>
+
+  <div class="scorebar">
+    <b data-quiz-score></b>
+    <button class="btn ghost small" data-quiz-reset>Reset quiz</button>
+  </div>
+</div>
+
+<p style="margin-top:28px">When you're done, run the <a href="../flashcards.html?deck=l3.1">3.1 flashcards</a>, note anything unclear in <a href="../notes.html#d3">My notes</a> and tick skills 3.1.1 to 3.1.4 on the <a href="../exam-guide.html#d3">checklist</a>.</p>
+
+<div class="pager">
+  <a href="../lessons/3.1-responsible-ai.html"><small>Back</small>Lesson 3.1</a>
+  <a class="next" href="../lessons/3.2-governance-compliance.html"><small>Next</small>3.2 Governance and compliance</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+</body>
+</html>

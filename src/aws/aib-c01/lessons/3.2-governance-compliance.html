@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 Governance and compliance · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="3.2">
+<main><div class="content">
+
+<p class="meta">Lesson 3.2 · Domain 3 · about 55 minutes</p>
+<h1>Governance structures and compliance</h1>
+<p class="lede">Set up governance where everyone knows who decides what, spot the regulatory risks in an AI process, control who can reach the data, and scale controls to the risk.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/3.2.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l3.2">Flashcards for 3.2</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h 15m</a>
+</div>
+<p class="small muted">The matching course is “AI Governance Structures and Regulatory Compliance”. A favorite question type: which stakeholder is missing from the governance group?</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#structure">Cross-functional governance</a><a href="#regulation">Regulatory risk</a><a href="#access">Access and data security</a>
+  <a href="#tiers">Risk classification</a><a href="#course">Course notes: governance structures</a><a href="../quizzes/3.2.html">Quiz</a>
+</nav>
+
+<h2 id="structure">Cross-functional governance <span class="skill">3.2.1</span></h2>
+<p>AI touches law, risk, data, technology and the people affected, so no single team can govern it alone. Most companies set up an AI governance council or committee that sets policy and reviews higher-risk use cases, while each use case has a named business owner.</p>
+<div class="table-wrap"><table>
+  <tr><th>Who</th><th>What they bring</th></tr>
+  <tr><td class="k">Executive sponsor</td><td>Authority, funding, final say on risk appetite</td></tr>
+  <tr><td class="k">Business owner</td><td>Accountable for the use case and its outcomes</td></tr>
+  <tr><td class="k">Legal and compliance</td><td>Laws, regulations, contracts, intellectual property</td></tr>
+  <tr><td class="k">Privacy (data protection officer)</td><td>Personal data use, consent, impact assessments</td></tr>
+  <tr><td class="k">Risk management</td><td>Risk classification, risk register, model risk review</td></tr>
+  <tr><td class="k">Security</td><td>Access, threats such as prompt injection, data protection</td></tr>
+  <tr><td class="k">Data and AI teams</td><td>Data quality, model behavior, monitoring</td></tr>
+  <tr><td class="k">HR and affected groups</td><td>Impact on employees and customers, change and training</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-ring many"><div class="dg-rc"><div>AI governance council<small>sets policy, reviews higher-risk uses</small></div></div><div class="dg-rn" style="--a:0deg"><b>Executive sponsor</b>risk appetite, funding</div><div class="dg-rn hi" style="--a:45deg"><b>Business owner</b>accountable for outcomes</div><div class="dg-rn" style="--a:90deg"><b>Legal and compliance</b>laws, contracts, IP</div><div class="dg-rn" style="--a:135deg"><b>Privacy</b>personal data, consent</div><div class="dg-rn" style="--a:180deg"><b>Risk management</b>classification, register</div><div class="dg-rn" style="--a:225deg"><b>Security</b>access, prompt injection</div><div class="dg-rn" style="--a:270deg"><b>Data and AI teams</b>quality, monitoring</div><div class="dg-rn" style="--a:315deg"><b>HR and affected groups</b>impact on people</div></div>
+<figcaption><b>No single team can govern AI alone.</b> When a scenario asks what’s missing, check whether the people affected by the decision have a voice.</figcaption>
+</figure>
+<p>Clear accountability means every decision has one owner. A RACI chart (responsible, accountable, consulted, informed) makes that explicit: who approves a launch, who monitors it, who can switch it off, who handles incidents.</p>
+<div class="note-block trap"><b>The missing stakeholder.</b> Scenarios often list a committee and ask what's wrong. Look at the use case: an AI that screens job applicants needs HR and legal; one that uses customer health data needs privacy; one that makes credit decisions needs compliance and risk. If the group affected by the decision has no voice, that's usually the answer.</div>
+
+<h2 id="regulation">Regulatory compliance risks <span class="skill">3.2.2</span></h2>
+<p>You won't need to quote laws, but you must recognize when a process raises a compliance risk and what kind.</p>
+<div class="table-wrap"><table>
+  <tr><th>Rule or framework</th><th>What it means for AI</th></tr>
+  <tr><td class="k">EU AI Act</td><td>Risk tiers: unacceptable (banned, such as social scoring), high risk (strict duties: risk management, data quality, documentation, human oversight, for example in hiring, credit and critical infrastructure), limited risk (transparency, such as disclosing chatbots and AI-generated content), minimal risk (no extra duties). It applies to AI used in the EU, wherever the company is based.</td></tr>
+  <tr><td class="k">GDPR and privacy laws</td><td>Lawful basis and consent for personal data, data minimization, rights around solely automated decisions with significant effects, data protection impact assessments for high-risk processing</td></tr>
+  <tr><td class="k">Financial services</td><td>Model risk management, fair lending and anti-discrimination rules, reasons for adverse decisions</td></tr>
+  <tr><td class="k">Healthcare</td><td>Health data protection (such as HIPAA in the US), and medical device rules for clinical AI</td></tr>
+  <tr><td class="k">Employment</td><td>Anti-discrimination law and, in some places, bias audits and notice for automated hiring tools</td></tr>
+  <tr><td class="k">Consumer protection</td><td>No misleading claims, clear disclosure, fair treatment</td></tr>
+  <tr><td class="k">Data residency</td><td>Data must stay in a given country or region; choose AWS Regions to match</td></tr>
+  <tr><td class="k">NIST AI RMF and ISO/IEC 42001</td><td>Not laws. A voluntary framework (Govern, Map, Measure, Manage) and a certifiable management system standard that help show good practice.</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-pyr"><div class="dg-pr"><div class="dg-ps p4" style="--w:36%">Unacceptable</div><div>Banned. Social scoring, manipulative systems.</div></div><div class="dg-pr"><div class="dg-ps p3" style="--w:58%">High risk</div><div>Strict duties: risk management, data quality, documentation, human oversight. Hiring, credit, critical infrastructure.</div></div><div class="dg-pr"><div class="dg-ps p2" style="--w:80%">Limited risk</div><div>Transparency: disclose chatbots and AI-generated content.</div></div><div class="dg-pr"><div class="dg-ps " style="--w:100%">Minimal risk</div><div>No extra duties. Spam filters, AI in games.</div></div></div>
+<figcaption><b>EU AI Act risk tiers.</b> Duties grow toward the top. The Act applies to AI used in the EU, wherever the company is based.</figcaption>
+</figure>
+<div class="note-block"><b>Compliance follows the use, not the technology.</b> The same model is low risk drafting marketing copy and high risk screening loan applicants. Always ask what decision the AI influences and who is affected.</div>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node"><b>The same foundation model</b></div><div class="dg-kids" style="--n:2"><div><div class="dg-node"><b>Drafting marketing copy</b><span>Low risk: guidance and light review</span></div></div><div><div class="dg-node warn"><b>Screening loan applicants</b><span>High risk: impact assessment, fairness testing, human in the loop</span></div></div></div></div>
+<figcaption><b>Risk comes from the use.</b></figcaption>
+</figure>
+
+
+<h2 id="access">Access controls and data security <span class="skill">3.2.3</span></h2>
+<p>At governance level you decide the rules. The technical teams implement them. Principles to apply:</p>
+<dl class="defs">
+  <dt>Least privilege</dt><dd>People and AI systems, including agents, get only the access they need, through AWS Identity and Access Management (IAM).</dd>
+  <dt>Data classification</dt><dd>Label data as public, internal, confidential or restricted, and set what each class may be used for in AI.</dd>
+  <dt class="focus">Permission-aware retrieval</dt><dd>A RAG assistant must only retrieve documents the asking user is allowed to see. Otherwise it leaks data across teams.</dd>
+  <dt>Encryption</dt><dd>Encrypt data at rest and in transit, with keys managed in AWS Key Management Service (KMS).</dd>
+  <dt>Private connectivity</dt><dd>Keep traffic to AI services off the public internet using VPC endpoints (AWS PrivateLink).</dd>
+  <dt>Logging and audit</dt><dd>Record who did what with AWS CloudTrail and model invocation logging, so decisions can be traced.</dd>
+  <dt>Data use by the provider</dt><dd>Amazon Bedrock doesn't use your prompts and responses to train its models or share them with model providers, which addresses a common executive concern.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-lane">Ignores permissions</div><div class="dg-flow"><div class="dg-node"><b>A sales rep asks a question</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Search every document</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Answer quotes HR salary files</b><span>A data leak</span></div></div><div class="dg-lane">Permission-aware</div><div class="dg-flow"><div class="dg-node"><b>A sales rep asks a question</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Check what this user may see</b><span>Their existing access rights</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Search only those documents</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>A safe, useful answer</b></div></div>
+<figcaption><b>Respect existing access rights in retrieval.</b> The fix is a filter, not a ban on the assistant.</figcaption>
+</figure>
+<div class="note-block trap"><b>Exam trap.</b> An internal assistant that “answers from all company documents” is a data leak waiting to happen if it ignores document permissions. The fix is to respect existing access rights in retrieval, not to ban the assistant.</div>
+
+<h2 id="tiers">Risk classification across the lifecycle <span class="skill">3.2.4</span></h2>
+<p>Classify each use case by risk, then apply controls in proportion. That avoids both over-governing simple tools and under-governing dangerous ones.</p>
+<figure class="dg">
+<div class="dg-pyr"><div class="dg-pr"><div class="dg-ps p4" style="--w:34%">Prohibited</div><div>Breaks the law or company values: manipulation, social scoring.<br><b>Not allowed.</b></div></div><div class="dg-pr"><div class="dg-ps p3" style="--w:56%">High</div><div>Credit, hiring, health, insurance, legal rights.<br><b>Controls:</b> impact assessment, fairness and explainability testing, human in the loop, committee approval, regular audits.</div></div><div class="dg-pr"><div class="dg-ps p2" style="--w:78%">Medium</div><div>Customer-facing answers, sales content, internal decision support.<br><b>Controls:</b> guardrails, testing, monitoring, disclosure, a named owner.</div></div><div class="dg-pr"><div class="dg-ps " style="--w:100%">Low</div><div>Drafting internal emails, summarizing public documents.<br><b>Controls:</b> approved-tool list, basic guidance, light review.</div></div></div>
+<figcaption><b>Controls scale with risk.</b> That avoids over-governing simple tools and under-governing dangerous ones.</figcaption>
+</figure>
+
+<p>Classification isn't a one-off. Revisit it across the lifecycle:</p>
+<figure class="dg">
+<div class="dg-tl" style="--n:4"><div class=""><b>Idea stage</b>Decide how much governance it needs</div><div class=""><b>Before launch</b>Confirm the controls are in place</div><div class="hi"><b>When the use changes</b>New users or country, more autonomy, a new data source</div><div class=""><b>After incidents, and at reviews</b>Reassess regularly</div></div>
+<figcaption><b>Classify again whenever something changes.</b> An internal pilot that becomes customer-facing has moved up a tier.</figcaption>
+</figure>
+
+<div class="note-block key"><b>Remember:</b> controls scale with risk, and risk is reassessed whenever the use changes. An internal pilot that becomes customer-facing has moved up a tier.</div>
+
+<h2 id="course">Course notes: governance structures and compliance</h2>
+<p class="meta">Summary of the Skill Builder course “AI Governance Structures and Regulatory Compliance”, rewritten in plain language</p>
+<p>The course treats governance as the system of rules, practices and oversight through which an organization directs its AI and is held accountable for it. Governance doesn't slow AI down: it lets the organization's ability to manage risk grow as fast as its AI use does.</p>
+
+<h3>Four pillars</h3>
+<figure class="dg">
+<div class="dg-pyr"><div class="dg-pr"><div class="dg-ps hi" style="--w:40%">Technical controls</div><div>Access controls, monitoring and alerts, bias detection, logging, model registries</div></div><div class="dg-pr"><div class="dg-ps " style="--w:60%">Processes</div><div>Risk assessments, model approval gates, incident response, audits</div></div><div class="dg-pr"><div class="dg-ps " style="--w:80%">Organizational structure</div><div>Ethics board, responsible AI team, executive sponsor, named model owners</div></div><div class="dg-pr"><div class="dg-ps " style="--w:100%">Policies and standards</div><div>Acceptable use, model risk standards, data handling rules</div></div></div>
+<figcaption><b>The pillars only work together.</b> Policies without technical enforcement are aspirational. Technical controls without clear owners are unmanageable.</figcaption>
+</figure>
+
+<p>Governance delivers five things: <b>risk management</b> (guardrails against harm at scale), <b>accountability</b> (someone owns the failure), <b>trust</b> from customers and regulators, <b>regulatory compliance</b> and <b>consistency</b> across teams.</p>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node hi"><b>AI review board</b><span>can approve, reject or require changes to high-risk use cases</span></div><div class="dg-kids" style="--n:5"><div><div class="dg-node"><b>Engineering and data science</b><span>feasibility, limits, failure modes</span></div></div><div><div class="dg-node"><b>Legal and compliance</b><span>obligations and liability</span></div></div><div><div class="dg-node"><b>Ethics and responsible AI</b><span>fairness and social impact</span></div></div><div><div class="dg-node"><b>Product and business</b><span>fit with goals and customers</span></div></div><div><div class="dg-node"><b>Security and privacy</b><span>data protection, access, threats</span></div></div></div><div class="dg-strip">Every production system also has one named owner and a defined escalation path</div></div>
+<figcaption><b>Missing a seat means missing a risk.</b> In the course’s example, a health-data system was governed without security and privacy at the table, and it over-collected patient data and stored it unencrypted.</figcaption>
+</figure>
+
+<p>Accountability needs four things: an owner for every production system, an escalation path (who is told, who can act), a governance body with real authority, and decision rights that are written down and enforceable, not advisory. Without cross-functional seats governance is blind; without accountability it's ceremonial.</p>
+
+<h3>Learn regulation by theme, not by law</h3>
+<p>There's no single global approach, more than 1,000 AI policy initiatives exist worldwide, and most favor risk-based rules. The landscape mixes <b>hard law</b> (EU AI Act, CCPA), <b>soft law</b> (OECD AI Principles, NIST AI RMF), <b>industry standards</b> (ISO/IEC 42001), <b>internal policy</b> and <b>multi-stakeholder groups</b> (Partnership on AI, Frontier Model Forum).</p>
+<div class="table-wrap"><table>
+  <tr><th>Theme</th><th>Covers</th><th>Examples</th></tr>
+  <tr><td class="k">Transparency and explainability</td><td>Telling people AI is used; explaining decisions</td><td>EU AI Act Art. 13, NYC Local Law 144</td></tr>
+  <tr><td class="k">Fairness</td><td>Equal outcomes across protected groups</td><td>EU AI Act, EEOC guidance</td></tr>
+  <tr><td class="k">Privacy and data protection</td><td>Lawful collection, purpose limits, minimization, individual rights</td><td>GDPR, CCPA/CPRA, Brazil's LGPD</td></tr>
+  <tr><td class="k">Safety and reliability</td><td>Working as intended without harm</td><td>EU AI Act high-risk rules, NIST AI RMF</td></tr>
+  <tr><td class="k">Accountability and oversight</td><td>Human oversight, clear responsibility</td><td>EU AI Act Art. 14</td></tr>
+  <tr><td class="k">Risk classification</td><td>Rules scaled to potential harm</td><td>EU AI Act's four tiers</td></tr>
+  <tr><td class="k">Sector rules</td><td>High-stakes industries</td><td>FDA (health), SR 11-7 (bank model risk), FAA</td></tr>
+  <tr><td class="k">Intellectual property</td><td>Training data rights, ownership of AI output</td><td>US Copyright Office guidance</td></tr>
+  <tr><td class="k">National security</td><td>Export controls, frontier model safety</td><td>US export controls on AI chips</td></tr>
+</table></div>
+<p>Laws differ in wording but converge on the same floor: transparency, fairness, accountability, safety and privacy. An insurer whose system denies claims automatically, with no human review and no named owner, is failing <b>accountability and oversight</b>.</p>
+
+<h3>What triggers which rules</h3>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Does it process personal or sensitive data?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Data privacy</b><span>GDPR, CCPA/CPRA, HIPAA</span></div></div><div class="dg-dno">Also check</div><div class="dg-dq"><div class="dg-qq">Does it make or support consequential decisions about people?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>AI-specific</b><span>EU AI Act, NIST AI RMF, state AI laws</span></div></div><div class="dg-dno">Also check</div><div class="dg-dq"><div class="dg-qq">Is it used in credit, lending, trading, fraud or hiring?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Financial or employment</b><span>SR 11-7, ECOA, FCRA · EEOC, NYC Local Law 144</span></div></div><div class="dg-dno">Also check</div><div class="dg-node hi"><b>Consumer, sector and cross-border</b><span>FTC Act s.5 if it deals with consumers; FDA, NHTSA or SEC in regulated industries; data localization if data crosses borders</span></div></div>
+<figcaption><b>Obligations are triggered by how the system is used, not by the fact that it’s AI.</b> Several usually apply at once: a European bank’s credit-approval model triggers financial services, AI-specific and data privacy rules together.</figcaption>
+</figure>
+
+
+<h3>The ISO/IEC family</h3>
+<p>23053 gives you the shared language for what you're governing; 42001 gives you the management system to govern it, and it's the one you can be certified against. Around them sit 22989 (terminology), 23894 (AI risk management), 42005 (impact assessment), 25059 (AI quality), TR 24027 (bias), TR 24028 (trustworthiness), TR 24029 (neural network robustness) and 38507 (governance implications for organizations). They make vendor talks, regulatory mapping, board reporting and multi-country operations easier, because regulators increasingly cite them.</p>
+
+<h3>AWS services for governance</h3>
+<div class="table-wrap"><table>
+  <tr><th>Service</th><th>Governance job</th><th>Course example</th></tr>
+  <tr><td class="k">Amazon Bedrock Guardrails</td><td>Content filters, denied topics, PII redaction, grounding checks, without changing the model</td><td>An internal assistant starts coaching staff on salary negotiation, against policy</td></tr>
+  <tr><td class="k">SageMaker Clarify</td><td>Bias detection and explainability reports</td><td>Fairness evidence for regulators</td></tr>
+  <tr><td class="k">SageMaker Model Cards</td><td>One record of intended use, training, metrics and limits</td><td>Audit-ready documentation for every production model</td></tr>
+  <tr><td class="k">SageMaker ML Lineage Tracking</td><td>Traces data, code, training job, model version and endpoint</td><td>Root cause of an unexpected prediction</td></tr>
+  <tr><td class="k">SageMaker Model Monitor</td><td>Data quality, data drift, model quality and bias drift against a baseline</td><td>A loan model whose inputs have shifted since training</td></tr>
+  <tr><td class="k">AWS Config and CloudTrail</td><td>Config checks resource settings against rules; CloudTrail logs every API call</td><td>Alert when an endpoint is deployed without encryption</td></tr>
+  <tr><td class="k">AWS Audit Manager and Artifact</td><td>Map controls to frameworks; download AWS compliance reports</td><td>Evidence for an audit</td></tr>
+</table></div>
+<p>AWS holds ISO/IEC 42001 certification for services including Amazon Bedrock, Amazon Q Business and SageMaker, publishes guidance for mapping to the NIST AI RMF and the EU AI Act, and offers AI Service Cards, the Well-Architected Generative AI Lens and a Responsible AI portal.</p>
+
+<h3>Access controls vs data security</h3>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Access controls: who is allowed in?</b><span>Who can view, retrain, promote or roll back models; who can see training data and outputs. RBAC or ABAC, least privilege, access logs. Fails when an unauthorized person gets in.</span></div><i>vs</i><div class="dg-node hi"><b>Data security: is the data safe once they’re in?</b><span>Encryption at rest and in transit, anonymization and differential privacy, secure pipelines, defenses against model inversion, membership inference and prompt injection, retention rules. Fails when an authorized person leaks or exposes it.</span></div></div>
+<figcaption><b>You need both layers.</b> Encryption is meaningless if everyone has the keys, and tight access is useless if authorized users can still leak the data.</figcaption>
+</figure>
+
+<p>A junior analyst who could retrain a production fraud model because onboarding permissions were never scoped down is an <b>access control</b> issue. A training dataset with names and emails left in a public, unencrypted, unlogged bucket for two weeks is <b>both</b>.</p>
+
+<h3>The risk matrix</h3>
+<p>Score likelihood (1 highly unlikely to 5 frequent) and severity (1 very low to 5 extreme), then multiply.</p>
+<figure class="dg">
+<div class="dg-sbar"><div class="" style="--w:16%"><b>Low 1–4</b>accept, fix in normal cycles</div><div class="" style="--w:20%"><b>Medium 5–9</b>risk register, monthly or quarterly review</div><div class="" style="--w:24%"><b>High 10–15</b>named owner, remediation plan, regular reporting</div><div class="hi" style="--w:40%"><b>Critical 16–25</b>escalate to leadership and legal, fix in days</div></div>
+<figcaption><b>The score sets the urgency.</b> A loan model scoring 4 × 5 = 20 with unresolved bias is Critical: deny deployment until it’s fixed and re-scored. A consumer disclaimer doesn’t remediate anything.</figcaption>
+</figure>
+
+<p>Use the matrix at decision points, not once: new deployments, regulatory changes, incidents, scaling and budget calls. It answers whether to build or deploy, how much oversight to apply, where to monitor, what to fix first and how to justify the decision. A hiring tool that scores women lower than equally qualified men rates likely (4) × major (4) = 16: escalate and add mitigation controls immediately.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/3.2.html">3.2 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="3.1-responsible-ai.html"><small>Back</small>3.1 Responsible AI decisions</a>
+  <a class="next" href="../quizzes/3.2.html"><small>Next</small>3.2 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

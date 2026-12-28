@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 GenAI concepts · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="1.3">
+<main><div class="content">
+
+<p class="meta">Lesson 1.3 · Domain 1 · about 50 minutes</p>
+<h1>Generative AI concepts and techniques</h1>
+<p class="lede">Know how to get good answers from a foundation model, why long inputs go wrong, and when to reach for RAG or fine-tuning.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/1.3.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l1.3">Flashcards for 1.3</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder plan</a>
+</div>
+<p class="small muted">The matching Skill Builder course covers task 1.3. The customization ladder at the end of this page is the idea most questions test.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#fm">Foundation models</a><a href="#prompts">Prompt engineering</a><a href="#tokens">Tokens and context</a>
+  <a href="#hallucination">Hallucination</a><a href="#rag">RAG</a><a href="#finetune">Fine-tuning</a><a href="#ladder">Which to choose</a><a href="#course">Course notes: a 90-day GenAI pilot</a><a href="../quizzes/1.3.html">Quiz</a>
+</nav>
+
+<h2 id="fm">Foundation models in one minute</h2>
+<p>A foundation model is a very large model trained on broad data, which you adapt to many tasks instead of training a new model for each one. A large language model (LLM) is a foundation model for text. Multimodal models also handle images, audio or video.</p>
+<p>Businesses almost never train one. They call an existing model through a managed service such as <b>Amazon Bedrock</b>, which offers models from Amazon (Nova) and other providers (Anthropic, Meta, Mistral and others) through one API, and pay per token for inference.</p>
+<div class="note-block key"><b>Model choice is a business trade-off.</b> Bigger models are usually more capable but slower and more expensive per token. Pick the smallest model that meets the quality bar for the task, and test with your own examples.</div>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Small model<small>Cheapest, fastest</small></b><div class="dg-track"><div class="dg-fill " style="--w:55%"></div><i class="dg-mark" style="--m:72%"></i></div><em>$</em></div><div class="dg-bar"><b>Medium model</b><div class="dg-track"><div class="dg-fill hi" style="--w:80%"></div><i class="dg-mark" style="--m:72%"></i></div><em>$$</em></div><div class="dg-bar"><b>Large model<small>Most capable, slowest</small></b><div class="dg-track"><div class="dg-fill " style="--w:93%"></div><i class="dg-mark" style="--m:72%"></i></div><em>$$$$</em></div></div>
+<figcaption><b>Pick the smallest model that clears your bar.</b> Bar length is quality on your own test examples, the dashed line is the quality the task needs, and the $ signs are cost per token. Here the medium model is enough.</figcaption>
+</figure>
+
+
+<h2 id="prompts">Prompt engineering basics <span class="skill">1.3.1</span></h2>
+<p>A prompt is everything you give the model. Better prompts are the cheapest way to better results, so always try them first.</p>
+<dl class="defs">
+  <dt>Clear task</dt><dd>Say exactly what you want: “Summarize this contract in five bullet points for a sales manager.”</dd>
+  <dt>Role and audience</dt><dd>“You are a customer support agent for a bank. Write for customers with no finance background.”</dd>
+  <dt>Context</dt><dd>Give the facts it needs: the document, the policy, the customer's history.</dd>
+  <dt>Examples</dt><dd>Show one or more good answers (few-shot) so it copies the pattern.</dd>
+  <dt>Format</dt><dd>Ask for a table, JSON, bullet points or a word limit.</dd>
+  <dt>Constraints</dt><dd>“Only use the information provided. If the answer isn't there, say you don't know.”</dd>
+</dl>
+<figure class="dg">
+<div class="dg-prompt"><div><b>Role and audience</b><span>You are a support agent for a bank. Write for customers with no finance background.</span></div><div><b>Task</b><span>Summarize this contract in five bullet points.</span></div><div><b>Context</b><span>[The contract text and the customer’s history]</span></div><div><b>Examples</b><span>Here is a summary we liked: …</span></div><div><b>Format</b><span>Bullet points, under 120 words.</span></div><div><b>Constraints</b><span>Only use the information provided. If it isn’t there, say you don’t know.</span></div></div>
+<figcaption><b>One prompt, six parts.</b> You won’t need every part every time, but each one you add removes a guess the model would otherwise make.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Technique</th><th>What it means</th><th>Use it for</th></tr>
+  <tr><td class="k">Zero-shot</td><td>Just ask, no examples</td><td>Simple, common tasks</td></tr>
+  <tr><td class="k">Few-shot</td><td>Include a few examples of input and the right output</td><td>A specific format or style</td></tr>
+  <tr><td class="k">Chain of thought</td><td>Ask it to work through the problem step by step</td><td>Multi-step reasoning, calculations</td></tr>
+  <tr><td class="k">System prompt</td><td>Standing instructions for role, tone and rules</td><td>Keeping an app consistent across every conversation</td></tr>
+  <tr><td class="k">Prompt templates</td><td>Tested, reusable prompts with blanks to fill</td><td>Consistency and quality across a team</td></tr>
+</table></div>
+<p><b>Temperature</b> controls randomness. Keep it low for factual, repeatable work like extraction, compliance or customer answers. Raise it for brainstorming and marketing ideas.</p>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class="s2"><b>Low temperature</b>Extraction, compliance, customer answers. The same input gives nearly the same output.</div><div class="s3"><b>Medium</b>Everyday drafting and summaries.</div><div class="s4"><b>High temperature</b>Brainstorming, campaign ideas, creative variety.</div></div><div class="dg-axis"><span>Predictable</span><span>Creative</span></div>
+<figcaption><b>Temperature is a dial between repeatable and varied.</b></figcaption>
+</figure>
+
+
+<h2 id="tokens">Tokens and context windows <span class="skill">1.3.2</span></h2>
+<p>Models read and write text in tokens, small chunks of about three quarters of an English word. The <b>context window</b> is the most tokens the model can consider at once. It must hold the system prompt, any documents, the chat history and the answer.</p>
+<figure class="dg">
+<div class="dg-lane">Without RAG: the whole manual goes into every request</div><div class="dg-sbar"><div class="k3" style="--w:10%"><b>System prompt</b></div><div class="k2" style="--w:46%"><b>The whole product manual</b></div><div class="" style="--w:20%"><b>Chat history</b></div><div class="hi" style="--w:9%"><b>Answer</b></div><div class="over" style="--w:15%"><b>Doesn’t fit</b>forgotten or cut off</div></div><div class="dg-lane">With RAG: only the relevant passages</div><div class="dg-sbar"><div class="k3" style="--w:10%"><b>System prompt</b></div><div class="k2" style="--w:18%"><b>3 relevant passages</b></div><div class="" style="--w:20%"><b>Chat history</b></div><div class="hi" style="--w:9%"><b>Answer</b></div><div class="room" style="--w:43%"><b>Spare room</b></div></div>
+<figcaption><b>Everything shares one window.</b> Instructions, documents, chat history and the answer all count against the limit, and every token is paid for. In the first bar the dark line is the limit; whatever falls past it is lost.</figcaption>
+</figure>
+<p>Signs you've hit the limit:</p>
+<ul>
+  <li>In a long chat, the model forgets instructions or facts from the beginning</li>
+  <li>With a long document, it ignores or misses parts, often the middle</li>
+  <li>The answer stops partway, because the output limit was reached</li>
+  <li>The request fails, or costs and response time jump, because every token is paid for and processed</li>
+</ul>
+<div class="table-wrap"><table>
+  <tr><th>Problem</th><th>Fix</th><th>Trade-off</th></tr>
+  <tr><td class="k">Document too long</td><td>Split it into chunks and process each, then combine</td><td>More calls, can lose links between sections</td></tr>
+  <tr><td class="k">Huge knowledge base</td><td>RAG: retrieve only the relevant passages</td><td>Needs a retrieval setup</td></tr>
+  <tr><td class="k">Long conversations</td><td>Summarize earlier turns and keep the summary</td><td>Some detail is lost</td></tr>
+  <tr><td class="k">Genuinely needs everything at once</td><td>Pick a model with a larger context window</td><td>Higher cost per request, slower</td></tr>
+</table></div>
+<div class="note-block trap"><b>Exam trap.</b> A bigger context window isn't automatically the best answer. Sending a whole library on every request is slow and expensive, and models can still miss details buried in the middle. RAG sends only what's relevant.</div>
+
+<h2 id="hallucination">Hallucination and grounding</h2>
+<p>A model predicts likely words, so it can produce fluent, confident answers that are simply false. That's a hallucination. It matters most where facts carry weight: policies, prices, legal, medical, finance.</p>
+<p>Ways to reduce it: ground the model in trusted sources (RAG) and ask it to cite them, tell it to say “I don't know” when the source lacks the answer, keep temperature low, use Amazon Bedrock Guardrails contextual grounding checks, and keep a person in the loop for high-stakes outputs.</p>
+<figure class="dg">
+<div class="dg-lane">Ungrounded</div><div class="dg-flow"><div class="dg-node"><b>Question</b><span>“What’s our refund window?”</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Model predicts likely words</b><span>No source to check against</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Fluent, confident guess</b><span>May be simply false</span></div></div><div class="dg-lane">Grounded</div><div class="dg-flow"><div class="dg-node"><b>Question</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Retrieve a trusted source</b><span>The current refund policy</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Answer from the source</b><span>With a citation</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Grounding check</b><span>Unsupported? Say “I don’t know”</span></div></div>
+<figcaption><b>Grounding turns a guess into a checked answer.</b> Keep temperature low, and keep a person in the loop where the facts carry weight.</figcaption>
+</figure>
+
+
+<h2 id="rag">Retrieval-augmented generation (RAG) <span class="skill">1.3.3</span></h2>
+<p>RAG gives the model your information at the moment it answers, without changing the model.</p>
+<ol class="steps">
+  <li><span><b>Prepare</b>: split your documents into passages and turn each into an embedding, a list of numbers that captures meaning. Store them in a vector database.</span></li>
+  <li><span><b>Retrieve</b>: when a question comes in, find the passages closest in meaning.</span></li>
+  <li><span><b>Augment</b>: add those passages to the prompt.</span></li>
+  <li><span><b>Generate</b>: the model answers from them and can cite where each fact came from.</span></li>
+</ol>
+<figure class="dg">
+<div class="dg-lane">Prepare: once, and again whenever documents change</div><div class="dg-flow"><div class="dg-node"><b>Your documents</b><span>In Amazon S3 or another source</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Split into passages</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Turn into embeddings</b><span>Numbers that capture meaning</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Vector database</b><span>Searchable by meaning</span></div></div><div class="dg-lane">Answer: for every question</div><div class="dg-flow"><div class="dg-node"><b>Question</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Retrieve</b><span>The closest passages by meaning</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Augment</b><span>Add them to the prompt</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Generate</b><span>An answer with citations</span></div></div>
+<figcaption><b>RAG never changes the model.</b> Update a document and the next answer uses it. Bedrock Knowledge Bases runs both lanes for you.</figcaption>
+</figure>
+<p><b>Amazon Bedrock Knowledge Bases</b> manages these steps for you: connect a source such as Amazon S3, and it handles chunking, embeddings, storage and retrieval.</p>
+<div class="note-block"><b>Choose RAG when</b> the knowledge changes often (prices, policies, product docs), is private to your company, or answers must cite sources. Updating the documents updates the answers straight away, with no retraining.</div>
+
+<h2 id="finetune">Fine-tuning and continued pre-training <span class="skill">1.3.3</span></h2>
+<p><b>Fine-tuning</b> trains an existing model further on your own labeled examples, such as thousands of pairs of a question and the ideal answer. It changes how the model behaves: its tone, format, or skill at one narrow task.</p>
+<p><b>Continued pre-training</b> trains the model on large amounts of unlabeled text from your field, such as legal filings or medical notes, so it learns the vocabulary and style.</p>
+<div class="note-block"><b>Choose fine-tuning when</b> you need a consistent brand voice, a strict output format, or better performance on a specialized task, and prompting alone hasn't got you there. You need good example data, budget for training, and a plan to redo it when the base model changes.</div>
+<div class="note-block trap"><b>Exam trap.</b> Fine-tuning is a poor way to keep facts current. The facts are frozen at training time and you'd retrain for every change. For “the answers must reflect this week's policies”, choose RAG.</div>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>RAG changes what it knows</b><ul><li>Facts current as soon as documents change</li><li>Cites its sources</li><li>Needs your documents organized</li></ul></div><i>or both</i><div class="dg-node hi"><b>Fine-tuning changes how it behaves</b><ul><li>Tone, format, skill at a narrow task</li><li>Facts frozen at training time</li><li>Needs labeled examples and budget</li></ul></div></div>
+<figcaption><b>What versus how.</b> They solve different problems, so “brand voice and current product facts” means using both.</figcaption>
+</figure>
+
+
+<h2 id="ladder">Which technique to choose</h2>
+<p>Start at the cheapest step and move down only when it can't meet the need:</p>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Prompt engineering<small>Changes the instructions</small></b><div class="dg-track"><div class="dg-fill " style="--w:6%"></div></div><em>Minutes to hours</em></div><div class="dg-bar"><b>RAG<small>Changes what it knows when it answers</small></b><div class="dg-track"><div class="dg-fill " style="--w:28%"></div></div><em>Days</em></div><div class="dg-bar"><b>Fine-tuning<small>Changes how it behaves</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:60%"></div></div><em>Weeks</em></div><div class="dg-bar"><b>Continued pre-training or your own model<small>Rarely the right business answer</small></b><div class="dg-track"><div class="dg-fill warn" style="--w:100%"></div></div><em>Months</em></div></div>
+<figcaption><b>Bar length = time, cost and data needed.</b> Start at the top and move down only when the step above can’t meet the need.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th>Need</th><th>Technique</th><th>Why</th></tr>
+  <tr><td class="k">Answers in a set format, nothing company-specific</td><td>Prompt engineering</td><td>Cheapest, and enough</td></tr>
+  <tr><td class="k">Answer from the employee handbook, updated monthly</td><td>RAG</td><td>Current, private knowledge with citations</td></tr>
+  <tr><td class="k">Every reply must sound like our brand</td><td>Fine-tuning</td><td>Changes style consistently</td></tr>
+  <tr><td class="k">Brand voice and current product facts</td><td>Fine-tuning plus RAG</td><td>They solve different problems and combine well</td></tr>
+</table></div>
+<div class="note-block key"><b>Remember it as:</b> RAG changes what the model knows. Fine-tuning changes how it behaves.</div>
+
+<h2 id="course">Course notes: a 90-day GenAI pilot</h2>
+<p class="meta">Summary of the Skill Builder course “Generative AI Concepts and Techniques”, rewritten in plain language</p>
+<p>The course runs as a 90-day pilot: you're the product manager testing GenAI for personalized email subject lines and product descriptions, and the CDO wants to know what it can and can't do. Each week surfaces a new limit.</p>
+
+<h3>Week 1: the prompt is the difference</h3>
+<p>Ten prompts for the same winter coat produced 2 excellent descriptions, 5 unusable ones and 3 bland ones. The model wasn't lazy: generic output comes from a vague prompt, because the prompt is the model's only source of task, context and constraints.</p>
+<figure class="dg">
+<div class="dg-prompt"><div><b>Clarity</b><span>One task, stated once in plain words: “a 100-word description of this coat for the women’s outerwear page”</span></div><div><b>Specificity</b><span>Constraints: length, audience, tone, what to mention and avoid. “Sentences under 18 words, mention warmth and packability, no superlatives.”</span></div><div><b>Context</b><span>Brand attributes, who the reader is, product details, examples that worked before</span></div><div><b>Structured output</b><span>The shape you need: “two sentences on features, one on feel, one on value, then a one-line call to action”</span></div></div>
+<figcaption><b>Four principles turn a vague request into a usable one.</b> Structured output also means the content system can take the text without rework.</figcaption>
+</figure>
+
+<figure class="dg">
+<div class="dg-stairs" style="--n:3"><div class="dg-st " style="--h:40"><b>Zero-shot</b>just the instruction; fine for simple, well-known tasks</div><div class="dg-st " style="--h:70"><b>Few-shot</b>two or three input and output examples to show style</div><div class="dg-st hi" style="--h:100"><b>Chain-of-thought</b>“list the three attributes that matter most, then write”</div></div><div class="dg-axis"><span>Less guidance</span><span>More guidance</span></div>
+<figcaption><b>Add guidance as the task gets harder.</b> Then capture what works in a shared prompt library, so quality doesn’t depend on who is typing.</figcaption>
+</figure>
+
+
+<h3>Week 2: the context window fills silently</h3>
+<p>Subject lines built from each customer's full purchase history (some over 800 lines) were good on day 1. By day 3 they referenced old purchases, ignored recent ones and invented items. The vendor offered a window four times larger at three times the price.</p>
+<dl class="defs">
+  <dt>Token</dt><dd>A chunk of text, a whole word or part of one. Brand names, product codes and customer IDs use more tokens than ordinary words, so two texts of the same length can cost differently. Input and output are both billed.</dd>
+  <dt>Context window</dt><dd>The model's working memory. It holds the prompt and the answer being written.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Room is full</b><span>every chair taken by earlier text</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>New text arrives</b><span>more history, more instructions</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Earliest text leaves</b><span>silently, by the same door</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Output carries on</b><span>as if that text was never there</span></div></div>
+<figcaption><b>Think of a meeting room with a fixed number of chairs.</b> Nobody announces who left. Only spot checks catch it.</figcaption>
+</figure>
+
+<p>Three lessons follow. Long inputs overflow without warning. A bigger window isn't automatically better: it costs more, runs slower and doesn't fix a weak prompt. And the fix is usually upstream: send less. A 60-day purchase summary solved the problem at no extra cost, and the vendor never asked how the prompt was built. In another case, contract summaries quietly dropped clauses past the window; the fix was splitting the contract into chunks, not a bigger model.</p>
+
+<h3>Week 3: RAG or fine-tuning?</h3>
+<p>The customer service chatbot gave generic returns answers, and writers spent hours rewriting bland copy. Out of the box, GenAI has three limits: it doesn't know your company's information, it doesn't sound like your brand (it writes like the average of its training data), and it fills gaps by inventing things.</p>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>RAG</b><span>A reference library searched at question time. For company facts that change often: specs, prices, return policy, store hours, stock. Update the library, no retraining.</span></div><i>vs</i><div class="dg-node hi"><b>Fine-tuning</b><span>Retraining on curated company content: past emails, brand copy, style guides. For a consistent voice, format or vocabulary. On-brand by default.</span></div></div>
+<figcaption><b>RAG supplies facts, fine-tuning supplies style.</b> Many teams combine them: a fine-tuned voice model that reads from a RAG library.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th></th><th>RAG</th><th>Fine-tuning</th></tr>
+  <tr><td class="k">Setup</td><td>Faster, lower upfront cost</td><td>Slower, higher upfront cost</td></tr>
+  <tr><td class="k">Upkeep</td><td>Update the library</td><td>Retrain when style or domain shifts</td></tr>
+  <tr><td class="k">Best at</td><td>Grounding answers in current information</td><td>Consistent style and specialized language</td></tr>
+</table></div>
+<div class="note-block trap"><b>Two classic mismatches.</b> A fine-tuned chatbot was retrained four times in six months to keep up with policy changes, costing more than RAG would have. A team used RAG to teach brand voice, and the model treated the examples as content to repeat, not style to copy.</div>
+<div class="note-block"><b>Fine-tuning is also a governance decision.</b> It trains on proprietary content, so the security lead should approve the data use before you commit to a vendor.</div>
+<p>The pilot's recommendations: a shared, weekly-updated prompt library; decline the bigger window for now and summarize history instead; approve RAG plus fine-tuning only with success metrics, an update cadence and a rollback plan agreed before signing.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/1.3.html">1.3 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="1.2-choosing-ai-solutions.html"><small>Back</small>1.2 Choosing AI solution types</a>
+  <a class="next" href="../quizzes/1.3.html"><small>Next</small>1.3 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

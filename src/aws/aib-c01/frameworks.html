@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameworks · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261228120309">
+</head>
+<body data-root="" data-page="frameworks">
+<main><div class="content fw-page">
+
+<h1>Frameworks</h1>
+<p class="lede">All 56 frameworks, models and checklists from the Skill Builder courses. Skim the shapes, open one to watch it build, then cover it up and rebuild it from memory.</p>
+<div class="fw-top">
+  <div class="actions-row"><button class="btn" id="fw-start">Start the walkthrough</button><a class="btn ghost" href="#match">Match them to situations</a></div>
+  <div class="fw-progress"><div class="fw-bar"><span id="fw-meter"></span></div><span class="small muted" id="fw-count"></span></div>
+</div>
+
+<div id="fw-wall"></div>
+
+<h2 id="match">Which framework fits?</h2>
+<p>Exam questions describe a situation and leave you to spot the framework. Ten quick rounds.</p>
+<div class="panel" id="fw-quiz"><button class="btn" id="fw-play">Start matching</button></div>
+
+</div></main>
+
+<dialog id="fw-view" aria-labelledby="fw-name">
+  <div class="fw-head"><span id="fw-pos" class="small muted"></span><button class="btn ghost small" id="fw-close">Close</button></div>
+  <div class="fw-line" aria-hidden="true"><span id="fw-track"></span></div>
+  <div id="fw-stage"></div>
+  <div class="fw-foot">
+    <button class="btn ghost" id="fw-prev">Back</button>
+    <span class="small muted fw-keys">← → to move, Space to rebuild it piece by piece</span>
+    <button class="btn ghost" id="fw-known" aria-pressed="false">I can recall this</button>
+    <button class="btn" id="fw-next">Next</button>
+  </div>
+</dialog>
+
+<script src="assets/icons.js?v=20261228120309"></script>
+<script src="assets/app.js?v=20261228120309"></script>
+<script src="assets/diagrams.js?v=20261228120309"></script>
+<script src="assets/frameworks.js?v=20261228120309"></script>
+<script src="assets/frameworks-page.js?v=20261228120309"></script>
+</body>
+</html>

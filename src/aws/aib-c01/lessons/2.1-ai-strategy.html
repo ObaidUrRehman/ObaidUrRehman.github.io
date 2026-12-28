@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 AI strategy · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="2.1">
+<main><div class="content">
+
+<p class="meta">Lesson 2.1 · Domain 2 · about 60 minutes</p>
+<h1>AI strategy that serves the business</h1>
+<p class="lede">Find the use cases worth doing, decide whether to build, buy or partner, rank them, and know when to scale, pause, stop, or skip AI altogether.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/2.1.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l2.1">Flashcards for 2.1</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h 30m</a>
+</div>
+<p class="small muted">The matching course is “Develop AI Strategies That Align with Business Objectives”. Domain 2 is the largest on the exam at 28%, and this task carries the most skills in it.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#usecases">Use cases</a><a href="#buildbuy">Build, buy or partner</a><a href="#prioritize">Prioritizing</a>
+  <a href="#scale">Scale, pause or stop</a><a href="#notai">When not to use AI</a><a href="#migrate">Moving to AI</a><a href="#course">Course notes: choosing two of five</a><a href="../quizzes/2.1.html">Quiz</a>
+</nav>
+
+<h2 id="usecases">High-impact use cases <span class="skill">2.1.1</span></h2>
+<p>Start from a business outcome, then ask which AI capability gets you there. A strategy that starts with “we need GenAI” usually ends in a demo nobody uses.</p>
+<div class="table-wrap"><table>
+  <tr><th>Function</th><th>Typical use cases</th><th>Outcome to measure</th></tr>
+  <tr><td class="k">Customer operations</td><td>Self-service assistants, agent assist with suggested replies, call summaries, routing</td><td>Handling time, first-contact resolution, cost per contact, satisfaction</td></tr>
+  <tr><td class="k">Sales and marketing</td><td>Personalized content, lead scoring, proposal drafting, campaign copy</td><td>Conversion rate, pipeline, time to produce content</td></tr>
+  <tr><td class="k">R&amp;D</td><td>Literature and patent search, design exploration, faster experiments</td><td>Time to insight, experiments per cycle, time to market</td></tr>
+  <tr><td class="k">Software development</td><td>Coding assistants, test generation, code modernization, documentation</td><td>Delivery speed, defects, time spent on maintenance</td></tr>
+  <tr><td class="k">Back office</td><td>Document processing, invoice extraction, contract review, forecasting</td><td>Processing time, error rate, cost per transaction</td></tr>
+</table></div>
+<p>Map each capability to an outcome in one line: <i>summarization</i> → shorter calls → lower cost per contact. If you can't finish that sentence with a number someone cares about, the use case isn't ready.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>AI capability</b><span>Summarization</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>What changes at work</b><span>Shorter calls</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Business KPI</b><span>Lower cost per contact</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>A number someone cares about</b><span>For example 15% less per contact</span></div></div>
+<figcaption><b>Finish the chain with a number.</b> Better still, start from the right-hand box, the outcome, and work back to the capability.</figcaption>
+</figure>
+
+
+<h2 id="buildbuy">Build, buy or partner <span class="skill">2.1.2</span></h2>
+<div class="table-wrap"><table>
+  <tr><th>Option</th><th>What it means</th><th>Choose it when</th></tr>
+  <tr><td class="k">Buy</td><td>Use a ready-made product or managed service, such as an AI feature in existing software or a pre-built AWS AI service</td><td>The need is common, speed matters, and it doesn't set you apart</td></tr>
+  <tr><td class="k">Build</td><td>Your team builds on foundation models or trains models, for example on Amazon Bedrock or SageMaker AI</td><td>It's core to how you compete, uses your own data, and you have or can hire the skills</td></tr>
+  <tr><td class="k">Partner</td><td>Work with a consultancy, AWS Partner or vendor to build or run it with you</td><td>You need it soon but lack skills, or want to build skills while delivering</td></tr>
+</table></div>
+<figure class="dg">
+<div class="table-wrap"><table class="dg-dots"><tr><th></th><th>Buy</th><th>Partner</th><th>Build</th></tr><tr><td>Speed to value</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Control and differentiation</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Upfront cost</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>In-house skills needed</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr></table></div>
+<figcaption><b>More dots = more of it.</b> Buy what is common, build what sets you apart, and partner when you need it soon but lack the skills. Regulation can rule out any option, whatever the dots say.</figcaption>
+</figure>
+<p>The guide lists five factors to weigh:</p>
+<dl class="defs">
+  <dt>Budget</dt><dd>Upfront cost against running cost. Buying is cheaper to start, but license and usage fees continue. Building costs more upfront and needs people to run it.</dd>
+  <dt>Timeline</dt><dd>Buying is fastest. Building takes longest. Partnering sits between.</dd>
+  <dt>Capability</dt><dd>Do you have ML, data and product skills now? If not, build means hiring first.</dd>
+  <dt>Vendor proposals</dt><dd>Check the vendor's data handling, model transparency, security, pricing at scale, exit terms and roadmap, not only the demo.</dd>
+  <dt class="focus">Regulatory needs</dt><dd>Data residency, audit, explainability and industry rules can rule out a product that can't meet them, whatever its price.</dd>
+</dl>
+<div class="note-block trap"><b>Exam trap.</b> “Build everything in-house for control” is rarely right for a common need. “Buy” is rarely right for what makes you different. Read the scenario for whether the use case is core or commodity, then check the constraints: deadline, skills, regulation.</div>
+
+<h2 id="prioritize">Prioritizing the portfolio <span class="skill">2.1.3</span></h2>
+<p>Score each use case on four things the guide names:</p>
+<div class="table-wrap"><table>
+  <tr><th>Criterion</th><th>Question</th></tr>
+  <tr><td class="k">Value</td><td>How much does it move revenue, cost, risk or customer experience?</td></tr>
+  <tr><td class="k">Feasibility</td><td>Is the data there and good enough? Do we have the skills, technology and budget? Is the risk acceptable?</td></tr>
+  <tr><td class="k">Sustainability</td><td>Can we afford to run it as usage grows, keep it maintained, and accept its energy and resource use?</td></tr>
+  <tr><td class="k">Strategic fit</td><td>Does it support the company's stated priorities and build capability we'll reuse?</td></tr>
+</table></div>
+<p>Plotting value against feasibility gives four groups:</p>
+<figure class="dg">
+<div class="dg-mx"><div class="yl">Business value: low → high</div><div class="cell "><b>Strategic bets</b>Fix the foundations (often data) and plan them for later.</div><div class="cell hi"><b>Quick wins</b>Do these first: they prove value and fund the rest.</div><div class="cell dim"><b>Drop</b>Not worth the effort.</div><div class="cell "><b>Easy but minor</b>Only if nearly free, or it builds a skill you need.</div><div></div><div class="xl">Feasibility: low → high</div></div>
+<figcaption><b>Value against feasibility.</b> Then check sustainability (can we afford to run it as usage grows?) and strategic fit before committing.</figcaption>
+</figure>
+
+<h2 id="scale">Scale, pause or stop <span class="skill">2.1.3</span></h2>
+<p>Every pilot needs success criteria agreed before it starts, and a review date. At the review, decide one of three things:</p>
+<div class="table-wrap"><table>
+  <tr><th>Decision</th><th>Signals</th></tr>
+  <tr><td class="k">Scale</td><td>Met its targets against the baseline, users are adopting it, risks are under control, someone owns it and the running cost is affordable</td></tr>
+  <tr><td class="k">Pause</td><td>Promising, but blocked by something fixable: data quality, a pending regulation, missing skills, an unclear owner</td></tr>
+  <tr><td class="k">Stop</td><td>Missed targets with no credible fix, the cost outweighs the value, the risk is unacceptable, or the business need has gone</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">At the review date: did it meet its targets against the baseline, with users adopting it, risks controlled, an owner, and affordable running costs?</div><div class="dg-dy">Yes</div><div class="dg-node hi"><b>Scale</b><span>Expand to more users or processes</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Is the blocker fixable: data quality, a pending rule, missing skills, no owner?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Pause</b><span>Fix the blocker, then review again</span></div></div><div class="dg-dno">No</div><div class="dg-node warn"><b>Stop</b><span>Free the budget and people for better ideas</span></div></div>
+<figcaption><b>Agree the criteria before the pilot starts,</b> or every review turns into an argument. Money already spent is not a reason to continue.</figcaption>
+</figure>
+<div class="note-block"><b>Sunk cost.</b> Money already spent is not a reason to continue. Stopping a weak pilot early frees budget and people for better ones, and that's a sign of a healthy portfolio, not a failure.</div>
+
+<h2 id="notai">When AI isn't the answer <span class="skill">2.1.4</span></h2>
+<p>A strong strategist says no to AI when it doesn't fit. Signs:</p>
+<ul>
+  <li>Fixed, clear rules would do the job (see lesson 1.2)</li>
+  <li>There's no usable data, and no pre-trained model covers the task</li>
+  <li>Any error is unacceptable and a person can't review the output</li>
+  <li>The decision must be fully explained and the model can't explain it</li>
+  <li>The real problem is a broken process, a policy or a missing system, not a lack of intelligence</li>
+  <li>The volume is so low that a person is cheaper</li>
+  <li>The cost to build and run is more than the value it creates</li>
+</ul>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Is the real problem a broken process, a policy, or poor data?</div><div class="dg-dy">Yes</div><div class="dg-node warn"><b>Fix that first</b><span>AI on a broken process makes mistakes faster</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Would fixed, clear rules do the job?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Use rules</b><span>See lesson 1.2</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Is the volume tiny, or the cost more than the value?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Keep a person</b><span>Cheaper and simpler</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Is any error unacceptable with nobody to review, or must every decision be fully explained?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Not AI, or redesign</b><span>Add review, or use an explainable approach</span></div></div><div class="dg-dno">No</div><div class="dg-node hi"><b>A real AI candidate</b><span>Score it on value, feasibility, sustainability and fit</span></div></div>
+<figcaption><b>Saying no is part of the job.</b> Each “yes” is a reason not to use AI here, at least not yet.</figcaption>
+</figure>
+<div class="note-block trap"><b>Exam trap.</b> If a scenario's root cause is a bad process or poor data, the answer is to fix that first. Adding AI on top of a broken process makes the mistakes faster.</div>
+
+<h2 id="migrate">Moving processes to AI, or between platforms <span class="skill">2.1.5</span></h2>
+<p>Whether you're automating a manual process or moving from one AI platform or model to another, plan for four things:</p>
+<dl class="defs">
+  <dt>Business continuity</dt><dd>Run old and new side by side, or roll out in phases, with a way to roll back. Keep people able to take over if the AI fails.</dd>
+  <dt>Cost</dt><dd>Compare total cost on both sides: migration work, retesting, retraining staff, new usage pricing, and paying for both during the overlap.</dd>
+  <dt>Data readiness</dt><dd>Is the data in the right place, format and quality for the new system? Can it legally move there?</dd>
+  <dt>Performance</dt><dd>Test the new system on your own examples against the current baseline before switching. Prompts often need rework for a new model.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Baseline and test</b><span>On your own examples, before switching</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Run side by side</b><span>Old and new together</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Phased rollout</b><span>Team by team, or region by region</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Switch over</b><span>Keep the old path ready</span></div></div><div class="dg-loop"><span>Roll back if quality or cost slips</span></div>
+<figcaption><b>Never a big-bang switch.</b> Budget for paying for both systems during the overlap, and expect prompts to need rework for a new model.</figcaption>
+</figure>
+<div class="note-block key"><b>Avoiding lock-in.</b> Using a service that offers many models through one API, such as Amazon Bedrock, keeping prompts and evaluation sets of your own, and keeping your data in your own storage all make a later switch cheaper.</div>
+
+<h2 id="course">Course notes: choosing two of five proposals</h2>
+<p class="meta">Summary of the Skill Builder course “Develop AI Strategies That Align with Business Objectives”, rewritten in plain language</p>
+<p>The course follows a packaging manufacturer with five AI proposals and money for two. Four executives pull in different directions: the CFO wants fast payback and a baseline before any funding, the COO won't accept anything that makes the plant more fragile, the CIO wants roadmap fit and no shadow tools, and the portfolio lead wants a rigorous way to choose. Saying no to four proposals is as strategic as saying yes to one.</p>
+
+<h3>Four tests for any proposal</h3>
+<p>First ask which capability the problem needs (prediction, classification, pattern recognition or recommendation) and whether your data supports it. Then score:</p>
+<dl class="defs">
+  <dt>Business impact</dt><dd>It moves a metric leadership already tracks. “Would be nice” isn't impact.</dd>
+  <dt>Data availability</dt><dd>The data exists, is reachable and is clean. In the course, 34% of organizations missing AI value blamed poor use-case selection, usually a hidden data problem. In one story, four of five proposals hit data problems after the vendor was hired; the fifth, with clean data, shipped on time.</dd>
+  <dt>Organizational readiness</dt><dd>A team can build and maintain it, and a process owner will use the output. A model nobody trusts is worth nothing.</dd>
+  <dt>Strategic alignment</dt><dd>It fits the three-year roadmap. Projects that contradict it get defunded next cycle.</dd>
+</dl>
+<div class="table-wrap"><table class="dg-dots"><tr><th></th><th>Impact</th><th>Data</th><th>Readiness</th><th>Alignment</th></tr><tr><td>A. Vision quality control (scrap 3.2% vs 1.8% benchmark)</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>B. Demand forecasting by SKU (no owner yet)</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>C. GenAI pricing (40% of quotes by gut feel)</td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>D. Predictive maintenance ($180K per failure, 4 a year)</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>E. Labor scheduling (spreadsheets, union rules)</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr></table></div>
+<p>The call: <b>fund A and D</b>; <b>pause B</b> until someone owns the data (60 days) and <b>pause C</b> until the pricing data is structured; <b>stop E</b>, because scheduling against fixed rules is a deterministic problem, not an AI one.</p>
+
+<h3>Can you write the exact steps every time?</h3>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Deterministic: use rules</b><span>Same answer every time. Charge exactly $50, reduce stock by 3, validate an email format, shipping = weight × distance × carrier rate.</span></div><i>vs</i><div class="dg-node hi"><b>Probabilistic: consider AI</b><span>Patterns under uncertainty. Recommendations, content moderation, spam, attrition risk.</span></div></div>
+<figcaption><b>If a decision tree covers 95% of cases, build the tree.</b> Use AI only if the remaining 5% holds the value.</figcaption>
+</figure>
+
+<p>Three signals that rules will do: written if-then rules already exist (expense routing, invoice matching, compliance checklists); volume is high and variability low; the right answer is never ambiguous. AI fits when inputs vary a lot, patterns are too complex for people to spot at scale, the task is prediction or classification, and an occasional wrong answer is tolerable. In the course's examples, expense approval (12 rules, 98% identical) stays rules; routing 50,000 tickets a month with 23% misrouted, and predicting attrition, go to AI.</p>
+
+<h3>Build, buy or partner: the vision system decision</h3>
+<p>Each executive has a default instinct: the CFO says buy (cheap upfront), the CIO says build (control), operations says partner (someone else is accountable). Instincts aren't strategy. Weigh five factors: three-year total cost, timeline, in-house capability, how differentiating the capability is, and compliance needs such as data residency, explainability and audit trails.</p>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>Build<small>14 months: misses the Q3 deadline</small></b><div class="dg-track"><div class="dg-fill " style="--w:100%"></div></div><em>$1,940K</em></div><div class="dg-bar"><b>Buy<small>8 weeks, but 9% false positives on flexible film</small></b><div class="dg-track"><div class="dg-fill " style="--w:84%"></div></div><em>$1,635K adjusted</em></div><div class="dg-bar"><b>Partner<small>5 months, co-trained on your data</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:50%"></div></div><em>$965K</em></div></div>
+<figcaption><b>Three-year cost, adjusted for real performance.</b> Buy looked like $1,215K until 9% false positives added about $140K a year in lost throughput. Partner wins, but only after the shared-IP clause is renegotiated to full ownership.</figcaption>
+</figure>
+
+<div class="note-block"><b>Partnering can beat both.</b> A vendor's standard vision model had 12% false positives on the plant's unusual product mix. Co-trained on the plant's own data, it reached 2.1% in 90 days. Building without the skills to deploy, monitor and retrain tends to become a partnership anyway, discovered after the budget is spent.</div>
+
+<h3>Running a portfolio, not a pile of pilots</h3>
+<p>Managing bets one at a time ends with twelve pilots and nothing in production. Score the portfolio on value (a number, since “strategic” isn't one), feasibility (high value and low feasibility is a wish), alignment, and three kinds of <b>sustainability</b>:</p>
+<figure class="dg">
+<div class="dg-orbs"><div class="dg-orb"><b>Economic</b><span>Does the cost curve hold at scale? A $500K pilot can become a $2M rollout.</span><div class="dg-orb"><b>Data flywheel</b><span>Does it get better with more data, or plateau?</span><div class="dg-orb hi"><b>Organizational</b><span>Will it survive the people who built it, without heroic maintenance?</span></div></div></div></div>
+<figcaption><b>A pilot that can’t sustain itself is an expense, not an asset.</b> Check all three before calling it a success.</figcaption>
+</figure>
+
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node hi"><b>Scale</b><span>KPIs on track, adoption above 60%, model improving, sponsor engaged</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Pause</b><span>only with a named condition and a date</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Stop</b><span>the underlying case no longer holds</span></div></div>
+<figcaption><b>Decide on evidence, not on effort spent.</b> Ask whether the case still holds, not how hard the team worked. A pause with no condition or date is just drift.</figcaption>
+</figure>
+
+<p>At the next review, vision QC cut scrap by 0.8 points on two lines (scale), forecasting's data condition was met (restart), pricing had made no progress in three months (stop and redeploy the budget), and maintenance needed 60 days of data prep (phased rollout).</p>
+
+<h3>Moving the work over safely</h3>
+<p>Four factors shape the transition: <b>business continuity</b> (what if the AI fails mid-switch?), <b>cost</b> (parallel running means paying for both), <b>data readiness</b> (live data differs from historical, so expect a calibration period) and <b>people</b> (adoption is a transition risk).</p>
+<div class="table-wrap"><table>
+  <tr><th>Approach</th><th>How it works</th><th>The course's example</th></tr>
+  <tr><td class="k">Parallel running</td><td>Old and new run side by side until the AI is consistently right. Safest and most expensive.</td><td>A bank's fraud system, 2.4 million transactions a day, no tolerance for gaps: 60 days in parallel, then cut over</td></tr>
+  <tr><td class="k">Phased rollout</td><td>One line, plant or team first, with criteria to move to the next phase. Limits the blast radius.</td><td>Predictive maintenance on 24/7 extruders: one line for 30 days, then expand</td></tr>
+  <tr><td class="k">Rollback plan</td><td>Triggers agreed in advance: an accuracy floor, an error rate, a business impact</td><td>Part of every transition; it's what lets you move forward with confidence</td></tr>
+</table></div>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/2.1.html">2.1 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="1.3-genai-concepts.html"><small>Back</small>1.3 GenAI concepts</a>
+  <a class="next" href="../quizzes/2.1.html"><small>Next</small>2.1 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

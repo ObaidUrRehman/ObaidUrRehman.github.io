@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3 quick review · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="r3">
+<main><div class="content review">
+
+<p class="meta">Quick review · Domain 3 · 24% of the exam · about 10 minutes</p>
+<h1>AI governance in 10 minutes</h1>
+<p class="lede">Name the risk from its symptom, match the control to the risk, and choose the answer that keeps the business goal within responsible limits.</p>
+<div class="actions-row">
+  <a class="btn" href="#recall">Test your recall</a>
+  <a class="btn ghost" href="../flashcards.html?deck=d3">Domain 3 flashcards</a>
+  <a class="btn ghost" href="../exam.html?domain=3#study">Practice questions</a>
+</div>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#principles">Responsible AI</a><a href="#oversight">Human oversight</a><a href="#compliance">Governance and compliance</a><a href="#risks">Risks in production</a><a href="#cues">Question cues</a><a href="#traps">Wrong answers</a><a href="#recall">Recall</a>
+</nav>
+
+<h2 id="principles">Responsible AI</h2>
+<div class="table-wrap"><table>
+  <tr><th>Symptom</th><th>Dimension</th></tr>
+  <tr><td class="k wrap">One group gets worse results</td><td>Fairness</td></tr>
+  <tr><td class="k">“Why was I rejected?”</td><td>Explainability</td></tr>
+  <tr><td class="k wrap">People don’t know they’re talking to a bot</td><td>Transparency</td></tr>
+  <tr><td class="k wrap">Personal data is used without consent</td><td>Privacy and security</td></tr>
+  <tr><td class="k wrap">Harmful or dangerous output</td><td>Safety</td></tr>
+  <tr><td class="k wrap">Breaks on unusual or hostile input</td><td>Robustness</td></tr>
+  <tr><td class="k wrap">Nobody can stop or steer it</td><td>Controllability</td></tr>
+  <tr><td class="k">No owner, no policy</td><td>Governance</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Transparency</b><span>About the system: AI is used here, and these are its limits</span></div><i>vs</i><div class="dg-node"><b>Explainability</b><span>About one answer: these reasons led to this result</span></div></div>
+<figcaption><b>The most commonly confused pair.</b></figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class=""><b>Launch now, fix later</b>ignores the harm</div><div class="pick"><b>Controlled path</b>smaller scope, safeguards, phased rollout</div><div class=""><b>Cancel it</b>ignores the business</div></div>
+<figcaption><b>When goals conflict, the best answer is usually in the middle.</b> Document the trade-off and who decided.</figcaption>
+</figure>
+<p class="small"><a href="../lessons/3.1-responsible-ai.html">Full lesson: 3.1 Responsible AI</a></p>
+
+<h2 id="oversight">Human oversight</h2>
+<figure class="dg">
+<div class="dg-stairs" style="--n:3"><div class="dg-st " style="--h:34"><b>Sampled checks</b>low risk: internal drafts</div><div class="dg-st " style="--h:64"><b>On the loop</b>medium: people monitor and step in</div><div class="dg-st hi" style="--h:100"><b>In the loop</b>high: a person decides (credit, hiring, health)</div></div><div class="dg-axis"><span>Low risk</span><span>High risk</span></div>
+<figcaption><b>Match human involvement to the risk.</b> Reviewing everything leads to rubber-stamping.</figcaption>
+</figure>
+<ul>
+  <li><b>Governance by design:</b> add requirements in planning, or as a scored criterion when choosing a vendor. It’s cheapest early.</li>
+</ul>
+
+<h2 id="compliance">Governance and compliance</h2>
+<figure class="dg">
+<div class="dg-pyr"><div class="dg-pr"><div class="dg-ps p4" style="--w:44%">Banned</div><div>Social scoring</div></div><div class="dg-pr"><div class="dg-ps p3" style="--w:62%">High risk</div><div>Hiring, credit, critical infrastructure: strict duties</div></div><div class="dg-pr"><div class="dg-ps p2" style="--w:80%">Limited risk</div><div>Chatbots: say that it’s AI</div></div><div class="dg-pr"><div class="dg-ps" style="--w:98%">Minimal risk</div><div>Spam filters: no added duties</div></div></div>
+<figcaption><b>EU AI Act tiers.</b> The use sets the risk, not the technology, and the Act covers AI used in the EU wherever the company is based.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Service</th><th>Use it for</th></tr>
+  <tr><td class="k">Bedrock Guardrails</td><td>Filtering content, blocking topics, redacting personal data</td></tr>
+  <tr><td class="k">SageMaker Clarify</td><td>Detecting bias and explaining predictions</td></tr>
+  <tr><td class="k wrap">SageMaker Model Monitor</td><td>Catching drift in production</td></tr>
+  <tr><td class="k">SageMaker Model Cards</td><td>Documenting a model’s use and limits</td></tr>
+  <tr><td class="k">CloudTrail</td><td>Recording who did what</td></tr>
+  <tr><td class="k">AWS Config</td><td>Checking resource settings against rules</td></tr>
+  <tr><td class="k">Audit Manager</td><td>Collecting evidence for an audit</td></tr>
+  <tr><td class="k">AWS Artifact</td><td>Downloading AWS’s own compliance reports</td></tr>
+</table></div>
+<ul>
+  <li><b>Governance needs every affected function:</b> business, legal, privacy, security, risk, data and AI teams, HR.</li>
+  <li><b>Least privilege</b> limits who gets in. <b>Encryption</b> protects the data itself. You need both.</li>
+  <li><b>Reclassify risk</b> whenever the use changes, such as an internal tool going customer-facing.</li>
+</ul>
+<p class="small"><a href="../lessons/3.2-governance-compliance.html">Full lesson: 3.2 Governance and compliance</a></p>
+
+<h2 id="risks">Risks in production</h2>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Metric</b><span>what to watch</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Threshold</b><span>when to worry</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Alert</b><span>who hears</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Owner</b><span>one named person</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Action</b><span>retrain, roll back</span></div></div>
+<figcaption><b>A metric nobody acts on is just a chart.</b> Monitoring is a launch requirement.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Risk</th><th>First control to think of</th></tr>
+  <tr><td class="k">Hallucination</td><td>Ground with RAG, check outputs, cite sources</td></tr>
+  <tr><td class="k">Bias through proxies</td><td>Test outcomes by group and keep monitoring</td></tr>
+  <tr><td class="k">Harmful content</td><td>Guardrails on both input and output</td></tr>
+  <tr><td class="k">IP infringement</td><td>Licensed data, vendor indemnity, review before publishing</td></tr>
+  <tr><td class="k">Prompt injection</td><td>Treat outside content as untrusted, limit tools, require approvals</td></tr>
+  <tr><td class="k">Model drift</td><td>Compare with a baseline, alert, retrain</td></tr>
+</table></div>
+<p class="small"><a href="../lessons/3.3-enterprise-risks.html">Full lesson: 3.3 Enterprise AI risks</a></p>
+
+
+<h2 id="cues">When the question says this, think that</h2>
+<div class="table-wrap"><table>
+  <tr><th>Clue in the question</th><th>Likely answer</th></tr>
+  <tr><td class="k wrap">A committee is listed; what’s missing?</td><td>The function most affected by the use case</td></tr>
+  <tr><td class="k wrap">Hiring, lending or medical decisions</td><td>High risk: human decision, bias tests, documentation</td></tr>
+  <tr><td class="k wrap">An assistant reveals files a user shouldn’t see</td><td>Apply existing permissions in retrieval</td></tr>
+  <tr><td class="k wrap">Gender was removed but results are still skewed</td><td>Proxy variables; test outcomes by group</td></tr>
+  <tr><td class="k wrap">Live for a year, unmonitored</td><td>Ongoing monitoring with thresholds and an owner</td></tr>
+  <tr><td class="k wrap">An agent follows instructions hidden in an email</td><td>Prompt injection</td></tr>
+  <tr><td class="k wrap">Same prompt set after a provider update</td><td>Rerun the evaluation set</td></tr>
+  <tr><td class="k wrap">A bot gives off-topic or harmful replies</td><td>Bedrock Guardrails</td></tr>
+</table></div>
+
+
+<h2 id="traps">Wrong answers to rule out</h2>
+<ul>
+  <li><b>“Launch now, fix later”</b> and <b>“cancel the project”</b>.</li>
+  <li><b>Removing a protected attribute</b> as a complete bias fix.</li>
+  <li><b>A one-time fairness test</b> at launch.</li>
+  <li><b>Human review of every output</b>, whatever the risk.</li>
+  <li><b>Leaving governance to IT alone.</b></li>
+</ul>
+
+
+<h2 id="recall">Recall without looking</h2>
+<p class="muted">Say the answer aloud, then click to check it.</p>
+<div class="recall">
+  <details><summary>Transparency or explainability: telling a customer the reasons for a declined loan?</summary><p>Explainability. Telling them AI was used is transparency.</p></details>
+  <details><summary>What are the four EU AI Act tiers?</summary><p>Unacceptable (banned), high, limited and minimal.</p></details>
+  <details><summary>Why doesn’t dropping the gender field remove bias?</summary><p>Other fields act as proxies, such as career gaps or postcode.</p></details>
+  <details><summary>What five things make monitoring real?</summary><p>A metric, a threshold, an alert, an owner and an action.</p></details>
+  <details><summary>Which service explains predictions and detects bias?</summary><p>Amazon SageMaker Clarify.</p></details>
+  <details><summary>When should risk be reclassified?</summary><p>Whenever the use, the data or the audience changes.</p></details>
+</div>
+
+<div class="pager">
+  <a href="domain-2.html"><small>Back</small>Domain 2 quick review</a>
+  <a class="next" href="domain-4.html"><small>Next</small>Domain 4 quick review</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/wizard.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 quick review · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="r1">
+<main><div class="content review">
+
+<p class="meta">Quick review · Domain 1 · 24% of the exam · about 10 minutes</p>
+<h1>AI fundamentals in 10 minutes</h1>
+<p class="lede">The pictures and distinctions behind most Domain 1 questions. Use it after the lessons, or the day before the exam.</p>
+<div class="actions-row">
+  <a class="btn" href="#recall">Test your recall</a>
+  <a class="btn ghost" href="../flashcards.html?deck=d1">Domain 1 flashcards</a>
+  <a class="btn ghost" href="../exam.html?domain=1#study">Practice questions</a>
+</div>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#basics">AI, ML and GenAI</a><a href="#choose">Picking the right solution</a><a href="#genai">Adapting a GenAI model</a><a href="#cues">Question cues</a><a href="#traps">Wrong answers</a><a href="#recall">Recall</a>
+</nav>
+
+<h2 id="basics">AI, ML and GenAI</h2>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Data</b><span>past examples</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Training</b><span>costly, now and then</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Model</b><span>the learned patterns</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Inference</b><span>paid on every use</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Prediction or content</b></div></div>
+<figcaption><b>Training is occasional, inference is constant.</b> Running cost grows with adoption.</figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Classic ML</b><span>Predicts or sorts: forecasts, fraud scores, recommendations</span></div><i>vs</i><div class="dg-node hi"><b>Generative AI</b><span>Creates: text, images, code, summaries</span></div></div>
+<figcaption><b>GenAI sits inside ML, and ML inside AI.</b> If the output is a number or a label, it’s probably not a GenAI problem.</figcaption>
+</figure>
+<ul>
+  <li><b>Structured</b> data has rows and columns. <b>Unstructured</b> is text, images, audio, and is most of what companies hold.</li>
+  <li>Accuracy drops for a new group or region? The training data didn’t <b>represent</b> it. Fix the data, not the algorithm.</li>
+  <li><b>ISO/IEC 23053</b> describes an ML system. <b>ISO/IEC 42001</b> manages AI across an organization, and you can be certified against it.</li>
+</ul>
+<p class="small"><a href="../lessons/1.1-core-ai-concepts.html">Full lesson: 1.1 Core AI concepts</a></p>
+
+<h2 id="choose">Picking the right solution</h2>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Can someone write every rule, and do the rules stay stable?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Rule-based automation</b><span>exact, cheap, auditable</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Is the output a number, a label or a ranking?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Classic ML</b><span>forecast, detect, recommend</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Does it need to act across several steps and systems?</div><div class="dg-dy">No</div><div class="dg-node"><b>GenAI assistant</b><span>add RAG for company facts</span></div></div><div class="dg-dno">Yes</div><div class="dg-node hi"><b>AI agent</b><span>least privilege, plus human approval for risky steps</span></div></div>
+<figcaption><b>Stop at the first option that does the job.</b> The most advanced option is often the wrong answer.</figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Data drift</b><span>The inputs change: new products, customers or channels</span></div><i>vs</i><div class="dg-node"><b>Concept drift</b><span>The meaning changes: fraudsters switch tactics</span></div></div>
+<figcaption><b>Both are gradual and silent.</b> The fix is monitoring against a baseline, alerts and retraining.</figcaption>
+</figure>
+<ul>
+  <li>An <b>agent</b> is marked by autonomy, tool use, communication with other agents and orchestration.</li>
+  <li><b>Shadow AI:</b> sort tools into approved, under evaluation and blocked, publish the list and offer a good approved option. Bans alone push use underground.</li>
+</ul>
+<p class="small"><a href="../lessons/1.2-choosing-ai-solutions.html">Full lesson: 1.2 Choosing AI solutions</a></p>
+
+<h2 id="genai">Adapting a GenAI model</h2>
+<figure class="dg">
+<div class="dg-stairs" style="--n:4"><div class="dg-st " style="--h:34"><b>Prompting</b>better instructions</div><div class="dg-st hi" style="--h:58"><b>RAG</b>adds current, private facts</div><div class="dg-st " style="--h:78"><b>Fine-tuning</b>changes style and behavior</div><div class="dg-st " style="--h:100"><b>Continued pre-training</b>teaches a whole field</div></div><div class="dg-axis"><span>Cheap and fast</span><span>Costly and slow</span></div>
+<figcaption><b>Climb only when the step below isn’t enough.</b></figcaption>
+</figure>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node hi"><b>RAG changes what it knows</b><span>Facts change often, are private, or need sources cited</span></div><i>vs</i><div class="dg-node"><b>Fine-tuning changes how it behaves</b><span>Brand voice, strict format, specialized task</span></div></div>
+<figcaption><b>Need both current facts and brand voice?</b> Use both.</figcaption>
+</figure>
+<ul>
+  <li><b>Context window:</b> instructions, documents, chat history and the answer share one limit. Overflow is lost quietly.</li>
+  <li><b>Temperature:</b> low for facts, higher for ideas.</li>
+  <li><b>Hallucination:</b> reduce it with grounding, low temperature, output checks and human review.</li>
+  <li><b>Good prompts</b> give a role, context, a clear task, examples, constraints and an output format.</li>
+</ul>
+<p class="small"><a href="../lessons/1.3-genai-concepts.html">Full lesson: 1.3 GenAI concepts</a></p>
+
+
+<h2 id="cues">When the question says this, think that</h2>
+<div class="table-wrap"><table>
+  <tr><th>Clue in the question</th><th>Likely answer</th></tr>
+  <tr><td class="k wrap">Clear, stable rules; results must be exact</td><td>Rule-based automation, not AI</td></tr>
+  <tr><td class="k wrap">Policies change every week</td><td>RAG</td></tr>
+  <tr><td class="k wrap">Answers must cite company documents</td><td>RAG, for example Bedrock Knowledge Bases</td></tr>
+  <tr><td class="k wrap">Consistent brand voice or strict format</td><td>Fine-tuning, once prompting has been tried</td></tr>
+  <tr><td class="k wrap">Accurate for two years, then slowly worse</td><td>Drift: monitor and retrain</td></tr>
+  <tr><td class="k wrap">Poor results for one region or group</td><td>Unrepresentative training data</td></tr>
+  <tr><td class="k wrap">Staff paste data into public chatbots</td><td>Classify tools and offer an approved one</td></tr>
+  <tr><td class="k wrap">Long chats start forgetting instructions</td><td>Context window limit</td></tr>
+</table></div>
+
+
+<h2 id="traps">Wrong answers to rule out</h2>
+<ul>
+  <li><b>Fine-tuning to keep facts current.</b> Facts freeze at training time.</li>
+  <li><b>A bigger context window</b> as the cure for a large document library. It’s slow and costly; retrieve what’s relevant.</li>
+  <li><b>A better algorithm</b> when the data is the problem.</li>
+  <li><b>An agent</b> for a one-step question.</li>
+  <li><b>A blanket ban</b> on AI tools.</li>
+</ul>
+
+
+<h2 id="recall">Recall without looking</h2>
+<p class="muted">Say the answer aloud, then click to check it.</p>
+<div class="recall">
+  <details><summary>What is the difference between training and inference?</summary><p>Training learns patterns from data, occasionally and at high cost. Inference uses the trained model, and you pay on every use.</p></details>
+  <details><summary>When does RAG beat fine-tuning?</summary><p>When facts change often, are private, or need to be cited.</p></details>
+  <details><summary>Name the four traits of an agent.</summary><p>Autonomy, tool use, agent-to-agent communication and orchestration.</p></details>
+  <details><summary>Data drift or concept drift: the inputs look the same but the right answer has changed?</summary><p>Concept drift.</p></details>
+  <details><summary>Which ISO/IEC standard can an organization be certified against?</summary><p>ISO/IEC 42001, the AI management system standard. ISO/IEC 23053 describes ML systems.</p></details>
+  <details><summary>What three categories control shadow AI?</summary><p>Approved, under evaluation and blocked.</p></details>
+</div>
+
+<div class="pager">
+  <a href="../index.html"><small>Back</small>Overview</a>
+  <a class="next" href="domain-2.html"><small>Next</small>Domain 2 quick review</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/wizard.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

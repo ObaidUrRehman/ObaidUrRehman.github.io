@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 Core AI concepts · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="1.1">
+<main><div class="content">
+
+<p class="meta">Lesson 1.1 · Domain 1 · about 45 minutes</p>
+<h1>Core AI concepts and terminology</h1>
+<p class="lede">Learn the basic terms well enough to explain them to an executive and to spot a scenario that uses one wrongly.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/1.1.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l1.1">Flashcards for 1.1</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h</a>
+</div>
+<p class="small muted">The matching course is “Core AI Concepts and Terminology”. It also asks you to judge whether historical data can support a use case, which the training section below covers.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#vocab">Vocabulary</a><a href="#ai-ml-genai">AI, ML and GenAI</a><a href="#data-types">Data types</a>
+  <a href="#quality">Data quality</a><a href="#training">Training</a><a href="#standards">Standards</a><a href="#course">Course notes: briefing the board</a><a href="../quizzes/1.1.html">Quiz</a>
+</nav>
+
+<h2 id="vocab">The vocabulary <span class="skill">1.1.1</span></h2>
+<div class="table-wrap"><table>
+  <tr><th>Term</th><th>Plain meaning</th><th>Business example</th></tr>
+  <tr><td class="k">Algorithm</td><td>The method a computer uses to learn patterns from data</td><td>Decision tree or neural network. You never choose one on this exam.</td></tr>
+  <tr><td class="k">Model</td><td>What an algorithm produces after learning. It turns inputs into outputs.</td><td>A churn model takes a customer's history and returns how likely they are to leave</td></tr>
+  <tr><td class="k">Training</td><td>Showing the algorithm historical data so it learns. Costly, done now and then.</td><td>Learning from three years of past loan outcomes</td></tr>
+  <tr><td class="k">Inference</td><td>Running a trained model on new data. Happens every time someone uses it.</td><td>Scoring today's loan application</td></tr>
+  <tr><td class="k">Prediction</td><td>The answer inference gives. A probability, not a certainty.</td><td>“82% likely to default”, or a drafted email</td></tr>
+  <tr><td class="k">Foundation model</td><td>A very large model trained on broad data and adapted to many tasks</td><td>The models available through Amazon Bedrock</td></tr>
+  <tr><td class="k">LLM</td><td>A large language model: a foundation model that works with language</td><td>Chatbots, summarizers, drafting tools</td></tr>
+</table></div>
+
+<figure class="dg">
+<div class="dg-lane">Training: now and then, and costly</div><div class="dg-flow"><div class="dg-node"><b>Historical data</b><span>Years of past examples</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Algorithm learns</b><span>Finds the patterns</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Trained model</b><span>The reusable result</span></div></div><div class="dg-lane">Inference: on every single use</div><div class="dg-flow"><div class="dg-node"><b>New input</b><span>Today’s loan application</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Trained model</b><span>Applies what it learned</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Prediction</b><span>“82% likely to default”: a probability, not a certainty</span></div></div>
+<figcaption><b>Train now and then, infer every time.</b> Training is a big cost paid occasionally. Inference is paid on every use, so its cost grows with adoption. With GenAI you usually skip training and pay per token for inference.</figcaption>
+</figure>
+<div class="note-block key"><b>Where the money goes.</b> Training is a large cost paid now and then. Inference is paid on every use, so it grows with adoption. With generative AI you usually skip training, use an existing model and pay mainly for inference, often per token (a small chunk of text).</div>
+<p>AI outputs are probabilities, so a model can be confidently wrong. That's why later domains keep returning to human oversight, monitoring and guardrails.</p>
+
+<h2 id="ai-ml-genai">AI, ML and GenAI <span class="skill">1.1.2</span></h2>
+<p>Each one sits inside the one before it.</p>
+<figure class="dg">
+<div class="dg-orbs"><div class="dg-orb"><b>Artificial intelligence</b><span>Anything that seems intelligent, even hand-written rules</span><div class="dg-orb"><b>Machine learning</b><span>Learns patterns from data</span><div class="dg-orb"><b>Deep learning</b><span>Many-layered neural networks</span><div class="dg-orb hi"><b>Generative AI</b><span>Creates new text, images, code and audio</span></div></div></div></div></div>
+<figcaption><b>Each circle sits inside the one around it.</b> All GenAI is machine learning, but most machine learning (forecasting, fraud scoring, recommendations) isn’t GenAI.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th></th><th>Traditional ML</th><th>Generative AI</th></tr>
+  <tr><td class="k">Output</td><td>A label, number or ranking</td><td>New content</td></tr>
+  <tr><td class="k">Typical question</td><td>Will this customer churn? Is this payment fraud? What will demand be next week?</td><td>Draft this reply. Summarize this contract. Write this code.</td></tr>
+  <tr><td class="k">Data needed</td><td>Your own labeled history, usually structured</td><td>Works on general knowledge. Your data comes in through prompts, retrieval-augmented generation (RAG) or fine-tuning.</td></tr>
+  <tr><td class="k">Time to value</td><td>Weeks to months</td><td>Days to weeks for a first prototype</td></tr>
+  <tr><td class="k">Main risks</td><td>Bias from history, drift</td><td>Hallucination, harmful content, intellectual property, data leakage</td></tr>
+</table></div>
+<div class="note-block trap"><b>Exam trap.</b> Not every AI problem needs GenAI. Forecasting, fraud scoring and recommendations are classic ML. Pick GenAI when the output is content or the input is messy language. Lesson 1.2 adds a third answer: sometimes plain rules are enough.</div>
+
+<h2 id="data-types">Structured and unstructured data <span class="skill">1.1.3</span></h2>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Looks like</th><th>Examples</th><th>Best fit</th></tr>
+  <tr><td class="k">Structured</td><td>Rows and columns with a fixed schema</td><td>CRM records, transactions, inventory</td><td>Traditional ML</td></tr>
+  <tr><td class="k">Unstructured</td><td>Free text, PDFs, email, images, audio, video</td><td>Contracts, call recordings, product photos</td><td>GenAI, language and vision models</td></tr>
+  <tr><td class="k">Semi-structured</td><td>JSON, XML, logs</td><td>Clickstream events</td><td>Either, after some processing</td></tr>
+</table></div>
+<p>Most company data is unstructured, with common estimates around 80 to 90%. Much of the business case for GenAI is that it makes this data usable (search, summarize, extract) without large labeling projects.</p>
+<figure class="dg">
+<div class="dg-sbar"><div class="k3" style="--w:16%"><b>Structured</b>Rows and columns. Traditional ML.</div><div class="hi" style="--w:84%"><b>Unstructured: about 80 to 90%</b>Text, PDFs, email, images, audio, video. GenAI makes it usable: search, summarize, extract.</div></div>
+<figcaption><b>Most company data has no rows and columns.</b> Semi-structured data such as JSON and logs sits between the two and works with either after some processing.</figcaption>
+</figure>
+
+
+<h2 id="quality">Why data quality matters <span class="skill">1.1.4</span></h2>
+<p>A model trained on flawed data repeats the flaw at scale, automatically and confidently. Six qualities to check:</p>
+<dl class="defs">
+  <dt>Accuracy</dt><dd>The values are correct</dd>
+  <dt>Completeness</dt><dd>No large gaps</dd>
+  <dt>Consistency</dt><dd>The same thing is recorded the same way in every system</dd>
+  <dt>Timeliness</dt><dd>Recent enough to reflect how things are today</dd>
+  <dt>Relevance</dt><dd>Actually related to the decision</dd>
+  <dt class="focus">Representativeness</dt><dd>Covers every group and case the model will meet. Gaps here are where bias starts.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node warn"><b>Flawed data</b><span>Errors, gaps, a region missing</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>The model learns the flaw</b><span>It can’t tell good patterns from bad ones</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Repeated at scale</b><span>In every decision, automatically and confidently</span></div></div>
+<figcaption><b>Garbage in, garbage out, at scale.</b> A data problem needs better data, especially more representative data, not a better algorithm.</figcaption>
+</figure>
+<div class="note-block"><b>A scenario you'll see.</b> “The pilot did well, but accuracy dropped for customers in a new region.” The training data didn't represent that region. The fix is better, more representative data, not a better algorithm.</div>
+
+<h2 id="training">Training on historical data <span class="skill">1.1.5</span></h2>
+<p>The machine learning lifecycle, seen from the business side:</p>
+<figure class="dg">
+<div class="dg-ring cycle"><div class="dg-rc"><div>ML lifecycle<small>never “done”</small></div></div><div class="dg-rn" style="--a:0deg"><b>Define the problem</b>and how success is measured</div><div class="dg-rn" style="--a:60deg"><b>Collect and prepare data</b>past examples with known outcomes (labels)</div><div class="dg-rn" style="--a:120deg"><b>Train</b>on most of the data</div><div class="dg-rn" style="--a:180deg"><b>Evaluate</b>on held-back data it hasn’t seen</div><div class="dg-rn" style="--a:240deg"><b>Deploy</b>and run inference</div><div class="dg-rn hi" style="--a:300deg"><b>Monitor and retrain</b>as the world changes</div><i class="dg-ch" style="--a:30deg" aria-hidden="true"></i><i class="dg-ch" style="--a:90deg" aria-hidden="true"></i><i class="dg-ch" style="--a:150deg" aria-hidden="true"></i><i class="dg-ch" style="--a:210deg" aria-hidden="true"></i><i class="dg-ch" style="--a:270deg" aria-hidden="true"></i><i class="dg-ch" style="--a:330deg" aria-hidden="true"></i></div>
+<figcaption><b>The loop never ends.</b> A model learns from a snapshot of the past while the world keeps moving, so monitoring feeds retraining. That’s drift, covered in lesson 1.2.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th>Term</th><th>Meaning</th><th>Business example</th></tr>
+  <tr><td class="k">Supervised</td><td>Learns from labeled examples</td><td>Emails marked spam or not spam. Most business prediction works this way.</td></tr>
+  <tr><td class="k">Unsupervised</td><td>Finds patterns without labels</td><td>Customer segmentation</td></tr>
+  <tr><td class="k">Reinforcement</td><td>Learns by trial, reward and penalty</td><td>Also used to tune LLMs to human preferences (RLHF)</td></tr>
+  <tr><td class="k">Overfitting</td><td>Memorizes the training data, fails on new data</td><td>Great in the pilot, poor in production</td></tr>
+</table></div>
+<div class="note-block trap"><b>Historical data has limits.</b> A model trained on past decisions inherits past bias and assumes the future looks like the past. When the world changes (a new product, a pandemic, a new law), performance slips. That's drift, covered in lesson 1.2.</div>
+
+<h2 id="standards">Standards and shared vocabulary <span class="skill">1.1.6</span></h2>
+<p>Know what each is for. You don't need clause numbers.</p>
+<div class="table-wrap"><table>
+  <tr><th>Standard</th><th>What it is</th><th>Why it matters to you</th></tr>
+  <tr><td class="k">ISO/IEC 22989</td><td>AI concepts and terminology</td><td>Teams, vendors and regulators use the same words</td></tr>
+  <tr><td class="k">ISO/IEC 23053</td><td>A framework describing the parts of an AI system that uses ML</td><td>A shared reference for describing systems and comparing vendor proposals</td></tr>
+  <tr><td class="k">ISO/IEC 42001</td><td>The standard for an AI management system, the AI version of ISO 27001. Organizations can be certified against it.</td><td>The backbone of governance. “Auditable AI governance across the organization” points here.</td></tr>
+  <tr class="dim"><td class="k">NIST AI RMF</td><td>US voluntary risk framework: Govern, Map, Measure, Manage</td><td>Often cited with 42001</td></tr>
+  <tr class="dim"><td class="k">EU AI Act</td><td>EU law with four risk tiers: unacceptable, high, limited, minimal</td><td>Shapes risk questions in Domain 3</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>ISO/IEC 22989</b><span>Shared words: what AI terms mean</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>ISO/IEC 23053</b><span>Describes the system: the parts of an ML-based AI system</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>ISO/IEC 42001</b><span>Manages the organization: a certifiable AI management system</span></div></div>
+<figcaption><b>From words, to the system, to the whole organization.</b> NIST AI RMF (Govern, Map, Measure, Manage) is a voluntary framework often used alongside 42001.</figcaption>
+</figure>
+<div class="note-block key"><b>Memory hook.</b> 23053 describes the system. 42001 manages the organization.</div>
+
+<h2 id="course">Course notes: briefing the board on AI</h2>
+<p class="meta">Summary of the Skill Builder course “Core AI Concepts and Terminology”, rewritten in plain language</p>
+<p>The course follows a retailer with no AI in production, a competitor that has just launched an AI shopping assistant, and a board asking “what's our AI strategy?”. You have two weeks to draft the briefing. The course teaches what you need to write it without overstating anything.</p>
+
+<h3>Five words, translated</h3>
+<p>The skill is translation: when you hear a technical word, swap in its plain-language meaning before you react.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Algorithm</b><span>the recipe: how learning happens</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Training</b><span>onboarding: learn from past examples with known answers</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Model</b><span>the experienced employee that results</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Inference</b><span>that employee handling a new customer</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Prediction</b><span>the recommendation or answer they give</span></div></div><div class="dg-loop"><span>Inference happens constantly. Training recurs on a schedule (weekly, monthly) as new data arrives.</span></div>
+<figcaption><b>Inference is constant, training recurs.</b> If you can say this chain in plain words, you won’t nod along to a vendor pitch you don’t understand.</figcaption>
+</figure>
+
+<p>Nodding along has a hidden cost: you ask vendors the wrong questions and brief the board with claims you can't back up.</p>
+
+<h3>Three questions that classify any “AI” claim</h3>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Does it learn from data, or follow rules someone wrote?</div><div class="dg-dy">Rules</div><div class="dg-node"><b>Automation, not AI</b><span>A fixed returns-routing table, a loyalty tier engine</span></div></div><div class="dg-dno">Learns</div><div class="dg-dq"><div class="dg-qq">Does it classify or predict, or does it create new content?</div><div class="dg-dy">Predicts</div><div class="dg-node"><b>Classical ML</b><span>Fraud, churn, demand forecasts, ticket urgency, pricing</span></div></div><div class="dg-dno">Creates</div><div class="dg-node hi"><b>Generative AI</b><span>Product descriptions, email subject lines, image tools</span></div></div>
+<figcaption><b>Ask the questions in order.</b> A third check confirms it: if the same input always gives the same output, it’s rules. If the output reflects learned patterns, it’s ML.</figcaption>
+</figure>
+
+<p>Getting the label wrong is expensive: the board expects GenAI and feels let down by a fraud model, a vendor charges AI prices for a rules engine, or the team builds GenAI data infrastructure for a classical ML problem.</p>
+
+<h3>Match the data to the question</h3>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class=""><b>Structured</b>Point-of-sale, loyalty, inventory, orders</div><div class=""><b>Semi-structured</b>Tickets with fields plus free text, catalog entries, email campaigns</div><div class="pick"><b>Unstructured</b>Reviews, call recordings, photos, social posts, CCTV</div></div><div class="dg-axis"><span>Easy to use, already used</span><span>Richest, usually unused</span></div>
+<figcaption><b>Most new company data is unstructured and growing fastest.</b> Early AI projects target structured data because it’s easier, so the richest data often sits untouched.</figcaption>
+</figure>
+
+<p>The question decides the data type. Spotting new kinds of complaints needs unstructured data (call transcripts, reviews). A demand forecast needs structured sales and inventory history; social buzz would just add noise. 50,000 call recordings are unstructured and need processing, such as transcription, before any model can use them.</p>
+
+<h3>Five data defects and what they do to AI</h3>
+<div class="table-wrap"><table>
+  <tr><th>Defect</th><th>What the model does with it</th></tr>
+  <tr><td class="k">Incomplete</td><td>15% of products missing a category label: the model can't learn or recommend those, and it's confidently wrong about them</td></tr>
+  <tr><td class="k">Outdated</td><td>Pandemic-era buying patterns keep shaping predictions long after behavior returned to normal</td></tr>
+  <tr><td class="k">Inconsistent formats</td><td>Euros and dollars mixed in one column: values read 10 to 20% off and the picture fragments</td></tr>
+  <tr><td class="k">Biased sample</td><td>Confident about well-represented customers, unreliable about the rest (for example one-time buyers)</td></tr>
+  <tr><td class="k">Duplicates</td><td>One customer stored three times counts three times as much</td></tr>
+</table></div>
+<div class="note-block key"><b>Data quality is a leadership problem.</b> Defects come from old business decisions: migrations without reconciliation, optional fields, skipped validation. When a pilot that worked on clean test data fails on production data, teams reach for more data scientists, a bigger model or a new vendor. Ask upstream questions instead: where did this data come from, what was reconciled, and who set the schema?</div>
+
+<h3>Choosing training data</h3>
+<p>Keep data that passes four tests: <b>relevance</b>, <b>recency</b>, <b>completeness</b> and <b>representativeness</b>. Leave out two kinds of trap:</p>
+<dl class="defs">
+  <dt>Leakage</dt><dd>A churn dataset that includes the cancellation event itself. The model looks perfect in testing and is useless in practice, because it's reading the answer.</dd>
+  <dt>Unrepresentative periods and retired sources</dt><dd>Pandemic-era demand, or tickets from a retired platform that tracked features you no longer collect. Often the right call is “use only the most recent two years”.</dd>
+</dl>
+<p>Choices made in week one show up as problems in months 6 to 18.</p>
+
+<h3>Standards: aligned or certified?</h3>
+<figure class="dg">
+<div class="dg-vs"><div class="dg-node"><b>Aligned with a standard</b><span>The vendor says so itself. Not a red flag, but self-declared.</span></div><i>vs</i><div class="dg-node hi"><b>Certified to a standard</b><span>An independent auditor checked it. Only possible for ISO/IEC 42001.</span></div></div>
+<figcaption><b>Treat a standards claim as a reason to ask, not as noise or a guarantee.</b> Ask which clauses or controls, whether it was independently audited or self-assessed, and where the mapping is documented.</figcaption>
+</figure>
+
+<p>ISO/IEC 23053 is the dictionary: a shared way to describe AI systems. ISO/IEC 42001 is the management system an organization runs to govern AI, and the one you can be certified against.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/1.1.html">1.1 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="../exam-guide.html"><small>Back</small>Exam guide checklist</a>
+  <a class="next" href="../quizzes/1.1.html"><small>Next</small>1.1 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

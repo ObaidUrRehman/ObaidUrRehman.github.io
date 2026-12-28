@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2 Choosing AI solution types · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="1.2">
+<main><div class="content">
+
+<p class="meta">Lesson 1.2 · Domain 1 · about 45 minutes</p>
+<h1>Choosing the right kind of AI solution</h1>
+<p class="lede">Decide when plain rules are enough, when AI earns its cost, when an agent fits, and what it takes to keep AI working after launch.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/1.2.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l1.2">Flashcards for 1.2</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder plan</a>
+</div>
+<p class="small muted">The matching Skill Builder course covers task 1.2. Take it after this page and use it to fill gaps.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#rules">Rules or AI</a><a href="#options">Solution options</a><a href="#agents">AI agents</a>
+  <a href="#monitor">Monitoring and drift</a><a href="#shadow">Shadow AI</a><a href="#course">Course notes: evaluating an agent pitch</a><a href="../quizzes/1.2.html">Quiz</a>
+</nav>
+
+<h2 id="rules">Rules or AI? <span class="skill">1.2.1</span></h2>
+<p>Rule-based automation follows if-then logic a person wrote. It is cheap, fast, predictable and easy to audit. AI learns patterns from data, so it can cope with messy inputs and situations nobody wrote a rule for, but its answers are probabilities and can be wrong.</p>
+<div class="table-wrap"><table>
+  <tr><th>Question to ask</th><th>Points to rules</th><th>Points to AI</th></tr>
+  <tr><td class="k">Can a person write every rule?</td><td>Yes, and the list is short</td><td>No, there are too many cases or they're fuzzy</td></tr>
+  <tr><td class="k">How often do the rules change?</td><td>Rarely</td><td>Often, or the patterns shift by themselves</td></tr>
+  <tr><td class="k">What does the input look like?</td><td>Structured fields and clear values</td><td>Text, images, audio, free-form documents</td></tr>
+  <tr><td class="k">Must the result be identical every time?</td><td>Yes, and fully explainable</td><td>A best estimate is acceptable, with review where it matters</td></tr>
+  <tr><td class="k">Is there enough good data?</td><td>Not needed</td><td>Yes, or a pre-trained model already covers it</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Can a person write every rule, and do the rules rarely change?</div><div class="dg-dy">Yes</div><div class="dg-node hi"><b>Rule-based automation</b><span>Cheap, fast, predictable, easy to audit</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Must every result be identical and fully explainable?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Rules, with AI only for judgment calls</b><span>Rules hold the hard limits</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Is there no usable data, and no pre-trained model that covers the task?</div><div class="dg-dy">Yes</div><div class="dg-node warn"><b>Not ready for AI</b><span>Get the data first</span></div></div><div class="dg-dno">No</div><div class="dg-node hi"><b>AI fits</b><span>ML for predictions and scores. GenAI for language, images and content.</span></div></div>
+<figcaption><b>Ask in this order.</b> The most advanced option is often the wrong answer when clear, stable rules would do.</figcaption>
+</figure>
+<div class="note-block"><b>Examples.</b> “Refund any order under $20 that arrived late” is a rule. “Decide whether this complaint email is angry and route it to the right team” needs AI. “Approve expense claims under the policy limit” is a rule. “Spot unusual expense patterns that suggest fraud” is ML.</div>
+<div class="note-block trap"><b>Exam trap.</b> The most advanced option is often wrong. If a scenario describes stable, clear rules and a need for exact, auditable results, the right answer is rule-based automation, even when AI is offered. Many real systems combine both: rules for hard limits, AI for judgment.</div>
+
+<h2 id="options">The solution options, cheapest effort first</h2>
+<p>Once you know AI is needed, choose how much you build yourself. Less building means faster value and fewer skills needed, but less control.</p>
+<div class="table-wrap"><table>
+  <tr><th>Option</th><th>What it is</th><th>Choose it when</th></tr>
+  <tr><td class="k">AI inside an app</td><td>AI features already built into software you use, such as Amazon Q in the AWS console or Amazon Quick Suite</td><td>The need is general productivity and you want results this week</td></tr>
+  <tr><td class="k">Pre-built AI service</td><td>A managed API for one task: Amazon Rekognition (images), Transcribe (speech), Comprehend (text), Textract (documents), Translate, Polly</td><td>The task is common and you have no ML team</td></tr>
+  <tr><td class="k">Foundation model</td><td>A general model you call and adapt with prompts, RAG or fine-tuning, usually through Amazon Bedrock</td><td>You need language or content generation shaped to your data</td></tr>
+  <tr><td class="k">Custom ML model</td><td>A model your team trains on your own data in Amazon SageMaker AI</td><td>The problem is specific to you, you have the data and the skills, and it gives you an edge</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-bars"><div class="dg-bar"><b>AI inside an app<small>Amazon Q, Quick Suite</small></b><div class="dg-track"><div class="dg-fill " style="--w:10%"></div></div><em>Days</em></div><div class="dg-bar"><b>Pre-built AI service<small>Rekognition, Transcribe, Textract…</small></b><div class="dg-track"><div class="dg-fill " style="--w:32%"></div></div><em>Weeks</em></div><div class="dg-bar"><b>Foundation model<small>Bedrock with prompts, RAG, fine-tuning</small></b><div class="dg-track"><div class="dg-fill " style="--w:60%"></div></div><em>Weeks to months</em></div><div class="dg-bar"><b>Custom ML model<small>Trained by your team in SageMaker AI</small></b><div class="dg-track"><div class="dg-fill hi" style="--w:100%"></div></div><em>Months</em></div></div>
+<figcaption><b>Bar length = how much you build yourself.</b> Further down means more control and more chance to stand out, but it’s slower, costlier and needs more skills. Pick the shortest bar that meets the need.</figcaption>
+</figure>
+<p>Lesson 1.3 covers how to adapt a foundation model. Domain 2 covers the build, buy or partner decision in money terms.</p>
+
+<h2 id="agents">AI agents <span class="skill">1.2.2</span></h2>
+<p>An assistant answers when you ask. An agent is given a goal and works out the steps itself: it plans, calls tools, checks results and keeps going until the task is done or it needs a person.</p>
+<figure class="dg">
+<div class="dg-ring cycle"><div class="dg-rc"><div>Goal<small>set by a person</small></div></div><div class="dg-rn" style="--a:0deg"><b>Plan</b>work out the next steps</div><div class="dg-rn" style="--a:90deg"><b>Act</b>call a tool: look up, update, send</div><div class="dg-rn" style="--a:180deg"><b>Check</b>did it work? what changed?</div><div class="dg-rn" style="--a:270deg"><b>Remember</b>keep track of progress</div><i class="dg-ch" style="--a:45deg" aria-hidden="true"></i><i class="dg-ch" style="--a:135deg" aria-hidden="true"></i><i class="dg-ch" style="--a:225deg" aria-hidden="true"></i><i class="dg-ch" style="--a:315deg" aria-hidden="true"></i></div>
+<figcaption><b>An agent loops until the goal is met.</b> It leaves the loop when the task is done, or hands over to a person when it is stuck or reaches a step that needs approval.</figcaption>
+</figure>
+
+<dl class="defs">
+  <dt>Autonomy</dt><dd>How much the agent decides and does before a human approves. More autonomy needs tighter limits and checkpoints.</dd>
+  <dt>Tool use</dt><dd>Calling outside systems: look up an order, query a database, search the web, send an email, update a ticket.</dd>
+  <dt>Memory</dt><dd>Keeping track of what happened earlier in the task, or across sessions.</dd>
+  <dt>Agent-to-agent communication</dt><dd>Agents handing work and results to each other. Open protocols such as A2A (Agent2Agent) let agents from different vendors talk. MCP (Model Context Protocol) connects agents to tools and data.</dd>
+  <dt class="focus">Orchestration</dt><dd>Coordinating several agents or steps in the right order, often with a supervisor agent that splits the goal and assigns parts to specialist agents.</dd>
+</dl>
+<div class="table-wrap"><table>
+  <tr><th>Need</th><th>Best fit</th><th>Why</th></tr>
+  <tr><td class="k">Answer staff questions from the policy handbook</td><td>GenAI assistant with RAG</td><td>One step, no actions taken</td></tr>
+  <tr><td class="k">Read a claim, check the policy, request missing documents, schedule an assessor</td><td>Agent</td><td>Several steps across systems with decisions along the way</td></tr>
+  <tr><td class="k">Research, draft, legal review and publish a report, each handled separately</td><td>Multi-agent with orchestration</td><td>Specialist agents coordinated by a supervisor</td></tr>
+  <tr><td class="k">Move invoices from email into the finance system in the same way each time</td><td>Rules or workflow automation</td><td>Fixed, repeatable steps need no judgment</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-org"><div class="dg-node hi"><b>Supervisor agent</b><span>Splits the goal and assigns the parts</span></div><div class="dg-kids" style="--n:4"><div><div class="dg-node"><b>Research agent</b></div></div><div><div class="dg-node"><b>Drafting agent</b></div></div><div><div class="dg-node"><b>Legal review agent</b></div></div><div><div class="dg-node"><b>Publishing agent</b></div></div></div><div class="dg-strip">Tools and data through MCP: search, CRM, document store, email · Agents from other vendors through A2A</div></div>
+<figcaption><b>Multi-agent orchestration.</b> A supervisor coordinates specialist agents in the right order. Use it only when the work really has separate specialist steps; one step with no actions needs only an assistant.</figcaption>
+</figure>
+<p>On AWS, Amazon Bedrock AgentCore and Bedrock Agents help build and run agents with tool access, memory, identity and monitoring. You won't need setup details, only when an agent is the right choice and what controls it needs.</p>
+<div class="note-block trap"><b>Agent risk.</b> An agent that can act can also act wrongly at speed. Give it the least access it needs, require human approval for costly or irreversible steps (payments, deletions, customer messages), log everything, and watch for prompt injection hidden in content it reads.</div>
+
+<h2 id="monitor">Monitoring, drift and updates <span class="skill">1.2.3</span></h2>
+<p>A model learns from a snapshot of the past. The world keeps moving, so performance slips over time unless someone watches it and acts. That's why an AI project has no “done” date.</p>
+<dl class="defs">
+  <dt>Data drift</dt><dd>Incoming data stops looking like the training data: new products, new customer groups, a new channel.</dd>
+  <dt>Concept drift</dt><dd>The relationship itself changes. Fraudsters change tactics, so yesterday's fraud signals stop working.</dd>
+  <dt>Model or provider updates</dt><dd>A foundation model version is retired or changed, and prompts that worked may behave differently.</dd>
+  <dt>Usage and cost</dt><dd>More users means more inference cost and new kinds of questions.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-svg"><svg viewBox="0 0 640 270" role="img" aria-label="Accuracy holds for two years, slips after inputs change, crosses the alert threshold, and recovers after retraining">
+<path class="ax" d="M60 20 V230 H625"/>
+<text x="24" y="125" transform="rotate(-90 24 125)" text-anchor="middle" class="t-s">Model accuracy</text>
+<text x="625" y="252" text-anchor="end" class="t-s">Time</text>
+<line class="sep" x1="250" y1="28" x2="250" y2="230"/>
+<text x="258" y="40" class="t-s">Company starts selling online: inputs change</text>
+<line class="thr" x1="60" y1="150" x2="625" y2="150"/>
+<text x="70" y="172" class="t-a">Alert threshold</text>
+<path class="ln" d="M60 70 L250 72 C300 75 340 110 400 158 L428 176 L448 84 L625 80"/>
+<text x="74" y="60" class="t-b">Accurate for two years</text>
+<text x="346" y="96" class="t-s">Accuracy slips</text>
+<circle class="dot-a" cx="390.1" cy="150" r="6"/>
+<text x="378.1" y="200" text-anchor="end" class="t-a">Alert fires</text>
+<text x="458" y="70" class="t-b">Retrained on recent data</text>
+</svg></div>
+<figcaption><b>Drift is gradual, so you need an alarm.</b> Set a threshold against the baseline, alert on it, and decide in advance who retrains or rolls back.</figcaption>
+</figure>
+<p>What to monitor: accuracy or quality against a baseline, input data quality, bias across groups, latency, cost, and user feedback. Set thresholds, alert on them, and decide in advance who retrains or rolls back. Amazon SageMaker Model Monitor and Amazon Bedrock model evaluation are AWS tools for this.</p>
+<div class="note-block"><b>A scenario you'll see.</b> “A demand model was accurate for two years, then forecasts got worse after the company entered online sales.” That's drift from a change in the data. The answer is monitoring with alerts and retraining on recent data, not replacing the whole system.</div>
+
+<h2 id="shadow">Shadow AI and tool classification <span class="skill">1.2.4</span></h2>
+<p>Shadow AI is staff using AI tools the company hasn't approved, often by pasting in customer data, code or contracts. The risks are data leaks, breaking privacy law, losing intellectual property, and decisions nobody can audit.</p>
+<p>Banning everything rarely works: people move to personal devices. The better answer is to classify tools and publish the list:</p>
+<div class="table-wrap"><table>
+  <tr><th>Category</th><th>Meaning</th><th>Example rule</th></tr>
+  <tr><td class="k">Approved</td><td>Reviewed for security, privacy and terms. Use it within the guidelines.</td><td>The company's Bedrock-based assistant, for any internal data</td></tr>
+  <tr><td class="k">Under evaluation</td><td>Being reviewed. Limited pilot use only, or public data only.</td><td>A new coding assistant with a pilot group</td></tr>
+  <tr><td class="k">Blocked</td><td>Failed review or too risky. Not allowed.</td><td>Free consumer chatbots that may train on what you type</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class="s2"><b>Approved</b>Reviewed for security, privacy and terms. Use it within the guidelines.</div><div class="s3"><b>Under evaluation</b>Pilot group only, or public data only.</div><div class="s5"><b>Blocked</b>Not allowed. Enforced with network blocks and data loss prevention.</div></div><div class="dg-axis"><span>More freedom</span><span>More restriction</span></div>
+<figcaption><b>Classify and publish; don’t ban.</b> A blanket ban pushes staff onto personal devices. A good approved option removes the reason for workarounds.</figcaption>
+</figure>
+<div class="note-block key"><b>What makes it work.</b> A simple request process for new tools, a fast review, a good approved option so people don't need workarounds, training on what data may go where, and technical controls (network blocks, data loss prevention) for the blocked list.</div>
+
+<h2 id="course">Course notes: evaluating an agent pitch</h2>
+<p class="meta">Summary of the Skill Builder course “AI Solution Types and Enterprise Considerations”, rewritten in plain language</p>
+<p>Same retailer, three problems at once: a vendor is pitching an “AI agent platform” for customer service, the marketing pilot's results are fading, and the security team has found staff pasting customer data into personal AI accounts. You run customer experience operations and have to recommend what to do.</p>
+
+<h3>Does this task need AI at all?</h3>
+<p>Today's ticket router is plain rules: 60% of tickets go to the right team, 30% need manual review, 10% go to the wrong place. The vendor promises to “transform 100%”. Score the task on four characteristics first:</p>
+<div class="table-wrap"><table class="dg-dots"><tr><th></th><th>Points to rules</th><th>Points to AI</th></tr><tr><td>Predictability: same input, same right answer?</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Data complexity: a few structured fields, or free text, images, audio?</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Decision variability: does the answer depend on context and history?</td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Cost of error: rules fail visibly, AI can fail silently</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr></table></div>
+<p class="muted">Dots show which way each answer tends to push. Order status lookups and loyalty tiers lean to rules; reading the tone of a complaint or optimizing prices lean to AI.</p>
+<div class="note-block key"><b>If three of the four point to rules, AI adds cost without adding value.</b> A working rules system is an asset. One company replaced a working rules-based pricing engine with AI, underperformed for six months and rolled back.</div>
+<p>Three questions to put to any vendor:</p>
+<ol class="steps">
+  <li><span><b>Which part is actually AI?</b> The honest answer is often “mostly rules, with a small model in one step”.</span></li>
+  <li><span><b>What does the AI part learn from?</b> “Proprietary algorithms” and “industry data” are dodges.</span></li>
+  <li><span><b>How does it compare with a well-designed rules system on the same task?</b> Vendors rarely volunteer this.</span></li>
+</ol>
+
+<h3>What makes something an agent</h3>
+<figure class="dg">
+<div class="dg-ring cycle"><div class="dg-rc"><div>AI agent<small>model + tools + multi-step plan</small></div></div><div class="dg-rn" style="--a:0deg"><b>Perceive</b>reads the situation and results</div><div class="dg-rn" style="--a:120deg"><b>Reason</b>plans the next step</div><div class="dg-rn hi" style="--a:240deg"><b>Act</b>calls a tool or system</div><i class="dg-ch" style="--a:60deg" aria-hidden="true"></i><i class="dg-ch" style="--a:180deg" aria-hidden="true"></i><i class="dg-ch" style="--a:300deg" aria-hidden="true"></i></div>
+<figcaption><b>GenAI generates content. Agents act.</b> The loop repeats: an agent looks at what its last action produced before deciding the next one.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+  <tr><th>Capability</th><th>What it tells you</th></tr>
+  <tr><td class="k">Autonomy</td><td>It chooses its own next step. This separates an agent from a GenAI tool, and it's why agents need review points and audit trails.</td></tr>
+  <tr><td class="k">Tool use</td><td>It acts in real systems (CRM, inventory, payments). This separates an agent from a predictive model.</td></tr>
+  <tr><td class="k">Agent-to-agent communication</td><td>Agents pass work and context to each other.</td></tr>
+  <tr><td class="k">Orchestration</td><td>How several agents are wired together.</td></tr>
+</table></div>
+<p>The first two answer “is it an agent?”; the last two describe multi-agent systems. An agent fits when the work takes several steps that depend on each other, touches external systems, and has more than one acceptable resolution. A customer complaining about a missing order is the textbook case. Teams that built agents where GenAI plus RAG would have done the job ran over budget within six months.</p>
+
+<h3>Multi-agent patterns, and where they break</h3>
+<figure class="dg">
+<div class="dg-lane">Sequential handoff: an assembly line in fixed order</div><div class="dg-flow"><div class="dg-node"><b>Verify identity</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Set up account</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Send welcome</b></div></div><div class="dg-lane">Parallel: agents work on parts at once</div><div class="dg-flow"><div class="dg-node"><b>Split the request</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Three agents work at the same time</b></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Combine the results</b></div></div><div class="dg-lane">Supervisor and workers: the vendor’s pattern</div><div class="dg-flow"><div class="dg-node hi"><b>Supervisor</b><span>reads the request and routes it</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Specialist</b><span>billing, returns or escalation</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Reply or action</b></div></div>
+<figcaption><b>Errors compound at the handoffs.</b> If the first agent misreads the request, every agent after it works confidently on the wrong problem.</figcaption>
+</figure>
+
+<p>Before signing, ask: what happens when the supervisor misclassifies? (A wrong reply is bad; a wrong automatic refund is worse.) How are agent failures handled? How are decisions audited? What is the recovery path? “The AI is very accurate” is not a recovery path.</p>
+
+<h3>Three kinds of drift</h3>
+<p>The marketing pilot's open rates were strong for two weeks, then fell 10 points by week 4 with nothing changed. Models degrade silently: they keep producing plausible output, and only the metrics show it.</p>
+<dl class="defs">
+  <dt>Data drift</dt><dd>The inputs change: a price change, a competitor launch, a new season.</dd>
+  <dt>Concept drift</dt><dd>The link between input and right answer changes. A fraud model trained before the pandemic misses new fraud patterns in data that looks the same.</dd>
+  <dt>Performance drift</dt><dd>Measured results decline while inputs and model look stable. Often the first visible sign of the other two.</dd>
+</dl>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Track outcomes</b><span>daily or weekly business metrics</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Compare inputs</b><span>against what the model was trained on</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Set thresholds now</b><span>“falls X% in Y weeks, someone looks”</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Plan the response now</b><span>retrain, roll back, pause, or page someone</span></div></div>
+<figcaption><b>Monitoring is a leadership decision made before launch.</b> Skip it and customers or competitors notice first. One recommender was good in week 1 and worse than the old baseline within a quarter.</figcaption>
+</figure>
+
+
+<h3>Classifying shadow AI tools</h3>
+<p>Shadow AI follows a pattern: two people try a tool, it saves time, it spreads, and policy hasn't caught up. Free tools aren't free: the vendor may keep the data or train on it, there's no audit trail, and access can't be revoked when someone leaves.</p>
+<div class="table-wrap"><table>
+  <tr><th>Category</th><th>Means</th><th>Actions</th></tr>
+  <tr><td class="k">Approved</td><td>Passed security, privacy and vendor checks for the reviewed use cases. Not permanent.</td><td>Training, usage guidelines, single sign-on, usage monitoring, periodic re-review</td></tr>
+  <tr><td class="k">Under evaluation</td><td>Controlled pilot only, with scope, data limits and a deadline. Nine months “under evaluation” is limbo.</td><td>Sandboxed pilot, named owner, data restrictions, timeline, feedback</td></tr>
+  <tr><td class="k">Blocked</td><td>Failed review or unacceptable risk, with a documented reason</td><td>Technical enforcement, explain why, offer approved alternatives, a response plan</td></tr>
+</table></div>
+<p>A working framework has five parts: <b>clear criteria</b> (two reviewers reach the same call), <b>named owners</b> for reviews, a <b>communication plan</b> through channels people actually read, a <b>response plan</b> for blocked-tool use, and a <b>re-review cadence</b>, because classifications expire.</p>
+<div class="note-block trap"><b>Bans without alternatives don't work.</b> They push use further underground. Communication does more than enforcement. Enforcement without consequences is theater; consequences without a way to escalate is over-correction.</div>
+<p>The course ends by approving the agent vendor <b>with conditions</b>: scope it to multi-issue complaints, keep rules for order status and policy questions, run it alongside the existing router, measure it against the rules baseline, and require a recovery path for misclassified tickets.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/1.2.html">1.2 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="1.1-core-ai-concepts.html"><small>Back</small>1.1 Core AI concepts</a>
+  <a class="next" href="../quizzes/1.2.html"><small>Next</small>1.2 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

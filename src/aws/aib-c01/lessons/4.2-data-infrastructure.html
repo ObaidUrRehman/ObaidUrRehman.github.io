@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 Data and infrastructure · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261228120309">
+</head>
+<body data-root="../" data-page="4.2">
+<main><div class="content">
+
+<p class="meta">Lesson 4.2 · Domain 4 · about 50 minutes</p>
+<h1>Data and infrastructure foundations</h1>
+<p class="lede">Test claims like “the data is clean” and “we’re ready”, put data ownership and sharing in the right order, and know which infrastructure questions to ask.</p>
+<div class="actions-row">
+  <a class="btn" href="../quizzes/4.2.html">Test yourself first</a>
+  <a class="btn ghost" href="../flashcards.html?deck=l4.2">Flashcards for 4.2</a>
+  <a class="btn ghost" href="https://skillbuilder.aws/learning-plan/TSP9R1XQ6P/aws-ai-business-strategist-learning-plan/BDE88AHVZN" target="_blank" rel="noopener">Skill Builder course · 1h</a>
+</div>
+<p class="small muted">The matching course is “Establish Data and Infrastructure Foundations for AI”. You won’t be asked to build anything. You’ll be asked which gap is real and what should come first.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#readiness">Data readiness</a><a href="#strategy">Data strategy</a><a href="#infrastructure">Infrastructure</a><a href="#course">Course notes: “clean” and “ready”</a><a href="../quizzes/4.2.html">Quiz</a>
+</nav>
+
+<h2 id="readiness">Is the data ready? Quality, access and silos <span class="skill">4.2.1</span></h2>
+<p>Most stalled AI projects stall on data, not on the model. The usual trap is that the data team says “the data is clean” and is telling the truth, but only about each system on its own. AI needs an answer that covers all of them together.</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Quality</b><span>Inside one system: complete, accurate, timely, consistent?</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Accessibility</b><span>Can the AI reach it within access and residency rules, and trace it to its source?</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node hi"><b>Integration</b><span>Are the systems joined by shared keys and formats, with no manual matching?</span></div></div>
+<figcaption><b>Clean isn’t the same as ready.</b> Quality is what teams usually measure. Integration is the silent killer. AI needs all three at once.</figcaption>
+</figure>
+<dl class="defs">
+  <dt>Data silo</dt><dd>Data held in one team’s system that others can’t find, reach or combine. Every silo can be spotless and the organization still unready.</dd>
+  <dt>Data lineage</dt><dd>Being able to trace a figure back to where it came from. Without it you can’t debug a wrong answer or satisfy an auditor.</dd>
+  <dt>Data residency</dt><dd>Rules that keep some data inside a country or region. If the AI can’t legally reach the data, it’s not accessible.</dd>
+  <dt>Latency</dt><dd>How long data takes to get from source to model. Fraud detection and dynamic pricing fail on late data; a weekly report doesn’t care.</dd>
+</dl>
+<div class="note-block key"><b>A working definition.</b> Data is ready when the AI can use it without manual matching, without breaking access or residency rules, and without rebuilding the input every time it runs.</div>
+<h3>Five questions to ask when someone says “we’re ready”</h3>
+<div class="table-wrap"><table>
+  <tr><th>Question</th><th>What a bad answer reveals</th></tr>
+  <tr><td class="k wrap">Can the AI query everything it needs in one place?</td><td>An integration gap. Fix this before polishing quality.</td></tr>
+  <tr><td class="k wrap">Do residency rules limit where it can run?</td><td>An access limit, often missed when the pilot ran in one country</td></tr>
+  <tr><td class="k wrap">What manual work happens before the model sees the data?</td><td>Hand-matching that won’t survive at scale</td></tr>
+  <tr><td class="k wrap">How fresh must the data be, and is the pipeline that fast?</td><td>A timing gap: real-time need, overnight feed</td></tr>
+  <tr><td class="k wrap">Can we trace any output back to its source?</td><td>A lineage gap: no way to debug, no defense in an audit</td></tr>
+</table></div>
+
+<h2 id="strategy">Data strategy: ownership, governance, sharing <span class="skill">4.2.2</span></h2>
+<p>Two teams both say the customer data is theirs, and neither will release it. That isn’t a technical problem, and building an integration won’t solve it. A data strategy puts three things in place, in this order:</p>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node hi"><b>1. Ownership</b><span>One named person per dataset, accountable for quality, access and consequences</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>2. Governance</b><span>Who decides what is shared, on what conditions, with what oversight</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>3. Sharing framework</b><span>Policies, access controls and data contracts, so requests stop being one-off negotiations</span></div></div>
+<figcaption><b>Owner first, then rules, then sharing.</b> A sharing policy with no owner behind it has nobody to enforce it.</figcaption>
+</figure>
+<div class="note-block key"><b>The ownership test.</b> Ask “who do I go to when an AI project needs this data?” If two people answer, the answer is no one. Owning data means being accountable for it, not having created the records.</div>
+<figure class="dg">
+<div class="dg-scale" style="--n:3"><div class=""><b>Too tight</b>approvals never arrive, so staff use personal tools instead</div><div class="pick"><b>Working middle</b>data moves quickly inside limits that legal and security agreed up front</div><div class=""><b>Too open</b>sensitive data spreads, with compliance and trust risk</div></div><div class="dg-axis"><span>Control</span><span>Speed</span></div>
+<figcaption><b>Both extremes fail.</b> Agree the limits in advance, and add friction only for the cases that need it.</figcaption>
+</figure>
+<p>Resolve ownership <b>before</b> the AI project starts. In one case from the course, a project waited six weeks for a vice president to settle who owned a dataset. By then it had lost its champion and its budget.</p>
+<dl class="defs">
+  <dt>Data governance</dt><dd>The rules and roles for ownership, quality, access, privacy and lifecycle</dd>
+  <dt>Data contract</dt><dd>An agreement between the team that produces data and the team that uses it: format, quality, freshness, notice of changes</dd>
+  <dt>Data as a product</dt><dd>Treating a dataset like a product, with an owner, documentation and users to serve, so that others can find and trust it</dd>
+</dl>
+
+<h2 id="infrastructure">Technology and infrastructure requirements <span class="skill">4.2.3</span></h2>
+<p>You don’t configure infrastructure on this exam. You ask the question whose answer shows whether “ready” is true. There are three pillars:</p>
+<div class="table-wrap"><table>
+  <tr><th>Pillar</th><th>Question to ask</th><th>How it fails</th></tr>
+  <tr><td class="k">Compute</td><td>Can it handle production volume, not just the pilot?</td><td>A system sized for hundreds of records slows badly at hundreds of thousands</td></tr>
+  <tr><td class="k">Data pipeline</td><td>Is it built for live, messy, high-volume data, or only the tidy pilot set?</td><td>It can’t keep up, so the model quietly predicts from old data</td></tr>
+  <tr><td class="k">Security posture</td><td>Does it cover this AI workload, including residency in every region?</td><td>Production brings in rules nobody checked during the internal pilot</td></tr>
+</table></div>
+<figure class="dg">
+<div class="dg-flow"><div class="dg-node"><b>Pilot volume</b><span>pipeline keeps up</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>Production volume</b><span>jobs start to queue</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Stale data</b><span>yesterday’s figures, in a valid format</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node warn"><b>Wrong predictions</b><span>that look perfectly normal</span></div><div class="dg-arr" aria-hidden="true"></div><div class="dg-node"><b>A customer notices first</b></div></div>
+<figcaption><b>A slow pipeline is harder to spot than a broken one.</b> Nothing errors. A load test at production volume finds it before launch, at a fraction of the cost of fixing it afterwards.</figcaption>
+</figure>
+<p>Three follow-up questions catch most over-claims:</p>
+<ol class="steps">
+  <li><span><b>Can the pipeline take ten times the pilot volume with nobody stepping in?</b></span></li>
+  <li><span><b>Who will run this in production, and have they ever run an AI system?</b> A team that has never handled drift or retraining is a common blind spot.</span></li>
+  <li><span><b>What happens when it fails, and who can order a rollback?</b> Name that person before launch.</span></li>
+</ol>
+<h3>Managed or custom?</h3>
+<figure class="dg">
+<div class="dg-dec"><div class="dg-dq"><div class="dg-qq">Does an existing AI product already do the job?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Use it</b><span>For example Amazon Quick for business assistants and BI</span></div></div><div class="dg-dno">No</div><div class="dg-dq"><div class="dg-qq">Will a ready-made foundation model work, with your data added?</div><div class="dg-dy">Yes</div><div class="dg-node"><b>Amazon Bedrock</b><span>Managed models, Knowledge Bases and Guardrails; no infrastructure to run</span></div></div><div class="dg-dno">No</div><div class="dg-node hi"><b>Amazon SageMaker AI</b><span>Build, train and deploy your own models; needs data science skills</span></div></div>
+<figcaption><b>Take the most managed option that meets the need.</b> Small team, little ML experience and pressure on time all point to managed services.</figcaption>
+</figure>
+<p>Under the <b>shared responsibility model</b>, AWS secures the cloud itself, and you stay responsible for your data, who has access to it and how you use the AI. The more managed the service, the more AWS takes on, but your data is always your responsibility.</p>
+
+<h2 id="course">Course notes: testing “clean” and “ready”</h2>
+<p class="meta">Summary of the Skill Builder course “Establish Data and Infrastructure Foundations for AI”, rewritten in plain language</p>
+<p>The same manufacturer wants a demand forecast. It needs sales, inventory and customer data. The CIO tells the board the data is clean and the infrastructure is ready, and the CFO won’t release money until someone checks.</p>
+<div class="table-wrap"><table class="dg-dots"><tr><th></th><th>Quality</th><th>Access</th><th>Integration</th></tr><tr><td>Sales platform</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Inventory system</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Customer system (two plants under residency rules)</td><td><span class="dg-lv" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dg-lv" aria-label="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr></table></div><p class="muted">More dots means stronger. Every system is clean, and none share a customer key, so staff match records by hand in spreadsheets each month.</p>
+<p>The assessment ends with three findings:</p>
+<ol class="steps">
+  <li><span><b>Integration is the blocker</b>, not quality. Three more months of data cleaning would leave the real gap untouched. The residency limits are real, but the first rollout can stay in regions that comply.</span></li>
+  <li><span><b>Ownership must be settled first.</b> Marketing and customer service both claim the customer data. Name an owner, define the access rules, then set up sharing.</span></li>
+  <li><span><b>The pipeline hasn’t been tested at production volume.</b> The enterprise architect knew this; the board had only heard “ready”. Run the load test before going beyond one region.</span></li>
+</ol>
+<div class="note-block"><b>How to raise it.</b> Don’t attack the CIO’s claim. Ask the question that shows what it leaves out. “Clean”, “migrated” and “passed last year’s audit” can all be true and still not answer whether this AI can run in production.</div>
+<p>The company approves a 60-day data foundation sprint. The forecasting project starts in 90 days instead of 30, on foundations that can carry it.</p>
+
+<div class="note-block key"><b>Ready to check yourself?</b> The <a href="../quizzes/4.2.html">4.2 quiz</a> has seven questions, and each answer is explained.</div>
+
+<div class="pager">
+  <a href="4.1-readiness-maturity.html"><small>Back</small>4.1 Readiness and maturity</a>
+  <a class="next" href="../quizzes/4.2.html"><small>Next</small>4.2 quiz</a>
+</div>
+</div></main>
+<script src="../assets/icons.js?v=20261228120309"></script>
+<script src="../assets/app.js?v=20261228120309"></script>
+<script src="../assets/focus.js?v=20261228120309"></script>
+<script src="../assets/diagrams.js?v=20261228120309"></script>
+</body>
+</html>

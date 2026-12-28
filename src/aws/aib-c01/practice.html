@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice log · AIB-C01 exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261228120309">
+</head>
+<body data-root="" data-page="practice">
+<main><div class="content">
+<h1>Practice log</h1>
+<p class="lede">Log each practice set or mock exam with its score. Aim for 80% or better on practice sets, consistently, before you book.</p>
+<div class="panel">
+<form id="log-form" class="log-form">
+  <label class="field-label">Date<input class="field" name="date" type="date" required></label>
+  <label class="field-label">Practice set<input class="field" name="set" placeholder="Skill Builder official set" required></label>
+  <label class="field-label">Score<input class="field" name="score" placeholder="16/20" required></label>
+  <label class="field-label wide">Weak areas<input class="field" name="weak" placeholder="ROI frameworks, risk tiers"></label>
+  <button class="btn" type="submit">Add entry</button>
+</form>
+</div>
+<p class="small muted">The 700 pass mark is a scaled score, not 70% of questions right. Lesson quiz scores appear on the overview instead of here.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th style="width:120px">Date</th><th>Set</th><th style="width:90px">Score</th><th>Weak areas</th><th style="width:90px"></th></tr></thead>
+  <tbody id="log-rows"></tbody>
+</table></div>
+<div class="pager"><a href="notes.html"><small>Back</small>My notes</a><a class="next" href="resources.html"><small>Next</small>Resources</a></div>
+</div></main>
+<script src="assets/icons.js?v=20261228120309"></script>
+<script src="assets/app.js?v=20261228120309"></script>
+</body>
+</html>
