@@ -1189,3 +1189,7 @@ body:has(#fc) .fo-line { visibility: hidden; }
 .ls-end h2:focus, [data-focus] .content > h2:focus { outline: none; }
 [data-focus] main:not(:has(#fc)) { overflow-x: clip; }
 @media (max-width: 640px) { html:not([data-focus]) main:has(#fc) { padding-top: 78px; } }
+
+/* install panel on the overview */
+.app-panel { display: flex; gap: 22px; align-items: flex-start; } .app-panel img { flex: none; border-radius: 16px; } .app-panel p { margin: 0 0 12px; } .app-panel :is(ol, ul) { margin: 0; padding-left: 20px; }
+@media (max-width: 640px) { .app-panel { gap: 16px; padding: 20px 18px; } .app-panel img { width: 56px; height: 56px; } }

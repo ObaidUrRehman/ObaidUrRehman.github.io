@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171414" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AIB-C01 prep">
 <title>Overview · AIB-C01 exam prep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261228120309">
+<link rel="stylesheet" href="assets/style.css?v=20261228134929">
 </head>
 <body data-root="" data-page="home">
 <main><div class="content">
@@ -86,8 +89,14 @@
   <tr><td class="k">4.4</td><td><a href="lessons/4.4-scaling-pilots.html">Scaling from pilot to enterprise</a></td><td class="right"><a href="quizzes/4.4.html" data-score-for="4.4" aria-label="4.4 quiz">Take quiz</a></td></tr>
 </table></div>
 
+<section id="install" hidden>
+<h2>Install the app</h2>
+<div class="panel app-panel"><img src="icons/icon.svg" alt="" width="72" height="72">
+<div><p>Put it on your home screen or desktop. It opens in its own window and works offline.</p><div id="install-how"></div></div></div>
+</section>
+
 <h2>Back up your progress</h2>
-<p class="muted">Ticks, quiz answers, notes and scores live in this browser only. Export them before you clear browser data or move to another computer.</p>
+<p class="muted">Ticks, quiz answers, notes and scores live in this browser only. Export them before you clear browser data or move to another device. On iPhone, the installed app keeps its own progress, separate from Safari.</p>
 <div class="actions-row">
   <button class="btn ghost" data-export>Export progress</button>
   <label class="btn ghost">Import progress<input type="file" accept=".json" data-import hidden></label>
@@ -95,7 +104,7 @@
 
 <p class="small muted" style="margin-top:48px">Source: <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html">official AIB-C01 exam guide</a>, read 19 December 2026.</p>
 </div></main>
-<script src="assets/icons.js?v=20261228120309"></script>
-<script src="assets/app.js?v=20261228120309"></script>
+<script src="assets/icons.js?v=20261228134929"></script>
+<script src="assets/app.js?v=20261228134929"></script>
 </body>
 </html>

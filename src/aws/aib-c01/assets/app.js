@@ -37,6 +37,7 @@ const NAV = [
   { id: "notes", title: "My notes", href: "notes.html" },
   { id: "practice", title: "Practice log", href: "practice.html" },
   { id: "resources", title: "Resources", href: "resources.html" },
+  { id: "install", title: "Install the app", href: "index.html#install" },
 ];
 // Checklist items per domain (exam-guide.html), used for progress bars.
 const DOMAIN_TOTALS = { 1: 13, 2: 14, 3: 12, 4: 19 };
@@ -53,7 +54,8 @@ const page = document.body.dataset.page || "";
 // ---------- sidebar ----------
 const NAV_ICONS = { home: "home", guide: "checklist", frameworks: "layers", flashcards: "cards", quizzes: "quiz", exam: "exam", r1: "brain", r2: "growth", r3: "balance", r4: "loop", cheat: "bolt",
   "1.1": "bulb", "1.2": "branch", "1.3": "spark", "2.1": "target", "2.2": "gauge", "2.3": "trophy", "3.1": "hand", "3.2": "gavel", "3.3": "shield", "4.1": "stairs", "4.2": "data", "4.3": "people", "4.4": "rocket",
-  notes: "pencil", practice: "log", resources: "book" };
+  notes: "pencil", practice: "log", resources: "book", install: "rocket" };
+const INSTALLED = !!navigator.standalone || matchMedia("(display-mode: standalone)").matches;
 const SIDE_ICON = {
   rail: `<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.500" y="3.500" width="15" height="13" rx="2.500"/><path d="M7.500 3.500v13M14 7.500 11.500 10l2.500 2.500"/></svg>`,
   full: `<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.500" y="3.500" width="15" height="13" rx="2.500"/><path d="M7.500 3.500v13M11.500 7.500 14 10l-2.500 2.500"/></svg>`,
@@ -91,6 +93,7 @@ function buildNav() {
   let html = `<div class="side-top"><a class="brand" href="${root}index.html"><b>AI Business Strategist</b><span>AIB-C01 exam prep</span></a>
       <div class="side-btns"><button data-side="rail"></button><button data-side="hidden" aria-label="Hide sidebar">${SIDE_ICON.hide}</button></div></div><nav class="nav">`;
   for (const item of NAV) {
+    if (item.id === "install" && INSTALLED) continue;
     if (item.group) { html += `<div class="nav-group"><span>${item.group}</span></div>`; continue; }
     const isLesson = /^\d\.\d$/.test(item.id);
     const num = isLesson ? `<span class="num">${item.id}</span>` : "";
@@ -295,6 +298,28 @@ function initBackup() {
   };
 }
 
+// ---------- installable app ----------
+function initApp() {
+  if ("serviceWorker" in navigator && window === top) addEventListener("load", () => navigator.serviceWorker.register(root + "sw.js").catch(() => {}));
+  const box = document.querySelector("#install"), how = document.querySelector("#install-how");
+  if (!box || INSTALLED) return;
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const steps = ios ? ["Open this page in Safari and tap the Share button.", "Choose “Add to Home Screen”.", "Tap Add."]
+    : /Android/.test(ua) ? ["Open this page in Chrome and tap the ⋮ menu.", "Choose “Add to home screen” or “Install app”.", "Confirm."]
+    : ["In Chrome or Edge, click the install icon in the address bar.", "In Safari on a Mac, choose File, then “Add to Dock”."];
+  how.innerHTML = `<${/Android/.test(ua) || ios ? "ol" : "ul"}>${steps.map(s => `<li>${s}</li>`).join("")}</${/Android/.test(ua) || ios ? "ol" : "ul"}>`;
+  box.hidden = false;
+  if (location.hash === "#install") addEventListener("load", () => box.scrollIntoView({ behavior: "instant" }));
+  // Chrome and Edge offer a real install button
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    how.innerHTML = `<button class="btn" type="button">Install app</button>`;
+    how.firstChild.onclick = async () => { e.prompt(); if ((await e.userChoice).outcome === "accepted") box.hidden = true; };
+  });
+  addEventListener("appinstalled", () => box.hidden = true);
+}
+
+initApp();
 buildNav();
 initChecklist();
 initScores();
