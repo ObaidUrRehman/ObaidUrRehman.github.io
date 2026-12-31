@@ -1102,24 +1102,46 @@ body.vue-open .side-show { display: none !important; }
   .qset-body { padding: 18px 16px; } .qset-modes { grid-template-columns: 1fr; } .qset-modes > section { padding: 18px 16px; } .qset-modes > section + section { border-left: 0; border-top: 1px solid var(--line); }
   .qset-doms { grid-template-columns: 1fr; }
 }
-.brand b { font-size: 17px; white-space: nowrap; } .side-top { padding-right: 62px; } .side-top .brand { padding-right: 0; }
+.brand b { font-size: 16px; white-space: nowrap; } .side-top { padding-right: 62px; } .side-top .brand { padding-right: 0; }
 
 /* "Copy prompt" on exam questions; the fixed width stops the row jumping when it says "Copied" */
 .mex .pcopy { min-width: 136px; justify-content: center; } .mex .pcopy.copied { box-shadow: inset 0 0 0 1.5px var(--ink-3); } .vue .pcopy.copied { color: var(--hot); }
 .pinfo-text { min-width: 0; }
 @media (max-width: 760px) { .mex .mhead .pbtn { padding: 0 11px; gap: 6px; } .mex .pcopy { min-width: 126px; } .mhead > div { width: 100%; justify-content: flex-end; } .vue .ptools:has(.pcopy) .pinfo-text { display: none; } .vue .ptools:has(.pcopy) .pbtn { font-size: 13px; padding: 0 5px; gap: 3px; } }
 
-/* ---------- cheat sheet wizard ---------- */
-.cs-points { list-style: none; padding: 0; margin: 18px 0 22px; } .cs-points li { position: relative; padding-left: 20px; margin: 8px 0; font-size: 17px; line-height: 1.5; max-width: 66ch; } .cs-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.cs-q { background: var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; } .cs-ask { font-weight: 600; font-size: 18px; line-height: 1.45; margin: 0 0 16px; max-width: 60ch; }
-.cs-ans { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; border-top: 1px solid var(--line); padding: 16px 0 18px; } .cs-ans[hidden] { display: none; } .cs-ans p { margin: 0; line-height: 1.5; } .cs-ans b { display: block; font-weight: 500; font-size: 14px; color: var(--ink-3); margin-bottom: 2px; } .cs-trap { padding-left: 26px; border-left: 1px solid var(--line); } .cs-trap b { color: var(--accent) !important; }
-.cs-note { margin: 18px 0 0; font-weight: 600; } .cs-step .table-wrap + .btn { margin-top: 14px; }
-.cs-parts { margin: 26px 0 0; border-bottom: 1px solid var(--line-soft); } .cs-parts details { border-top: 1px solid var(--line-soft); } .cs-parts summary { display: flex; align-items: center; gap: 14px; padding: 13px 4px; cursor: pointer; list-style: none; } .cs-parts summary::-webkit-details-marker { display: none; } .cs-parts summary:hover b { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
-.cs-parts .ic { flex: none; width: 28px; height: 28px; } .cs-parts summary > span { flex: 1; min-width: 0; } .cs-parts b { display: block; font-weight: 600; line-height: 1.35; } .cs-parts small, .cs-parts em { font-style: normal; font-size: 14px; color: var(--ink-3); } .cs-parts em { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.cs-parts ol { list-style: none; margin: 0; padding: 2px 4px 18px 46px; columns: 2; column-gap: 32px; } .cs-parts li { break-inside: avoid; margin: 0 0 9px; font-size: 15px; line-height: 1.4; } .cs-parts li span { font-size: 13px; color: var(--ink-3); margin-left: 8px; }
-.cs-can { list-style: none; padding: 0; margin: 16px 0; } .cs-can li { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin: 0; padding: 11px 0; border-top: 1px solid var(--line-soft); max-width: none; } .cs-can label { display: flex; gap: 12px; align-items: baseline; cursor: pointer; } .cs-can input { flex: none; width: 17px; height: 17px; accent-color: var(--solid); translate: 0 2px; margin: 0; } .cs-can a { white-space: nowrap; font-size: 14.5px; } .cs-can label:has(:checked) span { color: var(--ink-3); }
-.cs-wide .cs-step + .cs-step { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
-@media (max-width: 760px) { .cs-ans { grid-template-columns: 1fr; gap: 14px; } .cs-trap { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line-soft); } .cs-q { padding: 18px 16px; } .cs-ask { font-size: 17px; } .cs-points li { font-size: 16px; } .cs-parts ol { columns: 1; padding-left: 8px; } #cheat .wz-foot [data-next] { max-width: 44vw; } }
+/* ---------- cheat sheet ---------- */
+.cs-home h1 { max-width: 20ch; } .cs-where { margin: 10px 0 0; }
+.cs-secs { margin: 28px 0 0; border-bottom: 1px solid var(--line-soft); }
+.cs-secs button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line-soft); padding: 16px 6px 15px; cursor: pointer; }
+.cs-secs button:hover > span b { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; } .cs-secs button:active { background: var(--wash); }
+.cs-secs .ic { width: 32px; height: 32px; } .cs-secs > button > span b { display: block; font-weight: 600; font-size: 17.5px; line-height: 1.35; } .cs-secs small, .cs-secs em { font-style: normal; font-size: 14.5px; color: var(--ink-3); } .cs-secs em { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-secs i { grid-column: 2 / -1; height: 4px; margin-top: 10px; border-radius: 9px; background: var(--line-soft); overflow: hidden; } .cs-secs i b { display: block; height: 100%; border-radius: 9px; background: var(--accent); }
+.cs-index { margin: 22px 0 0; } .cs-index summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .cs-index h3 { margin: 18px 0 8px; font-size: 16px; } .cs-index ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; } .cs-index li { break-inside: avoid; margin: 0 0 9px; font-size: 15px; line-height: 1.4; } .cs-index li span { font-size: 13px; color: var(--ink-3); margin-left: 8px; }
+.cs-top[hidden], .wz-foot[hidden] { display: none; } .cs-bar { display: flex; align-items: center; gap: 12px; } .cs-bar .fo-open { margin-left: auto; padding: 8px 13px; font-size: 14px; } .cs-bar .btn { flex: none; }
+.cs-menu { position: relative; min-width: 0; } .cs-menu summary { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 6px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; } .cs-menu summary::-webkit-details-marker { display: none; } .cs-menu summary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-menu summary::after { content: ""; flex: none; width: 7px; height: 7px; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.cs-menu ol { position: absolute; z-index: 20; top: 100%; left: 0; width: min(440px, 78vw); max-height: min(62vh, 520px); overflow: auto; overscroll-behavior: contain; margin: 4px 0 0; padding: 6px; list-style: none; background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 14px 40px rgba(30, 20, 20, .16); } .cs-menu li { margin: 0; max-width: none; }
+.cs-menu ol button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 11px; align-items: center; width: 100%; text-align: left; font: 500 14.5px/1.35 var(--text); color: var(--ink); background: none; border: 0; border-radius: 8px; padding: 10px; cursor: pointer; } .cs-menu ol button:hover, .cs-menu ol button.now { background: var(--wash); } .cs-menu ol button.now { font-weight: 600; } .cs-menu ol .ic { width: 20px; height: 20px; } .cs-menu ol small { color: var(--ink-3); font-size: 12.5px; }
+.cs-rail { display: flex; gap: 4px; margin-top: 12px; } .cs-rail i { flex: 1; height: 4px; border-radius: 9px; background: var(--line); overflow: hidden; } .cs-rail b { display: block; height: 100%; width: 0; border-radius: 9px; background: var(--accent); transition: width .35s; }
+.cs-step h3 { margin: 22px 0 10px; } .cs-step h2 + h3 { margin-top: 0; } #cheat .wz-body:has(.cs-step:not([hidden])) { align-items: start; }
+.cs-points { list-style: none; padding: 0; margin: 10px 0 18px; } .cs-points li { position: relative; padding: 9px 10px 9px 28px; margin: 0; font-size: 17px; line-height: 1.5; max-width: none; border-radius: 8px; } .cs-points li::before { content: ""; position: absolute; left: 9px; top: 1.18em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.cs-points li.hid { cursor: pointer; } .cs-points li.hid:hover { background: var(--wash); } .cs-points li.hid::before { background: none; box-shadow: 0 0 0 1.5px var(--ink-4); }
+.cs-rest, .cs-gap { border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color .25s, color .25s; }
+.hid .cs-rest, .hid .cs-rest *, .cs-gap:not(.open), .cs-gap:not(.open) * { color: transparent; user-select: none; -webkit-user-select: none; } .hid .cs-rest, .cs-gap:not(.open) { background: linear-gradient(var(--line), var(--line)) 0 50% / 100% .95em no-repeat; } .cs-gap:not(.open) { cursor: pointer; } .cs-gap.open { background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+.cs-test { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 15px; } .cs-test label { display: flex; gap: 10px; align-items: center; cursor: pointer; padding: 6px 0; } .cs-test input { width: 18px; height: 18px; margin: 0; accent-color: var(--solid); } .cs-test > span { align-self: center; }
+.cs-q { background: var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; padding: 26px 28px; margin: 6px 0 18px; } .cs-lab { display: block; font-weight: 600; font-size: 15px; color: var(--ink-3); margin-bottom: 6px; } .cs-ask { font-size: 21px; line-height: 1.6; margin: 0 0 22px; max-width: 60ch; }
+.cs-trap { border-top: 1px solid var(--line); padding: 18px 0 0; margin-bottom: 22px; } .cs-trap:first-child { border-top: 0; padding-top: 0; } .cs-trap p { font-size: 18px; line-height: 1.5; margin: 0; } .cs-trap .cs-lab { color: var(--accent); } .cs-q .wz-mark { align-items: center; }
+.cs-call { border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; margin: 22px 0; } .cs-call b { font-weight: 600; } .cs-call p { margin: 2px 0 0; font-size: 17px; line-height: 1.5; }
+.cs-how { list-style: none; margin: 12px 0; padding: 0; } .cs-how li { margin: 0; padding: 12px 0; border-top: 1px solid var(--line-soft); max-width: none; } .cs-how li:first-child { border-top: 0; } .cs-how b { display: block; font-weight: 600; font-size: 17px; }
+.cs-urls a { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin: 6px 0; } .cs-hint { margin: 0 0 6px; } .cs-step .table-wrap + .btn { margin: 4px 0 6px; } .cs-table th:nth-child(2):nth-last-child(2) { min-width: 200px; }
+.cs-can { list-style: none; padding: 0; margin: 10px 0; } .cs-can li { margin: 0; border-top: 1px solid var(--line-soft); max-width: none; } .cs-can li:first-child { border-top: 0; } .cs-can label { display: flex; gap: 14px; align-items: baseline; cursor: pointer; padding: 12px 0; font-size: 17px; line-height: 1.45; } .cs-can input { flex: none; width: 18px; height: 18px; accent-color: var(--solid); translate: 0 3px; margin: 0; } .cs-can label:has(:checked) span { color: var(--ink-3); }
+.cs-wide .cs-step + .cs-step { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--line-soft); } .cs-sec { margin: 72px 0 28px; } .cs-wide .wz-mark { display: none; }
+@media (prefers-reduced-motion: no-preference) { .cs-trap:not([hidden]) { animation: ic-up .4s both; } }
+@media (max-width: 760px) {
+  .cs-secs button { grid-template-columns: 28px minmax(0, 1fr); gap: 0 13px; padding: 14px 2px; } .cs-secs .ic { width: 27px; height: 27px; align-self: start; margin-top: 2px; } .cs-secs em { grid-column: 2; margin-top: 4px; } .cs-secs i { grid-column: 2; margin-top: 8px; }
+  .cs-index ol { columns: 1; } .cs-index li { margin: 0 0 13px; } .cs-keys, .cs-bar .fo-open span { display: none; } .cs-bar { gap: 6px; } .cs-rail { gap: 3px; } .cs-menu ol { position: fixed; top: auto; left: 12px; right: 12px; width: auto; }
+  .cs-points li { font-size: 16.5px; padding-right: 2px; padding-left: 22px; } .cs-points li::before { left: 3px; } .cs-q { padding: 20px 18px; } .cs-ask { font-size: 18.5px; } .cs-trap p { font-size: 17px; }
+}
 /* rings become wide ovals so the question below stays on screen */
 @media (min-width: 761px) {
   .cs-step .dg-ring { container-type: normal; width: min(100%, 640px); aspect-ratio: auto; height: 292px; }
@@ -1130,7 +1152,6 @@ body.vue-open .side-show { display: none !important; }
   .cs-step .dg-mx .cell { min-height: 72px; }
 }
 @media (min-width: 761px) { .cs-step .dg figcaption { padding-right: 270px; min-height: 40px; } .cs-step .dg-tools { margin-top: -32px; position: relative; } }
-@media (max-width: 760px) { #cs-last-gate td:last-child::before { content: "Stop if: "; font-weight: 600; } #cs-last-roi td:last-child::before { content: "Check: "; font-weight: 600; } }
 
 /* Summit Test Bank explanations: diagram, then the Skill Builder reference */
 .vexplain figure.dg { margin: 4px 0 18px; }
