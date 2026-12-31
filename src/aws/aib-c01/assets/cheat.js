@@ -162,29 +162,35 @@
 
   const known = list => list.filter(t => marks[t.id] === true).length, missed = () => topics.filter(t => marks[t.id] === false);
   // domains count topics you know; the two short sections count screens you've opened
-  const progress = sec => { const t = sec.topics.filter(x => x.real); return t.length ? { n: known(t), of: t.length, text: `${known(t)} of ${t.length} known` } : { n: sec.steps.filter(s => seen[s.id]).length, of: sec.steps.length, text: `${sec.steps.filter(s => seen[s.id]).length} of ${sec.steps.length} read` }; };
+  const progress = sec => { const t = sec.topics.filter(x => x.real); return t.length ? { n: known(t), of: t.length, unit: "topics known", text: `${known(t)} of ${t.length} known` } : { n: sec.steps.filter(s => seen[s.id]).length, of: sec.steps.length, unit: "screens read", text: `${sec.steps.filter(s => seen[s.id]).length} of ${sec.steps.length} read` }; };
   const spot = sec => { const n = at[sec.id] || 0; return n > 0 && n < sec.steps.length ? n : 0; };
   function save() { store.set("cs", { marks, seen, at, can, last, test }); }
 
   const weights = CHEAT_DOC.sections[0].topics[0].blocks.filter(b => b.table)[1].table;
+  // cards start open; on a phone only the section you're in does, to keep the page short
+  const opened = new Set(innerWidth > 760 || wide ? secs.map(s => s.id) : [last || secs[0].id]);
   function renderHome() {
     const n = known(topics), again = missed(), l = secs.find(s => s.id === last), resume = l && spot(l), began = Object.keys(seen).length, to = resume ? l : secs.find(s => s.steps.some(x => !seen[x.id])) || secs[0];
     home.innerHTML = `<h1><span data-doc>${t1}</span> <span data-doc>${t2}</span></h1><p class="lede" data-doc>${sub}</p>
       <div class="wz-total"><div class="bar"><span style="width:${n / topics.length * 100}%"></span></div><div class="bar-label">${n} of ${topics.length} topics known</div></div>
       ${wide ? "" : `<div class="actions-row"><button class="btn" type="button" data-go="${to.id}">${resume ? "Continue" : began ? `Go to ${to.short}` : "Start"}</button>${again.length ? `<button class="btn ghost" type="button" data-again>Review ${plural(again.length, "topic")} again</button>` : ""}</div>
       ${resume ? `<p class="small muted cs-where">You stopped at “${l.steps[resume].title}”.</p>` : ""}`}
-      <div class="cs-secs">${secs.map((s, i) => { const p = progress(s), w = weights[i]; return `<button type="button" data-go="${s.id}">${icon(s.icon)}<span><b>${s.title}</b><small>${s.info || `${w[1]} of the exam. ${w[2]}`}</small></span><em>${p.text}</em><i><b style="width:${p.n / p.of * 100}%"></b></i></button>`; }).join("")}</div>
-      <details class="cs-index"><summary>Find a topic</summary>${secs.map(s => `<h3>${s.title}</h3><ol>${s.topics.map(t => `<li><button type="button" class="wz-link" data-step="${t.steps[0].id}">${t.title}</button>${marks[t.id] === undefined ? "" : `<span>${marks[t.id] ? "Known" : "Review again"}</span>`}</li>`).join("")}</ol>`).join("")}</details>
+      <div class="cs-cards">${secs.map((s, i) => { const p = progress(s), w = weights[i], done = s.steps.every(x => seen[x.id]); return `<details class="qset" data-sec="${s.id}"${opened.has(s.id) ? " open" : ""}>
+        <summary>${icon(s.icon, "qset-ic")}<span class="qset-name"><h2>${s.title}</h2><span>${s.info || `${w[1]} of the exam. ${w[2]}`}</span></span>
+          <span class="qset-stat"><b>${p.n} of ${p.of}</b><span>${p.unit}</span></span>
+          <svg class="qset-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg><span class="qset-bar" aria-hidden="true"><i style="width:${p.n / p.of * 100}%"></i></span></summary>
+        <div class="qset-body"><ul class="cs-links">${s.topics.map(t => `<li><a href="#${t.steps[0].id}" data-step="${t.steps[0].id}">${icon(t.icon)}<span>${t.title}</span></a>${marks[t.id] === undefined ? "" : `<small>${marks[t.id] ? "Known" : "Review again"}</small>`}</li>`).join("")}</ul>
+          ${wide ? "" : `<button class="btn ghost" type="button" data-go="${s.id}">${spot(s) ? "Continue" : done ? "Repeat" : "Start"} ${s.id[0] === "d" ? s.short : "this section"}</button>`}</div></details>`; }).join("")}</div>
       <p class="wz-alt"><button type="button" class="wz-link" data-view>${wide ? "Go one screen at a time" : "Show everything on one page"}</button>${wide ? "" : '<span class="cs-keys"> · Keys: ← and → move, Space shows an answer, F full screen.</span>'}</p>
       <p class="small muted"><span data-doc>${aligned}</span>. <span data-doc>${domains}</span></p>
       <p class="small muted">The text and tables are Whizlabs’ own words from their AIB-C01 cheat sheet. The diagrams and their captions were added for this site.</p>`;
     home.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const s = secs.find(x => x.id === b.dataset.go); wide ? document.getElementById("cs-sec-" + s.id).scrollIntoView() : start(s, spot(s)); });
-    home.querySelectorAll("[data-step]").forEach(b => b.onclick = () => wide ? byId[b.dataset.step].el.scrollIntoView() : openStep(byId[b.dataset.step]));
+    home.querySelectorAll("[data-step]").forEach(b => b.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const s = byId[b.dataset.step]; wide ? s.el.scrollIntoView() : openStep(s); });
+    home.querySelectorAll(".qset").forEach(d => { d.ontoggle = () => opened[d.open ? "add" : "delete"](d.dataset.sec); d.querySelector("summary").addEventListener("click", () => playIcon(d.querySelector(".qset-ic"))); });
     home.querySelector("[data-again]")?.addEventListener("click", () => start({ id: "again", short: "Review", title: "Topics to review again", icon: "loop", steps: again.flatMap(t => t.steps), topics: again }));
     home.querySelector("[data-view]").onclick = () => { wide ? store.del("cs:view") : store.set("cs:view", "page"); location.hash = ""; location.reload(); };
-    decorate(home);
   }
-  renderHome(); decorate(body);
+  all.forEach(s => decorate(s.el)); renderHome();
   if (wide) { end.remove(); $(".cs-top").remove(); $(".wz-foot").remove(); return; }
   $(".cs-bar").append(Focus.button()); Focus.setup({});
 

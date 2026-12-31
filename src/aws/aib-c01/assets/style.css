@@ -934,7 +934,7 @@ main:has(.wizard) { padding-top: 24px; padding-bottom: 0; }
 .wz-segs .ic { width: 17px; height: 17px; } .wz-segs button:not(.now) .ic { --accent: currentColor; }
 .wz-segs i { grid-column: 1 / -1; height: 4px; margin-top: 7px; border-radius: 9px; background: var(--line-soft); overflow: hidden; }
 .wz-segs i b { display: block; height: 100%; width: 0; border-radius: 9px; background: var(--accent); transition: width .35s; }
-.wz-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 20px 0 28px; min-width: 0; overflow-x: clip; }
+.wz-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; margin-inline: -4px; padding: 20px 4px 28px; min-width: 0; overflow-x: clip; } /* 4px of room, so card outlines are not clipped */
 .wz-step { min-width: 0; }
 .content.review .wz-step h2 { margin: 0 0 20px; font-size: clamp(26px, 3vw, 34px); padding-left: 48px; }
 .wz-step h2 .ic-h { left: 0; width: 34px; height: 34px; top: calc(.575em - 17px); }
@@ -1111,12 +1111,11 @@ body.vue-open .side-show { display: none !important; }
 
 /* ---------- cheat sheet ---------- */
 .cs-home h1 { max-width: 20ch; } .cs-where { margin: 10px 0 0; }
-.cs-secs { margin: 28px 0 0; border-bottom: 1px solid var(--line-soft); }
-.cs-secs button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line-soft); padding: 16px 6px 15px; cursor: pointer; }
-.cs-secs button:hover > span b { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; } .cs-secs button:active { background: var(--wash); }
-.cs-secs .ic { width: 32px; height: 32px; } .cs-secs > button > span b { display: block; font-weight: 600; font-size: 17.5px; line-height: 1.35; } .cs-secs small, .cs-secs em { font-style: normal; font-size: 14.5px; color: var(--ink-3); } .cs-secs em { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.cs-secs i { grid-column: 2 / -1; height: 4px; margin-top: 10px; border-radius: 9px; background: var(--line-soft); overflow: hidden; } .cs-secs i b { display: block; height: 100%; border-radius: 9px; background: var(--accent); }
-.cs-index { margin: 22px 0 0; } .cs-index summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .cs-index h3 { margin: 18px 0 8px; font-size: 16px; } .cs-index ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; } .cs-index li { break-inside: avoid; margin: 0 0 9px; font-size: 15px; line-height: 1.4; } .cs-index li span { font-size: 13px; color: var(--ink-3); margin-left: 8px; }
+.cs-cards { display: grid; gap: 18px; margin: 30px 0 0; }
+.content.review .cs-home .qset-name h2 { font-size: 21px; line-height: 1.25; margin: 0; padding: 0; }
+.cs-links { list-style: none; margin: 0 0 20px; padding: 0; columns: 2; column-gap: 28px; } .cs-links li { display: flex; align-items: center; gap: 10px; break-inside: avoid; margin: 0; max-width: none; }
+.cs-links a { flex: 1; min-width: 0; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 8px; margin-left: -8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 15.5px; line-height: 1.35; } .cs-links a:hover { background: var(--wash); } .cs-links a:hover span { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
+.cs-links .ic { width: 21px; height: 21px; } .cs-links small { flex: none; font-size: 13px; color: var(--ink-3); }
 .cs-top[hidden], .wz-foot[hidden] { display: none; } .cs-bar { display: flex; align-items: center; gap: 12px; } .cs-bar .fo-open { margin-left: auto; padding: 8px 13px; font-size: 14px; } .cs-bar .btn { flex: none; }
 .cs-menu { position: relative; min-width: 0; } .cs-menu summary { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 6px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; } .cs-menu summary::-webkit-details-marker { display: none; } .cs-menu summary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cs-menu summary::after { content: ""; flex: none; width: 7px; height: 7px; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
@@ -1138,8 +1137,8 @@ body.vue-open .side-show { display: none !important; }
 .cs-wide .cs-step + .cs-step { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--line-soft); } .cs-sec { margin: 72px 0 28px; } .cs-wide .wz-mark { display: none; }
 @media (prefers-reduced-motion: no-preference) { .cs-trap:not([hidden]) { animation: ic-up .4s both; } }
 @media (max-width: 760px) {
-  .cs-secs button { grid-template-columns: 28px minmax(0, 1fr); gap: 0 13px; padding: 14px 2px; } .cs-secs .ic { width: 27px; height: 27px; align-self: start; margin-top: 2px; } .cs-secs em { grid-column: 2; margin-top: 4px; } .cs-secs i { grid-column: 2; margin-top: 8px; }
-  .cs-index ol { columns: 1; } .cs-index li { margin: 0 0 13px; } .cs-keys, .cs-bar .fo-open span { display: none; } .cs-bar { gap: 6px; } .cs-rail { gap: 3px; } .cs-menu ol { position: fixed; top: auto; left: 12px; right: 12px; width: auto; }
+  .content.review .cs-home .qset-name h2 { font-size: 18.5px; } .cs-cards { gap: 14px; } .cs-links { columns: 1; } .cs-links a { padding-block: 11px; } .cs-cards .qset-stat span::before { content: " "; } .cs-cards .qset-body .btn { width: 100%; justify-content: center; }
+  .cs-keys, .cs-bar .fo-open span { display: none; } .cs-bar { gap: 6px; } .cs-rail { gap: 3px; } .cs-menu ol { position: fixed; top: auto; left: 12px; right: 12px; width: auto; }
   .cs-points li { font-size: 16.5px; padding-right: 2px; padding-left: 22px; } .cs-points li::before { left: 3px; } .cs-q { padding: 20px 18px; } .cs-ask { font-size: 18.5px; } .cs-trap p { font-size: 17px; }
 }
 /* rings become wide ovals so the question below stays on screen */
